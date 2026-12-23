@@ -1189,7 +1189,7 @@ html, body {
 .footer p { margin: 4px 0; }
 .footer .footer-note { color: var(--faint); font-size: 12px; }
 
-/* 파리 전구(1~20구) 학교 지도 (#view-schools) */
+/* 프랑스 파리 학교 지도 (#view-schools) */
 .schools-intro {
   margin: 0 0 14px;
   font-size: 13.5px;
@@ -1501,11 +1501,11 @@ html, body {
       <button class="pack-entry tappable" type="button" onclick="openSchoolsView()">
         <span class="icon-badge" aria-hidden="true">🗺️</span>
         <span class="pack-head-text">
-          <span class="pack-entry-title" id="schools-entry-title">파리 전구(1~20구) 학교 지도</span>
+          <span class="pack-entry-title" id="schools-entry-title">프랑스 파리 학교 지도</span>
           <span class="pack-head-meta">
-            <span>초·중·고·국제학교 <strong id="schools-entry-count">1,305</strong>곳</span>
+            <span>파리 1~20구 초·중·고·국제학교 <strong id="schools-entry-count">1,305</strong>곳</span>
             <span aria-hidden="true">·</span>
-            <span>구별 검색 · 지도</span>
+            <span>눌러서 보기</span>
           </span>
         </span>
         <span class="pack-entry-open">열어보기 <span aria-hidden="true">→</span></span>
@@ -1966,12 +1966,12 @@ html, body {
       <button class="guide-back-btn tappable" type="button" onclick="goHome()">
         <span aria-hidden="true">←</span> 첫 화면으로
       </button>
-      <span class="guide-view-label">파리 전구 학교 지도</span>
+      <span class="guide-view-label">프랑스 파리 학교 지도</span>
     </div>
 
     <section class="card" aria-labelledby="schools-title">
       <div class="section-head">
-        <h2 id="schools-title">파리 전구(1~20구) 학교 지도</h2>
+        <h2 id="schools-title">프랑스 파리 학교 지도</h2>
         <span>프랑스 교육부 공식 데이터</span>
       </div>
       <p class="schools-intro">파리 1~20구에서 운영 중인 초등학교(École)·중학교(Collège)·고등학교(Lycée)와 주요 국제학교를 정리했습니다. 숫자는 프랑스 교육부 공개 데이터(2026-12-23 조회, <code>etat=OUVERT</code>) 기준입니다.</p>
@@ -2001,7 +2001,7 @@ html, body {
 
     <section class="card" id="schools-map-card" aria-labelledby="schools-map-title">
       <div class="section-head">
-        <h2 id="schools-map-title">전구 학교 지도</h2>
+        <h2 id="schools-map-title">파리 전체(1~20구) 학교 지도</h2>
         <span id="schools-result-count">불러오는 중…</span>
       </div>
       <div class="schools-filters">
@@ -2914,7 +2914,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeSheet();
 });
 
-/* 파리 전구(1~20구) 학교 지도 (#view-schools) */
+/* 프랑스 파리 학교 지도 (#view-schools) */
 (function () {
   const D = window.PARIS_SCHOOLS;
   if (!D) { window.initSchoolsView = function () {}; return; }
