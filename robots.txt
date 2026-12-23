@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dlffo78-sys.github.io/paris-gamja/sitemap.xml
+Sitemap: https://happyparislife.github.io/sitemap.xml
