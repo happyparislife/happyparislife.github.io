@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dlffo78-sys.github.io/paris-gamja/sitemap.xml
