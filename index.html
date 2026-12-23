@@ -482,6 +482,7 @@ html, body {
   scroll-margin-top: 80px;
   transition: box-shadow 200ms ease-out;
 }
+#article-life-remit,
 #article-life-lang { grid-column: 1 / -1; }
 .guide-card[hidden] { display: none; }
 .guide-card.flash { box-shadow: 0 0 0 3px var(--accent); }
@@ -1295,7 +1296,7 @@ html, body {
           <span class="icon-badge" aria-hidden="true">💳</span>
           <span class="cat-tile-body">
             <span class="cat-tile-title">체크카드 한도 넘길 때 해외송금</span>
-            <span class="cat-tile-sub">송금·교통·생활 · 유로 IBAN·BIC·참조번호 입력법</span>
+            <span class="cat-tile-sub">송금·교통·생활 · Visa·Mastercard 팁, 은행별 해외송금</span>
           </span>
           <span class="cat-arrow" aria-hidden="true">→</span>
         </button>
@@ -1541,15 +1542,43 @@ html, body {
             <span class="icon-badge" aria-hidden="true">💳</span>
             <div class="guide-head-text">
               <h3>체크카드 한도 넘길 때 해외송금</h3>
-              <p class="guide-sub">유로 IBAN·BIC·참조번호 입력법</p>
+              <p class="guide-sub">파리 카드 사용 팁 + 은행별 해외송금 방법</p>
             </div>
             <span class="guide-tag">송금·교통·생활</span>
           </div>
           <div class="guide-body">
-            <p>보증금·수수료·첫 달 월세를 합친 초기 비용이 3,000€를 넘으면 한국 카드 한도에 걸리기 쉽습니다.</p>
+            <p>보증금·수수료·첫 달 월세를 합친 초기 비용이 3,000€를 넘으면 한국 카드 한도에 걸리기 쉽습니다. 파리 현지 결제와 해외송금은 아래처럼 나눠 준비합니다.</p>
+            <p><strong>파리 현지 카드 사용 팁</strong> — 프랑스 파리에서는 <strong>Visa(비자)</strong>와 <strong>Mastercard(마스터카드)</strong>가 거의 모든 가게·교통·온라인 결제에서 주로 사용됩니다. Amex(아멕스), 국내전용 카드, 은련(UnionPay) 등은 거절되는 곳이 많으므로 Visa·Mastercard 국제결제 카드를 2~3장 준비하세요.</p>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr><th>구분</th><th>준비·입력 정보</th><th>진행 방법</th><th>특징</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>시중은행 앱</strong><span class="tbl-sub">NH농협·KB국민·신한·우리·하나 등</span></td>
+                    <td>IBAN·BIC(SWIFT)<br>수취인 영문명·주소<br>참조번호(Reference)</td>
+                    <td>은행 앱 '해외송금' → 유로(EUR) 선택 → 수취인·계좌 입력 → 수수료 부담 <strong>OUR</strong> 선택 → 송금 후 확인증 캡처</td>
+                    <td>건당 USD 5,000 이하 소액송금은 간편 처리<br>반영 영업일 1~2일</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Wise</strong><span class="tbl-sub">wise.com</span></td>
+                    <td>수취인 IBAN·영문명<br>송금액(수수료 포함)</td>
+                    <td>Wise 앱·웹에서 'Send money' → 수취 통화 EUR → 수취인 계좌 입력 → 결제</td>
+                    <td>BE IBAN, 빠른 송금·낮은 환전 수수료<br>단 일부 프랑스 공공·전력 자동이체는 FR IBAN 요구 가능</td>
+                  </tr>
+                  <tr>
+                    <td><strong>N26 · Revolut</strong><span class="tbl-sub">n26.com · revolut.com</span></td>
+                    <td>여권·프랑스 주소<br>프랑스 세금번호(생성 필요 시)</td>
+                    <td>앱 설치 → 여권·셀피 인증 → 주소 등록 → FR IBAN·카드 발급 → 공과금·통신 자동이체 연결</td>
+                    <td>FR IBAN 발급 가능 시 현지 공과금·통신 자동이체에 유리</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <ul>
-              <li>부동산에 IBAN·BIC·참조번호(Reference)를 요청합니다.</li>
-              <li>은행 앱에서 유로(EUR) 송금 시 수수료 부담 방식은 OUR(송금인 부담)로 선택합니다.</li>
+              <li>송금 전 부동산에 IBAN·BIC·참조번호(Reference)를 다시 한 번 받아 오타를 확인합니다.</li>
+              <li>수수료 부담은 송금인 부담 OUR를 선택해야 수취액에서 수수료가 빠지지 않습니다.</li>
               <li>송금 완료 화면이나 영수증을 캡처해 부동산에 불어·영어로 회신합니다.</li>
               <li>SWIFT 해외송금은 반영에 영업일 1~2일이 걸릴 수 있으니 입금 확인 후 최종 계약서를 받습니다.</li>
             </ul>
