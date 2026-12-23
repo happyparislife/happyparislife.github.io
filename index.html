@@ -2947,7 +2947,7 @@ document.addEventListener('keydown', (e) => {
     D.schools.forEach(s => { tot[s.t]++; if (s.s === 'pub') pub[s.t]++; });
     ['e', 'c', 'l'].forEach(t => {
       el('stat-' + t).textContent = tot[t].toLocaleString('ko-KR');
-      el('stat-' + t + '-sub').textContent = '공립 ' + (tot[t] - pub[t]).toLocaleString('ko-KR') + ' · 사립 ' + pub[t].toLocaleString('ko-KR');
+      el('stat-' + t + '-sub').textContent = '공립 ' + pub[t].toLocaleString('ko-KR') + ' · 사립 ' + (tot[t] - pub[t]).toLocaleString('ko-KR');
     });
     const m = D.meta.counts;
     el('stat-i').textContent = String(m.intl);
