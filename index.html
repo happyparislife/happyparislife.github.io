@@ -134,6 +134,12 @@ html, body {
   flex-direction: column;
   gap: 14px;
 }
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.view[hidden] { display: none; }
 .card {
   background: var(--card);
   border-radius: 20px;
@@ -341,6 +347,116 @@ html, body {
   background: var(--key);
   color: var(--on-key);
   font-weight: 700;
+}
+
+/* 주제별 카테고리 카드 (첫 화면) */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .cat-grid { grid-template-columns: 1fr; }
+}
+.cat-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 66px;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.cat-tile:hover { background: var(--accent-soft); }
+.cat-tile-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cat-tile-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cat-tile-sub {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.4;
+}
+.cat-arrow {
+  flex-shrink: 0;
+  color: var(--quiet);
+  font-size: 16px;
+  line-height: 1;
+}
+.all-guides-btn {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.all-guides-btn:hover { opacity: .92; }
+.all-guides-count {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgb(128 128 128 / .22);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 실전 가이드 다음 화면 */
+.guide-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.guide-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.guide-back-btn:hover { background: var(--fill); }
+.guide-view-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
 }
 
 .guide-grid {
@@ -1010,341 +1126,399 @@ html, body {
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <span class="hero-eyebrow">🇫🇷 행복한 파리생활, 봉주르 파리</span>
-    <h1>행복한 파리생활, 봉주르 파리</h1>
-    <p>집 구하기부터 비자·학교·해외송금까지. 봉주르 파리가 파리 한달살기·이주에 필요한 핵심만 하나씩 챙겨줄게요.</p>
-    <div class="progress-row">
-      <span>내 파리 준비 진행률</span>
-      <strong id="progress-text">0 / 8 완료</strong>
-    </div>
-    <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="progress-bar" style="width:0%"></div></div>
-    <div class="hero-actions">
-      <button class="btn-hero tappable" type="button" onclick="scrollToId('guides-section')">실전 가이드 보기</button>
-      <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('check-section')">체크리스트</button>
-      <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('packing-section')">준비물 체크리스트</button>
-    </div>
-  </header>
+  <div class="view" id="view-home">
+    <header class="hero">
+      <span class="hero-eyebrow">🇫🇷 행복한 파리생활, 봉주르 파리</span>
+      <h1>행복한 파리생활, 봉주르 파리</h1>
+      <p>집 구하기부터 비자·학교·해외송금까지. 봉주르 파리가 파리 한달살기·이주에 필요한 핵심만 하나씩 챙겨줄게요.</p>
+      <div class="progress-row">
+        <span>내 파리 준비 진행률</span>
+        <strong id="progress-text">0 / 7 완료</strong>
+      </div>
+      <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="progress-bar" style="width:0%"></div></div>
+      <div class="hero-actions">
+        <button class="btn-hero tappable" type="button" onclick="openGuideView('all')">실전 가이드 보기</button>
+        <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('check-section')">체크리스트</button>
+        <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('packing-section')">준비물 체크리스트</button>
+      </div>
+    </header>
 
-  <section class="card" aria-labelledby="helper-title">
-    <div class="section-head">
-      <h2 id="helper-title">정착 도우미</h2>
-      <span>핵심 3단계</span>
-    </div>
-    <div class="grid-3">
-      <button class="tile tappable" type="button" onclick="jumpToArticle('housing-fast')">
-        <span class="icon-badge" aria-hidden="true">🏠</span>
-        <div>
-          <div class="tile-title">집 계약 압축법</div>
-          <div class="tile-sub">원격 계약·송금 핵심 순서</div>
-        </div>
-      </button>
-      <button class="tile tappable" type="button" onclick="scrollToId('check-section')">
-        <span class="icon-badge" aria-hidden="true">✅</span>
-        <div>
-          <div class="tile-title">출국 준비 계획</div>
-          <div class="tile-sub">D-30부터 입국 당일까지</div>
-        </div>
-      </button>
-      <button class="tile tappable" type="button" onclick="scrollToId('pdf-section')">
-        <span class="icon-badge" aria-hidden="true">📘</span>
-        <div>
-          <div class="tile-title">압축 PDF</div>
-          <div class="tile-sub">실전 가이드북 모아보기</div>
-        </div>
-      </button>
-    </div>
-  </section>
-
-  <section class="card" id="guides-section" aria-labelledby="guides-title">
-    <div class="section-head">
-      <h2 id="guides-title">주제별로 찾아보기</h2>
-      <span id="guide-count">실전 가이드 8편</span>
-    </div>
-    <div class="tabs" id="cat-tabs" role="tablist" aria-label="가이드 주제">
-      <button class="chip active tappable" type="button" role="tab" aria-selected="true" data-cat="all">전체</button>
-      <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="housing">집·계약</button>
-      <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="school">학교·CASNAV</button>
-      <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="visa">비자·입국</button>
-      <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="life">송금·교통·생활</button>
-    </div>
-
-    <div class="guide-grid" id="guide-list">
-      <article class="guide-card" id="article-housing-fast" data-cat="housing" data-date="2026-12-23">
-        <div class="guide-head">
+    <section class="card" aria-labelledby="helper-title">
+      <div class="section-head">
+        <h2 id="helper-title">정착 도우미</h2>
+        <span>핵심 3단계</span>
+      </div>
+      <div class="grid-3">
+        <button class="tile tappable" type="button" onclick="jumpToArticle('housing-fast')">
           <span class="icon-badge" aria-hidden="true">🏠</span>
-          <div class="guide-head-text">
-            <h3>원격으로 파리 집 구하기 순서</h3>
-            <p class="guide-sub">부동산 문의부터 전자서명·송금까지</p>
+          <div>
+            <div class="tile-title">집 계약 압축법</div>
+            <div class="tile-sub">원격 계약·송금 핵심 순서</div>
           </div>
-          <span class="guide-tag">집·계약</span>
-        </div>
-        <div class="guide-body">
-          <p>한국에서 파리 집을 구할 때는 서류를 미리 한 번에 묶어 두는 것이 핵심입니다.</p>
-          <ul>
-            <li>1단계: 15·16구 중심으로 예산(관리비 포함), 중앙난방(chauffage collectif), 지하철·버스 무환승 동선을 먼저 확인합니다.</li>
-            <li>2단계: 여권·재직·파견증명서·소득증빙을 불어(또는 영문) 공증번역본으로 한 번에 준비합니다.</li>
-            <li>3단계: 집주인 승낙 후 전자서명을 진행합니다. 휴대폰 대신 이메일로 인증코드를 받도록 요청할 수 있습니다.</li>
-            <li>4단계: 보증금·수수료·첫 달 월세가 카드 한도를 넘으면 IBAN 계좌로 해외송금하고, 송금 확인증을 첨부해 회신합니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-housing-1516" data-cat="housing" data-date="2026-12-23">
-        <div class="guide-head">
-          <span class="icon-badge" aria-hidden="true">🗺️</span>
-          <div class="guide-head-text">
-            <h3>파리 15구 vs 16구 실거주 비교</h3>
-            <p class="guide-sub">조용한 가족 주거 vs '파리의 강남'·센강 입지</p>
+        </button>
+        <button class="tile tappable" type="button" onclick="scrollToId('check-section')">
+          <span class="icon-badge" aria-hidden="true">✅</span>
+          <div>
+            <div class="tile-title">출국 준비 계획</div>
+            <div class="tile-sub">D-30부터 입국 당일까지</div>
           </div>
-          <span class="guide-tag">집·계약</span>
-        </div>
-        <div class="guide-body">
-          <p>가족 단위 이주에서 가장 많이 고민하는 두 구역의 특징입니다.</p>
-          <ul>
-            <li><strong>15구</strong>: 차분하고 조용한 대표 가족 주거 지역입니다. 한국인 가족 선호도가 높고 한인마트와 생활 편의시설이 잘 갖춰져 있으며 대중교통 노선이 촘촘합니다. ICS Paris 등 국제학교가 15구에 있어 통학과 실생활 편의가 뛰어납니다.</li>
-            <li><strong>16구</strong>: 흔히 '파리의 강남'으로 불리는 대표 고급 주거·부촌입니다. 센강변과 트로카데로(에펠탑 조망)·개선문 등 파리 핵심 관광지와 바로 연결되고, 대사관과 불로뉴 숲(공원), 프랑스 공립 명문 학군(UPE2A 포함)을 우선할 때 유리합니다.</li>
-            <li><strong>UPE2A</strong>: 프랑스어가 서툰 신입 학생을 위한 공립학교 적응 반으로, 16구에서는 Collège Molière 등에서 운영합니다.</li>
-          </ul>
-          <p>조용한 가족 생활과 국제학교 통학을 우선하면 15구, '파리의 강남' 같은 입지·관광지 접근성과 공립 명문 학군을 우선하면 16구가 잘 맞습니다.</p>
-        </div>
-      </article>
+        </button>
+        <button class="tile tappable" type="button" onclick="scrollToId('pdf-section')">
+          <span class="icon-badge" aria-hidden="true">📘</span>
+          <div>
+            <div class="tile-title">압축 PDF</div>
+            <div class="tile-sub">실전 가이드북 모아보기</div>
+          </div>
+        </button>
+      </div>
+    </section>
 
-      <article class="guide-card" id="article-school-casnav" data-cat="school" data-date="2026-12-22">
-        <div class="guide-head">
+    <section class="card" id="categories-section" aria-labelledby="categories-title">
+      <div class="section-head">
+        <h2 id="categories-title">주제별로 찾아보기</h2>
+        <span>실전 가이드 8편</span>
+      </div>
+      <div class="cat-grid" id="cat-grid">
+        <button class="cat-tile tappable" type="button" data-cat="housing" onclick="openGuideView('housing')">
+          <span class="icon-badge" aria-hidden="true">🏠</span>
+          <span class="cat-tile-body">
+            <span class="cat-tile-title">집·계약</span>
+            <span class="cat-tile-sub">2편 · 원격 집 구하기, 15·16구 비교</span>
+          </span>
+          <span class="cat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="cat-tile tappable" type="button" data-cat="school" onclick="openGuideView('school')">
           <span class="icon-badge" aria-hidden="true">🎒</span>
-          <div class="guide-head-text">
-            <h3>CASNAV 예약 및 제출 서류</h3>
-            <p class="guide-sub">프랑스 공립 중·고 편입 첫 관문</p>
-          </div>
-          <span class="guide-tag">학교·CASNAV</span>
-        </div>
-        <div class="guide-body">
-          <p>프랑스 공립 중·고등학교 편입을 위해서는 파리 학구(아카데미 드 파리) CASNAV 평가 예약이 먼저입니다.</p>
-          <ul>
-            <li>여권 사본과 생년월일을 정확히 대조합니다. 예약증과 서류의 생년월일이 다르면 당일 현장에서 정정합니다.</li>
-            <li>파리(75) 안 거주지 주소(계약서)를 확정한 뒤 서류를 냅니다. 파리 밖(오드센 92 등) 주소면 파리 CASNAV 예약이 무효가 됩니다.</li>
-            <li>가족관계·기본증명서, 재학증명서 등은 불어 공증번역본으로 준비하고, 예방접종증명서는 최종 등록 때 냅니다.</li>
-            <li>배정 통지는 우편으로만 오며 보통 2~3주 걸리므로 겨울방학 일정을 함께 봅니다.</li>
-            <li>포털 접속 지연 시 파리 업무시간에 재접속하거나 공식 이메일 문의를 병행합니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-school-ics" data-cat="school" data-date="2026-12-21">
-        <div class="guide-head">
-          <span class="icon-badge" aria-hidden="true">📚</span>
-          <div class="guide-head-text">
-            <h3>파리 국제학교 vs 공립학교</h3>
-            <p class="guide-sub">특례 기준·입학허가서·학비 비교</p>
-          </div>
-          <span class="guide-tag">학교·CASNAV</span>
-        </div>
-        <div class="guide-body">
-          <p>자녀의 영어·불어 준비도와 귀국 후 재외국민 특례 일정을 함께 놓고 결정합니다.</p>
-          <ul>
-            <li><strong>ICS Paris</strong>: 15구(23 rue de Cronstadt)에 있는 국제학교입니다. 2026-27학년도 Grade 9 기준 연 학비 €32,475에 등록비 €3,000·발전기금 €3,750·노트북 약 €700이 별도로 붙습니다.</li>
-            <li><strong>공립학교</strong>: 학비와 교과서가 무상이고, 급식은 소득분위에 따라 한 끼 최대 약 €7입니다. 편입은 CASNAV 평가와 UPE2A(프랑스어 적응 반) 배정을 거칩니다.</li>
-            <li>입학허가서·등록증명서는 비자 및 재외국민 특례 증빙에 활용됩니다.</li>
-            <li>첫 등교일과 가족 출국일을 먼저 맞춰 두어야 체류일수 계산이 어긋나지 않습니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-visa-entry" data-cat="visa" data-date="2026-12-23">
-        <div class="guide-head">
+          <span class="cat-tile-body">
+            <span class="cat-tile-title">학교·CASNAV</span>
+            <span class="cat-tile-sub">2편 · CASNAV 서류, 국제학교 비교</span>
+          </span>
+          <span class="cat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="cat-tile tappable" type="button" data-cat="visa" onclick="openGuideView('visa')">
           <span class="icon-badge" aria-hidden="true">🛂</span>
-          <div class="guide-head-text">
-            <h3>파리 CDG 입국심사·세관·택시</h3>
-            <p class="guide-sub">장기비자 EES 면제·택시 정액 56·65€</p>
-          </div>
-          <span class="guide-tag">비자·입국</span>
-        </div>
-        <div class="guide-body">
-          <p>2026년 12월 기준 장기비자 입국 절차입니다.</p>
-          <ul>
-            <li>EU EES(입출국 기록 시스템)는 90일 이내 단기 체류자용입니다. 장기비자(VLS-TS) 소지자는 지문·얼굴 등록 대상에서 면제되어 일반 유인 심사대를 이용합니다.</li>
-            <li>입국 후 3개월 안에 VLS-TS 온라인 유효화(administration-etrangers-en-france.interieur.gouv.fr)를 마쳐야 합니다.</li>
-            <li>입국 시 여권·비자·집 계약서·입학허가서 인쇄본을 기내 휴대합니다.</li>
-            <li>공식 Taxi Parisien 정액(2026년): 센강 북쪽 우안(1~4·8~12·16~20구) 56€, 남쪽 좌안(5~7·13~15구) 65€. 15구는 좌안 65€, 16구는 우안 56€이며 양방향·짐 포함 요금입니다.</li>
-            <li>택시를 예약 호출하면 즉시 4€, 사전 예약 7€의 추가 요금이 붙습니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-visa-prep" data-cat="visa" data-date="2026-12-22">
-        <div class="guide-head">
-          <span class="icon-badge" aria-hidden="true">🛫</span>
-          <div class="guide-head-text">
-            <h3>동반 비지터 비자 주의사항</h3>
-            <p class="guide-sub">현지 수익 제한·한국 플랫폼 운영</p>
-          </div>
-          <span class="guide-tag">비자·입국</span>
-        </div>
-        <div class="guide-body">
-          <p>프랑스 비지터(long séjour visiteur) 비자는 프랑스 현지 취업·사업 권한이 없습니다. 한국에서 하던 온라인 콘텐츠 수익화는 한국 플랫폼과 한국 계좌 기반으로 설계하는 것이 안전합니다.</p>
-          <ul>
-            <li>비지터 비자로는 프랑스 현지에 고용되어 급여를 받거나 현지에 사업자 등록을 할 수 없습니다.</li>
-            <li>한국 플랫폼·한국 계좌로 받는 수익은 출처와 신고 방식을 비자 유형과 체류 신분에 맞춰 확인합니다.</li>
-            <li>세금과 거주 지위는 비자 유형마다 달라, 결정 전에 대사관과 세무 전문가의 최신 확인을 권합니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-life-remit" data-cat="life" data-date="2026-12-23">
-        <div class="guide-head">
+          <span class="cat-tile-body">
+            <span class="cat-tile-title">비자·입국</span>
+            <span class="cat-tile-sub">2편 · CDG 입국·택시, 동반 비자</span>
+          </span>
+          <span class="cat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="cat-tile tappable" type="button" data-cat="life" onclick="openGuideView('life')">
           <span class="icon-badge" aria-hidden="true">💳</span>
-          <div class="guide-head-text">
-            <h3>체크카드 한도 넘길 때 해외송금</h3>
-            <p class="guide-sub">유로 IBAN·BIC·참조번호 입력법</p>
-          </div>
-          <span class="guide-tag">송금·교통·생활</span>
-        </div>
-        <div class="guide-body">
-          <p>보증금·수수료·첫 달 월세를 합친 초기 비용이 3,000€를 넘으면 한국 카드 한도에 걸리기 쉽습니다.</p>
-          <ul>
-            <li>부동산에 IBAN·BIC·참조번호(Reference)를 요청합니다.</li>
-            <li>은행 앱에서 유로(EUR) 송금 시 수수료 부담 방식은 OUR(송금인 부담)로 선택합니다.</li>
-            <li>송금 완료 화면이나 영수증을 캡처해 부동산에 불어·영어로 회신합니다.</li>
-            <li>SWIFT 해외송금은 반영에 영업일 1~2일이 걸릴 수 있으니 입금 확인 후 최종 계약서를 받습니다.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="guide-card" id="article-life-lang" data-cat="life" data-date="2026-12-20">
-        <div class="guide-head">
-          <span class="icon-badge" aria-hidden="true">🥐</span>
-          <div class="guide-head-text">
-            <h3>파리 시청 어학 강좌 신청법</h3>
-            <p class="guide-sub">사설 어학원 대비 1/7~1/10 비용</p>
-          </div>
-          <span class="guide-tag">송금·교통·생활</span>
-        </div>
-        <div class="guide-body">
-          <p>사설 어학원(4개월 300만~440만 원 수준) 대신 파리 시청 성인 강좌(Cours d’Adultes de Paris)를 활용하면 60시간 160€, 120시간 300€ 수준으로 배울 수 있습니다.</p>
-          <ul>
-            <li>대상: 만 18세 이상이면 파리 거주자가 아니어도 지원할 수 있습니다.</li>
-            <li>2026-27학년도 2학기: 신청 2027년 1월 5일~25일, 수업 2027년 2월 22일~6월 28일.</li>
-            <li>FLE 60시간 160€, 120시간 300€이며 RSA·ASS·AAH 수급자는 반값입니다.</li>
-            <li>‘Mon Paris’ 계정을 만들고 scap.paris.fr에서 접수하며, 한 번에 최대 3개 과정까지 지원할 수 있습니다.</li>
-            <li>첫 수업에서 레벨 테스트를 봅니다.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="card" id="check-section" aria-labelledby="check-title">
-    <div class="section-head">
-      <h2 id="check-title">파리 준비 체크리스트</h2>
-      <span id="check-count">0개 완료</span>
-    </div>
-    <div class="check-list" id="check-list"></div>
-  </section>
-
-  <section class="card" id="packing-section" aria-labelledby="packing-title">
-    <div class="pack-head" id="pack-head">
-      <span class="icon-badge" aria-hidden="true">🧳</span>
-      <div class="pack-head-text">
-        <h2 id="packing-title">파리 이주 준비물 체크리스트</h2>
-        <div class="pack-head-meta">
-          <span>준비물 <strong id="pack-total">56</strong>개</span>
-          <span aria-hidden="true">·</span>
-          <span id="pack-count">0 / 56 완료</span>
-        </div>
+          <span class="cat-tile-body">
+            <span class="cat-tile-title">송금·교통·생활</span>
+            <span class="cat-tile-sub">2편 · 해외송금, 파리 시청 어학</span>
+          </span>
+          <span class="cat-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
-      <button class="pack-toggle-btn tappable" id="pack-toggle" type="button" aria-expanded="false" aria-controls="pack-body">
-        <span id="pack-toggle-text">펼쳐보기</span>
-        <span class="pack-caret" aria-hidden="true">▾</span>
+      <button class="all-guides-btn tappable" type="button" onclick="openGuideView('all')">
+        <span>실전 가이드 전체 보기 <span class="all-guides-count">8편</span></span>
+        <span aria-hidden="true">→</span>
       </button>
-    </div>
-    <div class="pack-body" id="pack-body" hidden>
-      <p class="pack-intro">이사 짐을 싸기 전에 항목을 하나씩 눌러 체크해 보세요. 체크 상태는 이 브라우저에만 저장되고, 빠진 준비물은 직접 추가할 수 있어요.</p>
-      <div class="pack-progress-row">
-        <span>준비물 체크 진행률</span>
-        <strong id="pack-percent">0%</strong>
-      </div>
-      <div class="pack-bar-track" id="pack-bar-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="pack-bar-fill" id="pack-bar"></div>
-      </div>
-      <div class="tabs pack-tabs" id="pack-tabs" role="group" aria-label="준비물 카테고리 필터"></div>
-      <div class="pack-tools">
-        <button class="pack-tool" type="button" id="pack-hide" aria-pressed="false">미완료만 보기</button>
-      </div>
-      <div id="pack-groups"></div>
-      <details class="pack-add" id="pack-add">
-        <summary>＋ 빠진 준비물 추가</summary>
-        <form class="pack-add-form" id="pack-add-form" autocomplete="off">
-          <label class="sr-only" for="pack-add-name">준비물 이름</label>
-          <input class="pack-input" id="pack-add-name" type="text" maxlength="60" placeholder="예: 물티슈, 접이식 빨래건조대">
-          <label class="sr-only" for="pack-add-cat">카테고리</label>
-          <select class="pack-select" id="pack-add-cat"></select>
-          <button class="pack-add-btn" type="submit">추가</button>
-        </form>
-      </details>
-    </div>
-  </section>
+    </section>
 
-  <section class="card" id="pdf-section" aria-labelledby="pdf-title">
-    <div class="section-head">
-      <h2 id="pdf-title">요약 압축 PDF</h2>
-      <span>판매용 상품 시안</span>
-    </div>
-    <div class="grid-3">
-      <div class="pdf-card">
-        <div class="pdf-top">
-          <span class="icon-badge" aria-hidden="true">🔑</span>
-          <div>
-            <div class="tile-title">파리 집 계약·송금 초압축 PDF</div>
-            <div class="pdf-price">19,000원</div>
+    <section class="card" id="check-section" aria-labelledby="check-title">
+      <div class="section-head">
+        <h2 id="check-title">파리 준비 체크리스트</h2>
+        <span id="check-count">0개 완료</span>
+      </div>
+      <div class="check-list" id="check-list"></div>
+    </section>
+
+    <section class="card" id="packing-section" aria-labelledby="packing-title">
+      <div class="pack-head" id="pack-head">
+        <span class="icon-badge" aria-hidden="true">🧳</span>
+        <div class="pack-head-text">
+          <h2 id="packing-title">파리 이주 준비물 체크리스트</h2>
+          <div class="pack-head-meta">
+            <span>준비물 <strong id="pack-total">56</strong>개</span>
+            <span aria-hidden="true">·</span>
+            <span id="pack-count">0 / 56 완료</span>
           </div>
         </div>
-        <div class="pdf-meta">15·16구 비교, 프랑스 부동산 서류 13종, 체크카드 한도 해결 및 해외송금 실전 가이드</div>
-        <div class="pdf-actions">
-          <button class="btn tappable" type="button" onclick="openToc('pdf-housing')">목차 보기</button>
-          <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-housing')">신청·문의</button>
-        </div>
+        <button class="pack-toggle-btn tappable" id="pack-toggle" type="button" aria-expanded="false" aria-controls="pack-body">
+          <span id="pack-toggle-text">펼쳐보기</span>
+          <span class="pack-caret" aria-hidden="true">▾</span>
+        </button>
       </div>
+      <div class="pack-body" id="pack-body" hidden>
+        <p class="pack-intro">이사 짐을 싸기 전에 항목을 하나씩 눌러 체크해 보세요. 체크 상태는 이 브라우저에만 저장되고, 빠진 준비물은 직접 추가할 수 있어요.</p>
+        <div class="pack-progress-row">
+          <span>준비물 체크 진행률</span>
+          <strong id="pack-percent">0%</strong>
+        </div>
+        <div class="pack-bar-track" id="pack-bar-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="pack-bar-fill" id="pack-bar"></div>
+        </div>
+        <div class="tabs pack-tabs" id="pack-tabs" role="group" aria-label="준비물 카테고리 필터"></div>
+        <div class="pack-tools">
+          <button class="pack-tool" type="button" id="pack-hide" aria-pressed="false">미완료만 보기</button>
+        </div>
+        <div id="pack-groups"></div>
+        <details class="pack-add" id="pack-add">
+          <summary>＋ 빠진 준비물 추가</summary>
+          <form class="pack-add-form" id="pack-add-form" autocomplete="off">
+            <label class="sr-only" for="pack-add-name">준비물 이름</label>
+            <input class="pack-input" id="pack-add-name" type="text" maxlength="60" placeholder="예: 물티슈, 접이식 빨래건조대">
+            <label class="sr-only" for="pack-add-cat">카테고리</label>
+            <select class="pack-select" id="pack-add-cat"></select>
+            <button class="pack-add-btn" type="submit">추가</button>
+          </form>
+        </details>
+      </div>
+    </section>
 
-      <div class="pdf-card">
-        <div class="pdf-top">
-          <span class="icon-badge" aria-hidden="true">🎒</span>
-          <div>
-            <div class="tile-title">파리 공립학교·CASNAV PDF</div>
-            <div class="pdf-price">15,000원</div>
+    <section class="card" id="pdf-section" aria-labelledby="pdf-title">
+      <div class="section-head">
+        <h2 id="pdf-title">요약 압축 PDF</h2>
+        <span>판매용 상품 시안</span>
+      </div>
+      <div class="grid-3">
+        <div class="pdf-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">🔑</span>
+            <div>
+              <div class="tile-title">파리 집 계약·송금 초압축 PDF</div>
+              <div class="pdf-price">19,000원</div>
+            </div>
+          </div>
+          <div class="pdf-meta">15·16구 비교, 프랑스 부동산 서류 13종, 체크카드 한도 해결 및 해외송금 실전 가이드</div>
+          <div class="pdf-actions">
+            <button class="btn tappable" type="button" onclick="openToc('pdf-housing')">목차 보기</button>
+            <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-housing')">신청·문의</button>
           </div>
         </div>
-        <div class="pdf-meta">파리 공립 중·고 편입 절차, CASNAV 예약·평가 준비, 국제학교(ICS) 병행 비교표</div>
-        <div class="pdf-actions">
-          <button class="btn tappable" type="button" onclick="openToc('pdf-school')">목차 보기</button>
-          <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-school')">신청·문의</button>
-        </div>
-      </div>
 
-      <div class="pdf-card">
-        <div class="pdf-top">
-          <span class="icon-badge" aria-hidden="true">☕</span>
-          <div>
-            <div class="tile-title">입국 첫 주 생존·정착 PDF</div>
-            <div class="pdf-price">12,000원</div>
+        <div class="pdf-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">🎒</span>
+            <div>
+              <div class="tile-title">파리 공립학교·CASNAV PDF</div>
+              <div class="pdf-price">15,000원</div>
+            </div>
+          </div>
+          <div class="pdf-meta">파리 공립 중·고 편입 절차, CASNAV 예약·평가 준비, 국제학교(ICS) 병행 비교표</div>
+          <div class="pdf-actions">
+            <button class="btn tappable" type="button" onclick="openToc('pdf-school')">목차 보기</button>
+            <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-school')">신청·문의</button>
           </div>
         </div>
-        <div class="pdf-meta">CDG 입국심사·택시 정액(56·65€), 유심, 주택보험·전기 개통, 파리 시청 어학 강좌 신청</div>
-        <div class="pdf-actions">
-          <button class="btn tappable" type="button" onclick="openToc('pdf-firstweek')">목차 보기</button>
-          <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-firstweek')">신청·문의</button>
+
+        <div class="pdf-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">☕</span>
+            <div>
+              <div class="tile-title">입국 첫 주 생존·정착 PDF</div>
+              <div class="pdf-price">12,000원</div>
+            </div>
+          </div>
+          <div class="pdf-meta">CDG 입국심사·택시 정액(56·65€), 유심, 주택보험·전기 개통, 파리 시청 어학 강좌 신청</div>
+          <div class="pdf-actions">
+            <button class="btn tappable" type="button" onclick="openToc('pdf-firstweek')">목차 보기</button>
+            <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-firstweek')">신청·문의</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="card" aria-labelledby="recent-title">
-    <div class="section-head">
-      <h2 id="recent-title">봉주르 파리가 최근 업데이트한 글들</h2>
-      <span>무료 유입 콘텐츠</span>
+  </div>
+
+  <div class="view" id="view-guide" hidden>
+    <div class="guide-topbar">
+      <button class="guide-back-btn tappable" type="button" onclick="goHome()">
+        <span aria-hidden="true">←</span> 첫 화면으로
+      </button>
+      <span class="guide-view-label">실전 가이드</span>
     </div>
-    <div id="recent-list"></div>
-  </section>
+    <section class="card" id="guides-section" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">실전 가이드</h2>
+        <span id="guide-count">8편</span>
+      </div>
+      <div class="tabs" id="cat-tabs" role="tablist" aria-label="가이드 주제">
+        <button class="chip active tappable" type="button" role="tab" aria-selected="true" data-cat="all">전체</button>
+        <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="housing">집·계약</button>
+        <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="school">학교·CASNAV</button>
+        <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="visa">비자·입국</button>
+        <button class="chip tappable" type="button" role="tab" aria-selected="false" data-cat="life">송금·교통·생활</button>
+      </div>
+
+      <div class="guide-grid" id="guide-list">
+        <article class="guide-card" id="article-housing-fast" data-cat="housing" data-date="2026-12-23">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🏠</span>
+            <div class="guide-head-text">
+              <h3>원격으로 파리 집 구하기 순서</h3>
+              <p class="guide-sub">부동산 문의부터 전자서명·송금까지</p>
+            </div>
+            <span class="guide-tag">집·계약</span>
+          </div>
+          <div class="guide-body">
+            <p>한국에서 파리 집을 구할 때는 서류를 미리 한 번에 묶어 두는 것이 핵심입니다.</p>
+            <ul>
+              <li>1단계: 15·16구 중심으로 예산(관리비 포함), 중앙난방(chauffage collectif), 지하철·버스 무환승 동선을 먼저 확인합니다.</li>
+              <li>2단계: 여권·재직·파견증명서·소득증빙을 불어(또는 영문) 공증번역본으로 한 번에 준비합니다.</li>
+              <li>3단계: 집주인 승낙 후 전자서명을 진행합니다. 휴대폰 대신 이메일로 인증코드를 받도록 요청할 수 있습니다.</li>
+              <li>4단계: 보증금·수수료·첫 달 월세가 카드 한도를 넘으면 IBAN 계좌로 해외송금하고, 송금 확인증을 첨부해 회신합니다.</li>
+            </ul>
+            <p>참고로 프랑스 파리의 부동산·기관은 전화 연결이 잘 안 되거나 자동응답으로 넘어가는 경우가 많아, 보통 이메일로 문의하고 메일 답장을 기다리는 것이 기본입니다.</p>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-housing-1516" data-cat="housing" data-date="2026-12-23">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🗺️</span>
+            <div class="guide-head-text">
+              <h3>파리 15구 vs 16구 실거주 비교</h3>
+              <p class="guide-sub">조용한 가족 주거 vs '파리의 강남'·센강 입지</p>
+            </div>
+            <span class="guide-tag">집·계약</span>
+          </div>
+          <div class="guide-body">
+            <p>가족 단위 이주에서 가장 많이 고민하는 두 구역의 특징입니다.</p>
+            <ul>
+              <li><strong>15구</strong>: 차분하고 조용한 대표 가족 주거 지역입니다. 한국인 가족 선호도가 높고 한인마트와 생활 편의시설이 잘 갖춰져 있으며 대중교통 노선이 촘촘합니다. ICS Paris 등 국제학교가 15구에 있어 통학과 실생활 편의가 뛰어납니다.</li>
+              <li><strong>16구</strong>: 흔히 '파리의 강남'으로 불리는 대표 고급 주거·부촌입니다. 센강변과 트로카데로(에펠탑 조망)·개선문 등 파리 핵심 관광지와 바로 연결되고, 대사관과 불로뉴 숲(공원), 프랑스 공립 명문 학군(UPE2A 포함)을 우선할 때 유리합니다.</li>
+              <li><strong>UPE2A</strong>: 프랑스어가 서툰 신입 학생을 위한 공립학교 적응 반으로, 16구에서는 Collège Molière 등에서 운영합니다.</li>
+            </ul>
+            <p>조용한 가족 생활과 국제학교 통학을 우선하면 15구, '파리의 강남' 같은 입지·관광지 접근성과 공립 명문 학군을 우선하면 16구가 잘 맞습니다.</p>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-school-casnav" data-cat="school" data-date="2026-12-22">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🎒</span>
+            <div class="guide-head-text">
+              <h3>CASNAV 예약 및 제출 서류</h3>
+              <p class="guide-sub">프랑스 공립 중·고 편입 첫 관문</p>
+            </div>
+            <span class="guide-tag">학교·CASNAV</span>
+          </div>
+          <div class="guide-body">
+            <p>프랑스 공립 중·고등학교 편입을 위해서는 파리 학구(아카데미 드 파리) CASNAV 평가 예약이 먼저입니다.</p>
+            <ul>
+              <li>여권 사본과 생년월일을 정확히 대조합니다. 예약증과 서류의 생년월일이 다르면 당일 현장에서 정정합니다.</li>
+              <li>파리(75) 안 거주지 주소(계약서)를 확정한 뒤 서류를 냅니다. 파리 밖(오드센 92 등) 주소면 파리 CASNAV 예약이 무효가 됩니다.</li>
+              <li>가족관계·기본증명서, 재학증명서 등은 불어 공증번역본으로 준비하고, 예방접종증명서는 최종 등록 때 냅니다.</li>
+              <li>배정 통지는 우편으로만 오며 보통 2~3주 걸리므로 겨울방학 일정을 함께 봅니다.</li>
+              <li>포털 접속 지연 시 파리 업무시간에 재접속하거나 공식 이메일 문의를 병행합니다.</li>
+              <li>전화는 연결이 잘 안 되거나 자동응답으로 넘어가는 경우가 많아, 학교·기관 문의는 이메일로 보내고 답장을 기다리는 것이 기본입니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-school-ics" data-cat="school" data-date="2026-12-21">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">📚</span>
+            <div class="guide-head-text">
+              <h3>파리 국제학교 vs 공립학교</h3>
+              <p class="guide-sub">특례 기준·입학허가서·학비 비교</p>
+            </div>
+            <span class="guide-tag">학교·CASNAV</span>
+          </div>
+          <div class="guide-body">
+            <p>자녀의 영어·불어 준비도와 귀국 후 재외국민 특례 일정을 함께 놓고 결정합니다.</p>
+            <ul>
+              <li><strong>ICS Paris</strong>: 15구(23 rue de Cronstadt)에 있는 국제학교입니다. 2026-27학년도 Grade 9 기준 연 학비 €32,475에 등록비 €3,000·발전기금 €3,750·노트북 약 €700이 별도로 붙습니다.</li>
+              <li><strong>공립학교</strong>: 학비와 교과서가 무상이고, 급식은 소득분위에 따라 한 끼 최대 약 €7입니다. 편입은 CASNAV 평가와 UPE2A(프랑스어 적응 반) 배정을 거칩니다.</li>
+              <li>입학허가서·등록증명서는 비자 및 재외국민 특례 증빙에 활용됩니다.</li>
+              <li>첫 등교일과 가족 출국일을 먼저 맞춰 두어야 체류일수 계산이 어긋나지 않습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-visa-entry" data-cat="visa" data-date="2026-12-23">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🛂</span>
+            <div class="guide-head-text">
+              <h3>파리 CDG 입국심사·세관·택시</h3>
+              <p class="guide-sub">장기비자 EES 면제·택시 정액 56·65€</p>
+            </div>
+            <span class="guide-tag">비자·입국</span>
+          </div>
+          <div class="guide-body">
+            <p>2026년 12월 기준 장기비자 입국 절차입니다.</p>
+            <ul>
+              <li>EU EES(입출국 기록 시스템)는 90일 이내 단기 체류자용입니다. 장기비자(VLS-TS) 소지자는 지문·얼굴 등록 대상에서 면제되어 일반 유인 심사대를 이용합니다.</li>
+              <li>입국 후 3개월 안에 VLS-TS 온라인 유효화(administration-etrangers-en-france.interieur.gouv.fr)를 마쳐야 합니다.</li>
+              <li>입국 시 여권·비자·집 계약서·입학허가서 인쇄본을 기내 휴대합니다.</li>
+              <li>공식 Taxi Parisien 정액(2026년): 센강 북쪽 우안(1~4·8~12·16~20구) 56€, 남쪽 좌안(5~7·13~15구) 65€. 15구는 좌안 65€, 16구는 우안 56€이며 양방향·짐 포함 요금입니다.</li>
+              <li>택시를 예약 호출하면 즉시 4€, 사전 예약 7€의 추가 요금이 붙습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-visa-prep" data-cat="visa" data-date="2026-12-22">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🛫</span>
+            <div class="guide-head-text">
+              <h3>동반 비지터 비자 주의사항</h3>
+              <p class="guide-sub">현지 수익 제한·한국 플랫폼 운영</p>
+            </div>
+            <span class="guide-tag">비자·입국</span>
+          </div>
+          <div class="guide-body">
+            <p>프랑스 비지터(long séjour visiteur) 비자는 프랑스 현지 취업·사업 권한이 없습니다. 한국에서 하던 온라인 콘텐츠 수익화는 한국 플랫폼과 한국 계좌 기반으로 설계하는 것이 안전합니다.</p>
+            <ul>
+              <li>비지터 비자로는 프랑스 현지에 고용되어 급여를 받거나 현지에 사업자 등록을 할 수 없습니다.</li>
+              <li>한국 플랫폼·한국 계좌로 받는 수익은 출처와 신고 방식을 비자 유형과 체류 신분에 맞춰 확인합니다.</li>
+              <li>세금과 거주 지위는 비자 유형마다 달라, 결정 전에 대사관과 세무 전문가의 최신 확인을 권합니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-life-remit" data-cat="life" data-date="2026-12-23">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">💳</span>
+            <div class="guide-head-text">
+              <h3>체크카드 한도 넘길 때 해외송금</h3>
+              <p class="guide-sub">유로 IBAN·BIC·참조번호 입력법</p>
+            </div>
+            <span class="guide-tag">송금·교통·생활</span>
+          </div>
+          <div class="guide-body">
+            <p>보증금·수수료·첫 달 월세를 합친 초기 비용이 3,000€를 넘으면 한국 카드 한도에 걸리기 쉽습니다.</p>
+            <ul>
+              <li>부동산에 IBAN·BIC·참조번호(Reference)를 요청합니다.</li>
+              <li>은행 앱에서 유로(EUR) 송금 시 수수료 부담 방식은 OUR(송금인 부담)로 선택합니다.</li>
+              <li>송금 완료 화면이나 영수증을 캡처해 부동산에 불어·영어로 회신합니다.</li>
+              <li>SWIFT 해외송금은 반영에 영업일 1~2일이 걸릴 수 있으니 입금 확인 후 최종 계약서를 받습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="guide-card" id="article-life-lang" data-cat="life" data-date="2026-12-20">
+          <div class="guide-head">
+            <span class="icon-badge" aria-hidden="true">🥐</span>
+            <div class="guide-head-text">
+              <h3>파리 시청 어학 강좌 신청법</h3>
+              <p class="guide-sub">사설 어학원 대비 1/7~1/10 비용</p>
+            </div>
+            <span class="guide-tag">송금·교통·생활</span>
+          </div>
+          <div class="guide-body">
+            <p>사설 어학원(4개월 300만~440만 원 수준) 대신 파리 시청 성인 강좌(Cours d’Adultes de Paris)를 활용하면 60시간 160€, 120시간 300€ 수준으로 배울 수 있습니다.</p>
+            <ul>
+              <li>대상: 만 18세 이상이면 파리 거주자가 아니어도 지원할 수 있습니다.</li>
+              <li>2026-27학년도 2학기: 신청 2027년 1월 5일~25일, 수업 2027년 2월 22일~6월 28일.</li>
+              <li>FLE 60시간 160€, 120시간 300€이며 RSA·ASS·AAH 수급자는 반값입니다.</li>
+              <li>‘Mon Paris’ 계정을 만들고 scap.paris.fr에서 접수하며, 한 번에 최대 3개 과정까지 지원할 수 있습니다.</li>
+              <li>첫 수업에서 레벨 테스트를 봅니다.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">봉주르 파리가 최근 업데이트한 글들</h2>
+        <span>무료 유입 콘텐츠</span>
+      </div>
+      <div id="recent-list"></div>
+    </section>
+  </div>
 
   <footer class="footer">
     <p><strong>행복한 파리생활, 봉주르 파리</strong> · 파리 이주·한달살기 실전 가이드</p>
@@ -1366,15 +1540,15 @@ html, body {
 </div>
 
 <script>
+// 체크 저장 키(pg_check_*)는 항목별 id에 묶여 있으므로, 기존 항목의 id는 그대로 이어 씁니다.
 const CHECKLIST = [
-  { id: 'c1', text: '가족 출국일 및 재외국민 특례 체류일수 기준 확정', tag: 'D-30' },
-  { id: 'c2', text: '파리 집 계약서 전자서명 및 1차 송금 완료', tag: 'D-20' },
-  { id: 'c3', text: '입주 전 프랑스 주택보험·전기 개통 준비', tag: 'D-14' },
-  { id: 'c4', text: '자녀 학교(국제학교/CASNAV) 최종 서류 확인', tag: 'D-14' },
-  { id: 'c5', text: '여권·비자·계약서·입학허가서 인쇄본 챙기기', tag: 'D-3' },
-  { id: 'c6', text: '파리 공항 도착 후 유심 개통 및 나비고 교통카드 등록', tag: '입국일' },
-  { id: 'c7', text: '유로 계좌(N26 등) 현지 주소 등록 및 정착', tag: '첫 주' },
-  { id: 'c8', text: '파리 시청 성인 어학 강좌 신청(1월 5~25일)', tag: '1월' }
+  { id: 'c2', text: '파리 집 구하기 (계약서 전자서명 및 1차 송금)', tag: 'D-30' },
+  { id: 'c9', text: '프랑스 장기 비자 만들기 (서류 준비 및 발급)', tag: 'D-30' },
+  { id: 'c3', text: '집 보험(주택보험)·전기 개통 가입', tag: 'D-14' },
+  { id: 'c4', text: '자녀 학교·CASNAV 신청 및 서류 확인', tag: 'D-14' },
+  { id: 'c7', text: '유로 계좌(통장) 개설 및 현지 주소 등록', tag: '입국 후' },
+  { id: 'c6', text: '입국 후 프랑스 휴대폰(유심) 개통 및 교통카드(나비고)', tag: '입국 후' },
+  { id: 'c5', text: '여권·비자·계약서·입학허가서 출력본 챙기기', tag: 'D-3' }
 ];
 
 const PDFS = {
@@ -1411,7 +1585,22 @@ function scrollToId(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+const GUIDE_CATS = { housing: '집·계약', school: '학교·CASNAV', visa: '비자·입국', life: '송금·교통·생활' };
+const homeViewEl = document.getElementById('view-home');
+const guideViewEl = document.getElementById('view-guide');
+
+function guideHashFor(cat) {
+  return (cat && GUIDE_CATS[cat]) ? '#guide-' + cat : '#guide';
+}
+
+function guideCatFromHash(hash) {
+  if (hash === '#guide' || hash === '#guides-section') return 'all';
+  const m = /^#guide-(housing|school|visa|life)$/.exec(hash);
+  return m ? m[1] : null;
+}
+
 function filterCategory(cat) {
+  if (!(cat === 'all' || GUIDE_CATS[cat])) cat = 'all';
   document.querySelectorAll('#cat-tabs .chip').forEach(c => {
     const on = c.dataset.cat === cat;
     c.classList.toggle('active', on);
@@ -1423,23 +1612,107 @@ function filterCategory(cat) {
     card.hidden = !show;
     if (show) visible++;
   });
-  document.getElementById('guide-count').textContent = `실전 가이드 ${visible}편`;
+  document.getElementById('guide-count').textContent = `${visible}편`;
+  return cat;
+}
+
+function showView(view, cat) {
+  if (view === 'guide') {
+    homeViewEl.hidden = true;
+    guideViewEl.hidden = false;
+    filterCategory(cat || 'all');
+  } else {
+    guideViewEl.hidden = true;
+    homeViewEl.hidden = false;
+  }
+}
+
+function openGuideView(cat) {
+  cat = (cat === 'all' || GUIDE_CATS[cat]) ? cat : 'all';
+  const hash = guideHashFor(cat);
+  if (window.location.hash !== hash) {
+    try { history.pushState({ view: 'guide', cat: cat, fromHome: !homeViewEl.hidden }, '', hash); }
+    catch (e) { window.location.hash = hash; }
+  }
+  showView('guide', cat);
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  if (history.state && history.state.fromHome) {
+    history.back();
+    return;
+  }
+  try { history.replaceState({ view: 'home' }, '', location.pathname + location.search); }
+  catch (e) {}
+  showView('home');
+  window.scrollTo(0, 0);
 }
 
 document.getElementById('cat-tabs').addEventListener('click', (e) => {
   const btn = e.target.closest('.chip');
   if (!btn) return;
-  filterCategory(btn.dataset.cat);
+  const cat = filterCategory(btn.dataset.cat);
+  if (!guideViewEl.hidden) {
+    const state = Object.assign({}, history.state || {}, { view: 'guide', cat: cat });
+    try { history.replaceState(state, '', guideHashFor(cat)); } catch (err) {}
+  }
 });
 
-function jumpToArticle(id) {
-  filterCategory('all');
+function scrollToArticle(id) {
   const el = document.getElementById('article-' + id);
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   el.classList.add('flash');
   setTimeout(() => el.classList.remove('flash'), 1400);
 }
+
+function jumpToArticle(id) {
+  const el = document.getElementById('article-' + id);
+  if (!el) return;
+  if (guideViewEl.hidden) {
+    if (window.location.hash !== '#guide') {
+      try { history.pushState({ view: 'guide', cat: 'all', fromHome: !homeViewEl.hidden }, '', '#guide'); }
+      catch (e) { window.location.hash = '#guide'; }
+    }
+    showView('guide', 'all');
+    window.scrollTo(0, 0);
+  } else {
+    filterCategory('all');
+    const state = Object.assign({}, history.state || {}, { view: 'guide', cat: 'all' });
+    try { history.replaceState(state, '', '#guide'); } catch (err) {}
+  }
+  scrollToArticle(id);
+}
+
+function applyRoute() {
+  const hash = window.location.hash;
+  const cat = guideCatFromHash(hash);
+  if (cat) {
+    showView('guide', cat);
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (hash.indexOf('#article-') === 0) {
+    showView('guide', 'all');
+    window.scrollTo(0, 0);
+    scrollToArticle(hash.slice('#article-'.length));
+    return;
+  }
+  showView('home');
+  if (hash === '#packing-section' && typeof window.openPackingSection === 'function') {
+    window.openPackingSection(true);
+  } else if (hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ block: 'start' });
+  }
+  if (!history.state) {
+    try { history.replaceState({ view: 'home' }, '', location.href); } catch (e) {}
+  }
+}
+
+window.addEventListener('popstate', applyRoute);
+window.addEventListener('hashchange', applyRoute);
 
 function renderChecklist() {
   const list = document.getElementById('check-list');
@@ -1995,6 +2268,7 @@ document.addEventListener('keydown', (e) => {
 
 renderChecklist();
 renderRecent();
+applyRoute();
 </script>
 </body>
 </html>
