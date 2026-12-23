@@ -62,7 +62,7 @@
       "@type": "ItemList",
       "name": "파리 이주·한달살기 실전 가이드",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "원격으로 파리 집 구하기 순서", "url": "https://happyparislife.github.io/#article-housing-fast" },
+        { "@type": "ListItem", "position": 1, "name": "인터넷으로 파리 집 구하기 (11단계)", "url": "https://happyparislife.github.io/#article-housing-fast" },
         { "@type": "ListItem", "position": 2, "name": "파리 15구 vs 16구 실거주 비교", "url": "https://happyparislife.github.io/#article-housing-1516" },
         { "@type": "ListItem", "position": 3, "name": "CASNAV 예약 및 제출 서류", "url": "https://happyparislife.github.io/#article-school-casnav" },
         { "@type": "ListItem", "position": 4, "name": "파리 국제학교 vs 공립학교", "url": "https://happyparislife.github.io/#article-school-ics" },
@@ -529,6 +529,44 @@ html, body {
 }
 .guide-body p { margin: 0 0 6px; }
 .guide-body ul { margin: 0; padding-left: 18px; }
+.guide-body ol { margin: 0; padding-left: 20px; }
+.guide-body ol > li { margin-bottom: 10px; }
+.guide-body ol > li:last-child { margin-bottom: 0; }
+.guide-body ol ul { margin: 4px 0 0; padding-left: 16px; font-size: 13px; color: var(--quiet); }
+.guide-body ol ul li { margin-bottom: 3px; }
+.guide-body ol ul li strong { color: var(--text); }
+.guide-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--fill); padding: 1px 5px; border-radius: 6px; word-break: break-all; }
+.guide-body .guide-alert {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgb(217 119 6 / .12);
+  border: 1px solid rgb(217 119 6 / .35);
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+.guide-body .guide-pdf-cta {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgb(0 0 0 / .12);
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+@media (prefers-color-scheme: dark) {
+  .guide-body .guide-pdf-cta { border-top-color: rgb(255 255 255 / .14); }
+}
+.guide-pdf-link {
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .guide-body li { margin-bottom: 4px; }
 .guide-body li:last-child { margin-bottom: 0; }
 .guide-body strong { font-weight: 700; }
@@ -1476,8 +1514,8 @@ html, body {
         <button class="tile tappable" type="button" onclick="jumpToArticle('housing-fast')">
           <span class="icon-badge" aria-hidden="true">🏠</span>
           <div>
-            <div class="tile-title">집 계약 압축법</div>
-            <div class="tile-sub">원격 계약·송금 핵심 순서</div>
+            <div class="tile-title">인터넷으로 파리 집 구하기</div>
+            <div class="tile-sub">부동산 소개부터 키 수령까지 11단계</div>
           </div>
         </button>
         <button class="tile tappable" type="button" onclick="scrollToId('check-section')">
@@ -1521,8 +1559,8 @@ html, body {
         <button class="cat-tile tappable" type="button" data-article="housing-fast" onclick="openGuideArticle('housing-fast')">
           <span class="icon-badge" aria-hidden="true">🏠</span>
           <span class="cat-tile-body">
-            <span class="cat-tile-title">원격으로 파리 집 구하기 순서</span>
-            <span class="cat-tile-sub">집·계약 · 부동산 문의부터 전자서명·송금까지</span>
+            <span class="cat-tile-title">인터넷으로 파리 집 구하기 (11단계)</span>
+            <span class="cat-tile-sub">집·계약 · 추천 부동산 사이트부터 전자서명·키 수령까지</span>
           </span>
           <span class="cat-arrow" aria-hidden="true">→</span>
         </button>
@@ -1626,7 +1664,7 @@ html, body {
               <div class="pdf-price">19,000원</div>
             </div>
           </div>
-          <div class="pdf-meta">15·16구 비교, 부동산 서류 13종, Lodgis·Paris Attitude·PAP·SeLoger 접속 URL과 문의→전자서명→IBAN 송금 순서</div>
+          <div class="pdf-meta">추천 부동산 사이트 6곳 URL, 주재원·학생 서류, 검증·전자서명·IBAN 송금·주택보험·키 수령 비용까지 11단계 순서</div>
           <div class="pdf-actions">
             <button class="btn tappable" type="button" onclick="openToc('pdf-housing')">목차 보기</button>
             <button class="btn primary tappable" type="button" onclick="openInquiry('pdf-housing')">신청·문의</button>
@@ -1692,20 +1730,38 @@ html, body {
           <div class="guide-head">
             <span class="icon-badge" aria-hidden="true">🏠</span>
             <div class="guide-head-text">
-              <h3>원격으로 파리 집 구하기 순서</h3>
-              <p class="guide-sub">부동산 문의부터 전자서명·송금까지</p>
+              <h3>인터넷으로 파리 집 구하기 (11단계)</h3>
+              <p class="guide-sub">부동산 사이트 소개부터 키 수령·입주까지 실전 11단계</p>
             </div>
             <span class="guide-tag">집·계약</span>
           </div>
           <div class="guide-body">
-            <p>한국에서 파리 집을 구할 때는 서류를 미리 한 번에 묶어 두는 것이 핵심입니다.</p>
-            <ul>
-              <li>1단계: 15·16구 중심으로 예산(관리비 포함), 중앙난방(chauffage collectif), 지하철·버스 무환승 동선을 먼저 확인합니다.</li>
-              <li>2단계: 여권·재직·파견증명서·소득증빙을 불어(또는 영문) 공증번역본으로 한 번에 준비합니다.</li>
-              <li>3단계: 집주인 승낙 후 전자서명을 진행합니다. 휴대폰 대신 이메일로 인증코드를 받도록 요청할 수 있습니다.</li>
-              <li>4단계: 보증금·수수료·첫 달 월세가 카드 한도를 넘으면 IBAN 계좌로 해외송금하고, 송금 확인증을 첨부해 회신합니다.</li>
-            </ul>
-            <p>참고로 프랑스 파리의 부동산·기관은 전화 연결이 잘 안 되거나 자동응답으로 넘어가는 경우가 많아, 보통 이메일로 문의하고 메일 답장을 기다리는 것이 기본입니다.</p>
+            <ol>
+              <li><strong>인터넷 부동산 소개 (추천 사이트 6곳)</strong>
+                <ul>
+                  <li><strong>SeLoger</strong> <code>seloger.com</code> — 프랑스 대표 부동산 사이트, 아파트 매매·임대 매물 다수 (우선 추천)</li>
+                  <li><strong>Leboncoin</strong> <code>leboncoin.fr</code> — 개인·중개업소 매물 검색, 다양한 가격대</li>
+                  <li><strong>PAP</strong> <code>pap.fr</code> — 소유자와 직접 거래하는 직거래 사이트(중개수수료 절감)</li>
+                  <li><strong>Bien'ici</strong> <code>bienici.com</code> — 지도 기반으로 지역·가격 비교</li>
+                  <li><strong>Lodgis</strong> <code>lodgis.com</code> — 파리 가구 포함(Meublé) 임대 전문, 원격 계약 가능</li>
+                  <li><strong>Belles Demeures</strong> <code>bellesdemeures.com</code> — 고급 아파트·펜트하우스·럭셔리 부동산</li>
+                  <li><strong>Paris Attitude</strong> <code>parisattitude.com</code> — 가구 포함(Meublé) 전문 사이트도 함께</li>
+                </ul>
+              </li>
+              <li><strong>구별 금액 및 옵션에 맞게 집 선정</strong> — 예산·방 개수·가구 포함(Meublé)·난방·무환승 동선으로 후보 선정</li>
+              <li><strong>유선전화가 잘 안 돼 메일로 연락</strong> — 전화 대신 공식 문의 폼·이메일로 문의하고 답장 대기</li>
+              <li><strong>관련 서류 준비 (주재원·학생 등)</strong> — 주재원: 파견명령서·재직·급여증명서 / 학생: 입학허가서·재정보증 / 공통: 여권·비자·은행 잔고 (초기 문의엔 민감 서류 미첨부)</li>
+              <li><strong>부동산 자체 검증 또는 검증기관 심사</strong> — 부동산 내부 심사 또는 Garantme·Visale·GLI 검증</li>
+              <li><strong>임대인에게 서류 전달 후 48시간 이내 판단</strong> — 서류를 넘기면 보통 48시간 안에 임대 수락·거절 결정</li>
+              <li><strong>임대인 OK 후 임차인 계약서 서명</strong> — 이메일 인증코드 등 전자서명으로 계약서 서명</li>
+              <li><strong>월세 및 부동산 비용 납부</strong> — 첫 달 선납 월세·중개수수료 납부, 카드 한도 초과 시 IBAN 해외송금</li>
+              <li><strong>주택보험 가입</strong> — 입주 전 주택보험(Assurance Habitation) 필수 가입</li>
+              <li><strong>키 수령 및 보증금 납부</strong> — 체크인 때 열쇠 수령·보증금 납부
+                <p class="guide-alert">※ <strong>키 수령은 평일 일과시간에는 무료</strong>, <strong>주말·공휴일·야간에는 별도 비용</strong>이 발생합니다.</p>
+              </li>
+              <li><strong>행복한 프랑스 파리 생활</strong> — 입주 후 전기 개통(EDF)·현지 정착 시작</li>
+            </ol>
+            <p class="guide-pdf-cta">※ 사이트별 세부 공략법, 서류 13종 상세 작성·검증 팁, 해외송금·전자서명 실전 노하우는 아래 <button class="guide-pdf-link tappable" type="button" onclick="openToc('pdf-housing')">[요약 압축 PDF]</button>에서 확인하세요.</p>
           </div>
         </article>
 
@@ -2109,21 +2165,36 @@ const PDFS = {
     name: '파리 집 계약·송금 초압축 PDF',
     price: '19,000원',
     html: `
-      <p class="pdf-toc-intro">목차 제목만이 아니라 실제 접속 사이트 URL과 단계별 진행 순서를 모두 담았습니다.</p>
+      <p class="pdf-toc-intro">무료 가이드에는 요약만 담고, 사이트별 접속·문의 공략법과 단계별 실전 노하우는 11단계 순서로 자세히 담았습니다.</p>
       <ol class="pdf-toc-list">
-        <li><strong>1장. 15·16구 매물 검색·문의 (실제 접속 순서)</strong>
+        <li><strong>1단계. 인터넷 부동산 소개 (추천 사이트 6곳 + Paris Attitude) — 사이트별 접속·필터·문의 양식</strong>
           <ul>
-            <li><b>Lodgis</b> — <code>lodgis.com</code> 접속 → 도시 Paris, 15구/16구, 가구 완비(meublé)·예산 필터 → 매물 상세의 문의 양식 작성 → 담당 에이전트와 이메일로 방문·서류 진행</li>
-            <li><b>Paris Attitude</b> — <code>parisattitude.com</code> 접속 → 15e/16e 검색 → 'Contacter' 양식에 가족 수·예산·입주일 기재</li>
-            <li><b>PAP</b> — <code>pap.fr</code> 접속 → 'Louer' → Paris 15e/16e → 공고 확인 후 'Contacter le propriétaire' 메시지 발송</li>
-            <li><b>SeLoger</b> — <code>seloger.com</code> 접속 → 15e/16e·방 수·예산 필터 → 부동산(agence) 문의 양식 작성</li>
-            <li>실전 팁: 프랑스 파리 부동산·기관은 전화 연결이 잘 안 되거나 자동응답으로 넘어가는 경우가 많아, 보통 이메일로 문의하고 메일 답장을 기다리는 것이 기본</li>
+            <li><b>SeLoger</b> — <code>seloger.com</code> 접속 → Paris 15e/16e·방 수·예산 필터 → 부동산(agence) 문의 양식 작성 포인트 (우선 추천)</li>
+            <li><b>Leboncoin</b> — <code>leboncoin.fr</code> 접속 → 개인·중개업소 매물 검색 → 가격대별 비교와 사기 의심 공고 거르는 법</li>
+            <li><b>PAP</b> — <code>pap.fr</code> 접속 → 'Louer' → Paris 15e/16e → 공고 확인 후 'Contacter le propriétaire' 직거래 메시지 (중개수수료 절감)</li>
+            <li><b>Bien'ici</b> — <code>bienici.com</code> 접속 → 지도 기반으로 구역·가격·면적 비교, 조건 저장(알림) 활용</li>
+            <li><b>Lodgis</b> — <code>lodgis.com</code> 접속 → Paris, 15구/16구, 가구 완비(meublé)·예산 필터 → 매물 상세 문의 양식 → 담당 에이전트와 이메일 원격 계약</li>
+            <li><b>Belles Demeures</b> — <code>bellesdemeures.com</code> 접속 → 고급 아파트·펜트하우스·럭셔리 매물 검색과 문의</li>
+            <li><b>Paris Attitude</b> — <code>parisattitude.com</code> 접속 → 15e/16e 검색 → 'Contacter' 양식에 가족 수·예산·입주일 기재 (가구 포함 전문)</li>
           </ul>
         </li>
-        <li><strong>2장. 프랑스 부동산 서류 13종 한 번에 준비하기</strong> — 여권, 비자/파견증명서, 재직·소득증빙, 불어 공증번역본, 보증인 서류, IBAN 등 13종 체크리스트와 발급처</li>
-        <li><strong>3장. 임대계약서 독소조항 점검 (보증금·보험·전기)</strong> — 보증금·수수료·관리비(charges) 확인, 주택보험(Assurance Habitation) 의무, 전기 개통 명의 확인</li>
-        <li><strong>4장. 이메일 인증 전자서명</strong> — 임대인이 보낸 전자서명 링크 클릭 → 휴대폰 SMS 대신 이메일 인증코드 받도록 요청 → 코드 입력·서명 → 서명 완료 PDF 보관</li>
-        <li><strong>5장. IBAN/BIC 해외송금 (카드 한도 막힐 때)</strong> — 계약서의 IBAN·BIC·참조번호(Reference) 확인 → 은행 앱 '해외송금'에서 유로(EUR) 선택 → 수수료 부담 OUR 선택 → 송금 확인증 캡처·PDF를 부동산에 회신 → 입금 확인 후 최종 계약서 수령</li>
+        <li><strong>2단계. 구별 금액 및 옵션에 맞게 집 선정</strong> — 예산(관리비 charges 포함), 방 개수, 가구 포함(Meublé), 난방(중앙난방 chauffage collectif), 지하철·버스 무환승 동선, 15·16구 매물 상세에서 확인할 옵션 점검표</li>
+        <li><strong>3단계. 유선전화 대신 메일로 연락</strong> — 프랑스는 유선전화 연결이 잘 안 되고 자동응답이 많아 공식 문의 폼·이메일로 문의하고 답장을 기다리는 것이 기본. 첫 문의 메일 필수 항목·답장 대기·후속 문의 요령</li>
+        <li><strong>4단계. 관련 서류 준비 (주재원·학생 등) — 서류 13종 상세 체크리스트</strong>
+          <ul>
+            <li><b>주재원·파견자</b>: 파견명령서·재직증명서·급여증명서 등 소득·신분 증빙</li>
+            <li><b>학생</b>: 입학허가서·재정보증·보증인 서류</li>
+            <li><b>공통</b>: 여권·비자·은행 잔고/통장, 불어(영문) 공증번역본, IBAN 등 13종의 발급처·발급 시점·작성·검증 팁</li>
+            <li><b>보안 팁</b>: 초기 문의 단계에는 민감한 개인 서류를 바로 첨부하지 않고 조건 문의만 보내는 방법</li>
+          </ul>
+        </li>
+        <li><strong>5단계. 부동산 자체 검증 또는 검증기관 심사</strong> — 부동산 내부 서류 심사, Garantme·Visale·GLI 등 보증·서류 검증 기관의 역할과 제출·심사 흐름</li>
+        <li><strong>6단계. 임대인에게 서류 전달 후 48시간 이내 임대 여부 판단</strong> — 검증된 서류가 임대인에게 전달된 뒤 보통 48시간 이내 수락·거절 결정. 결과를 기다리는 동안의 대응과 거절 시 다음 후보 진행법</li>
+        <li><strong>7단계. 임대인 OK 후 임차인 계약서 서명</strong> — 전자서명 링크 클릭 → 휴대폰 SMS 대신 이메일 인증코드를 받도록 요청 → 코드 입력·서명 → 서명 완료 PDF 보관. 계약서 독소조항(보증금·수수료·관리비 charges) 점검</li>
+        <li><strong>8단계. 월세 및 부동산 비용 납부</strong> — 첫 달 선납 월세·중개수수료 납부. 카드 한도가 막히면 계약서의 IBAN·BIC·참조번호(Reference) 확인 → 은행 앱 '해외송금'에서 유로(EUR) 선택 → 수수료 부담 OUR 선택 → 송금 확인증 캡처·PDF를 부동산에 회신 → 입금 확인 후 최종 계약서 수령</li>
+        <li><strong>9단계. 주택보험 가입</strong> — 입주 전 프랑스 주택보험(Assurance Habitation) 필수 가입, 온라인 견적·가입과 보험 증명서(attestation) 보관</li>
+        <li><strong>10단계. 키 수령 및 보증금 납부</strong> — 체크인(État des lieux) 때 집 상태·계량기 확인, 열쇠 수령, 보증금 납부·확인. <b>키 수령은 평일 일과시간 무료, 주말·공휴일·야간은 별도 비용</b>이므로 일정과 비용을 미리 확인. 입주 점검 체크리스트 포함</li>
+        <li><strong>11단계. 행복한 프랑스 파리 생활</strong> — 입주 후 전기 개통(EDF) 명의 확인·신청 등 현지 정착 시작 체크리스트</li>
         <li><strong>부록. 바로 복사해 쓰는 프랑스어·영어 부동산 메일 템플릿</strong></li>
       </ol>
     `
