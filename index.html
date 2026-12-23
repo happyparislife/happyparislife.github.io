@@ -4186,7 +4186,7 @@ document.addEventListener('keydown', (e) => {
     renderIssues();
     try {
       const headers = { 'Accept': 'application/vnd.github+json' };
-      const res = await fetch(ISSUES_API, { headers: headers });
+      const res = await fetch(ISSUES_API, { headers: headers, cache: 'no-store' });
       if (!res.ok) {
         const remaining = res.headers.get('x-ratelimit-remaining');
         const kind = (res.status === 429 || res.status === 403 || remaining === '0') ? 'rate' : 'http';
@@ -4201,7 +4201,7 @@ document.addEventListener('keydown', (e) => {
         let comments = [];
         if (it.comments > 0) {
           try {
-            const cRes = await fetch(API_BASE + '/issues/' + it.number + '/comments?per_page=100', { headers: headers });
+            const cRes = await fetch(API_BASE + '/issues/' + it.number + '/comments?per_page=100', { headers: headers, cache: 'no-store' });
             if (cRes.ok) comments = await cRes.json();
           } catch (err) { /* 댓글 조회 실패는 답변 없음으로 표시 */ }
         }
