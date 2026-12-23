@@ -1545,11 +1545,279 @@ html, body {
 .schools-source-list li { margin-bottom: 4px; }
 .schools-source-list a { color: var(--accent-text); }
 .schools-source-note { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--faint); }
+
+/* 상단 헤더(네비게이션) · 💬 묻고 답하기 버튼 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  background: var(--ground);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+.site-brand-flag { font-size: 19px; line-height: 1; }
+.site-brand-text {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.site-qna-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284C7, #2563EB);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgb(2 132 199 / .28);
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.site-qna-btn:hover { opacity: .93; }
+@media (max-width: 360px) {
+  .site-brand-text { font-size: 14px; }
+  .site-qna-btn { padding: 0 11px; font-size: 13px; }
+}
+
+/* 💬 묻고 답하기 (#view-qna) */
+.qna-intro { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+.qna-perm {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.qna-ask-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.qna-ask-btn:hover { opacity: .92; }
+.qna-hero-note { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--faint); text-align: center; }
+.qna-write-card[hidden] { display: none; }
+.qna-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.qna-field label { font-size: 13px; font-weight: 700; }
+.qna-input, .qna-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(0 0 0 / .12);
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  .qna-input, .qna-textarea { border-color: rgb(255 255 255 / .14); }
+}
+.qna-textarea { resize: vertical; min-height: 112px; }
+.qna-input:focus, .qna-textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.qna-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.qna-submit-btn:hover { opacity: .93; }
+.qna-form-error { margin: 0 0 10px; color: var(--red); font-size: 13px; font-weight: 700; }
+.qna-direct-wrap { margin: 10px 0 0; text-align: center; }
+.qna-direct-wrap[hidden] { display: none; }
+.qna-direct-link { font-size: 13px; font-weight: 700; color: var(--accent-text); }
+.qna-form-note, .qna-cafe-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+.qna-faq-list { display: flex; flex-direction: column; gap: 10px; }
+.qna-faq {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qna-q { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.qna-q-mark { color: var(--accent-text); margin-right: 3px; }
+.qna-a {
+  background: var(--card);
+  border: 1px solid var(--accent-soft);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.qna-a p { margin: 0; }
+.qna-a code, .qna-answer-body code, .qna-item-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: var(--fill);
+  padding: 1px 5px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+.qna-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(217 119 6 / .16);
+  color: #B45309;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .qna-admin-badge { background: rgb(251 191 36 / .16); color: #FCD34D; }
+}
+.qna-more-link {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.qna-live-intro { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+.qna-head-actions { display: inline-flex; align-items: center; gap: 8px; }
+.qna-refresh-btn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qna-refresh-btn:hover { background: var(--accent-soft); }
+.qna-issue-list { display: flex; flex-direction: column; gap: 12px; }
+.qna-item { background: var(--fill); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.qna-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+.qna-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+.qna-pill.waiting { background: var(--accent-soft); color: var(--accent-text); }
+.qna-pill.done { background: rgb(22 163 74 / .14); color: #15803D; }
+.qna-pill.closed { background: rgb(120 113 108 / .18); color: var(--quiet); }
+@media (prefers-color-scheme: dark) {
+  .qna-pill.done { background: rgb(74 222 128 / .16); color: #86EFAC; }
+}
+.qna-item-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.qna-item-body { font-size: 13.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.qna-answers { display: flex; flex-direction: column; gap: 8px; }
+.qna-answer {
+  background: var(--card);
+  border: 1px solid var(--accent-soft);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04);
+}
+.qna-answer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.qna-answer-date { font-size: 11.5px; color: var(--faint); }
+.qna-answer-body { font-size: 13.5px; line-height: 1.65; overflow-wrap: anywhere; }
+.qna-no-answer { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--card); font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+.qna-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+.qna-item-foot a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.qna-item-foot a:hover { text-decoration: underline; }
+.qna-state-box {
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--quiet);
+}
+.qna-state-box p { margin: 0 0 10px; }
+.qna-state-box.error { background: rgb(217 119 6 / .10); border: 1px solid rgb(217 119 6 / .3); color: var(--text); }
+.qna-retry-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.footer-qna-link { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.footer-qna-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="view" id="view-home">
+    <header class="site-header" aria-label="사이트 상단 메뉴">
+      <button class="site-brand tappable" type="button" onclick="goHome()" aria-label="행복한 파리생활, 봉주르 파리 첫 화면">
+        <span class="site-brand-flag" aria-hidden="true">🇫🇷</span>
+        <span class="site-brand-text">봉주르 파리</span>
+      </button>
+      <button class="site-qna-btn tappable" type="button" onclick="openQnaView()">
+        <span aria-hidden="true">💬</span> 묻고 답하기
+      </button>
+    </header>
     <header class="hero">
       <span class="hero-eyebrow">🇫🇷 행복한 파리생활, 봉주르 파리</span>
       <h1>행복한 파리생활, 봉주르 파리</h1>
@@ -2354,9 +2622,107 @@ html, body {
     </section>
   </div>
 
+  <div class="view" id="view-qna" hidden>
+    <div class="guide-topbar">
+      <button class="guide-back-btn tappable" type="button" onclick="goHome()">
+        <span aria-hidden="true">←</span> 첫 화면으로
+      </button>
+      <span class="guide-view-label">묻고 답하기</span>
+    </div>
+
+    <section class="card qna-hero" aria-labelledby="qna-title">
+      <div class="section-head">
+        <h2 id="qna-title">💬 묻고 답하기</h2>
+        <span>관리자 답변 Q&amp;A</span>
+      </div>
+      <p class="qna-intro">파리 이주·한달살기 준비 중 궁금한 점을 남겨 주세요. 질문과 답변은 <strong>로그인 없이 누구나</strong> 볼 수 있고, 답변은 <strong>관리자만</strong> 작성합니다.</p>
+      <p class="qna-perm"><span aria-hidden="true">🔒</span><span>답변은 관리자만 작성할 수 있습니다. 방문자 화면에는 답변 입력창이 없고, 저장소 소유자(OWNER)가 작성한 <strong>👑 관리자 답변</strong>만 표시돼요.</span></p>
+      <button class="qna-ask-btn tappable" type="button" onclick="openQnaForm()">
+        <span aria-hidden="true">✏️</span> 질문 남기기
+      </button>
+      <p class="qna-hero-note">질문은 GitHub Issues로 접수됩니다. 제목·내용을 입력한 뒤 GitHub 새 창에서 <strong>Submit new issue</strong>를 누르면 접수돼요.</p>
+    </section>
+
+    <section class="card qna-write-card" id="qna-write-card" hidden aria-labelledby="qna-write-title">
+      <div class="section-head">
+        <h2 id="qna-write-title">✏️ 질문 남기기</h2>
+        <span>GitHub Issues 접수</span>
+      </div>
+      <form id="qna-form" autocomplete="off" novalidate>
+        <div class="qna-field">
+          <label for="qna-title-input">제목</label>
+          <input class="qna-input" id="qna-title-input" name="title" type="text" maxlength="100" placeholder="예: 파리 15구 집 계약 후 해외송금은 어떻게 하나요?">
+        </div>
+        <div class="qna-field">
+          <label for="qna-body-input">질문 내용</label>
+          <textarea class="qna-textarea" id="qna-body-input" name="body" rows="5" maxlength="2000" placeholder="궁금한 점을 적어 주세요. 구·일정·가족 구성 등 상황을 함께 적으면 답변이 더 정확해져요."></textarea>
+        </div>
+        <p class="qna-form-error" id="qna-form-error" role="alert" hidden></p>
+        <button class="qna-submit-btn tappable" type="submit">GitHub에서 질문 작성하기 <span aria-hidden="true">↗</span></button>
+        <p class="qna-direct-wrap" id="qna-direct-wrap" hidden><a class="qna-direct-link" id="qna-direct-link" href="https://github.com/happyparislife/happyparislife.github.io/issues/new" target="_blank" rel="noopener">GitHub에서 질문 작성 이어가기 ↗</a></p>
+      </form>
+      <p class="qna-form-note">버튼을 누르면 GitHub 새 창에 제목·내용이 자동으로 채워집니다. GitHub 계정으로 <strong>Submit new issue</strong>를 눌러야 질문이 접수돼요. GitHub 계정이 없다면 무료로 만든 뒤 진행해 주세요.</p>
+      <p class="qna-cafe-note">☕ <strong>네이버 카페 예정 안내</strong> — 네이버 카페가 개설되면 이 묻고 답하기도 카페 Q&amp;A 게시판으로 함께 연결할 예정이에요. 지금은 GitHub Issues로 접수합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="qna-faq-title">
+      <div class="section-head">
+        <h2 id="qna-faq-title">자주 묻는 질문</h2>
+        <span>기본 Q&amp;A 3건</span>
+      </div>
+      <div class="qna-faq-list">
+        <article class="qna-faq">
+          <p class="qna-q"><span class="qna-q-mark">Q.</span> 파리 집 계약금·첫 달 월세, 체크카드 한도가 막히면 어떻게 송금하나요?</p>
+          <div class="qna-a">
+            <div class="qna-answer-head">
+              <span class="qna-admin-badge">👑 관리자 답변</span>
+            </div>
+            <p>부동산에서 받은 <code>IBAN</code>·<code>BIC</code>·참조번호(Reference)를 먼저 확인하세요. 시중은행 앱의 ‘해외송금’에서 유로(EUR)를 선택하고 수수료 부담은 <strong>OUR</strong>로 지정한 뒤, 송금 확인증을 캡처해 부동산에 회신하면 됩니다. 카드는 Visa·Mastercard 국제결제 카드를 2~3장 준비하고, 송금 반영(영업일 1~2일)을 확인한 뒤 최종 계약서를 받으세요.</p>
+            <button class="qna-more-link" type="button" onclick="openGuideArticle('life-remit')">해외송금 가이드 보기 →</button>
+          </div>
+        </article>
+        <article class="qna-faq">
+          <p class="qna-q"><span class="qna-q-mark">Q.</span> CASNAV 예약은 어떻게 하고, 언제 열리나요?</p>
+          <div class="qna-a">
+            <div class="qna-answer-head">
+              <span class="qna-admin-badge">👑 관리자 답변</span>
+            </div>
+            <p>파리(75) 안 거주지가 정해지면 <code>pia.ac-paris.fr</code>의 ‘Rendez-vous CASNAV’에서 학생·보호자 정보와 파리 주소를 입력해 날짜를 고르고, 예약 접수증(accusé de réception)을 메일로 받습니다. 새 예약 세션은 정해진 날짜 10시(파리 시간)에 열리고 방학 기간에는 평가가 없어요 — 2026-27 겨울 기준 다음 오픈은 2027년 1월 4일 10시입니다. 변경·문의는 <code>ce.casnav@ac-paris.fr</code>로 예약자 이름·예약 날짜를 함께 보내세요.</p>
+            <button class="qna-more-link" type="button" onclick="openGuideArticle('school-casnav')">CASNAV 예약 가이드 보기 →</button>
+          </div>
+        </article>
+        <article class="qna-faq">
+          <p class="qna-q"><span class="qna-q-mark">Q.</span> 파리 CDG 공항에서 시내까지 택시 요금은 얼마인가요?</p>
+          <div class="qna-a">
+            <div class="qna-answer-head">
+              <span class="qna-admin-badge">👑 관리자 답변</span>
+            </div>
+            <p>2026년 공식 Taxi Parisien 정액은 센강 북쪽 우안(1~4·8~12·16~20구) <strong>56€</strong>, 남쪽 좌안(5~7·13~15구) <strong>65€</strong>로 짐 포함·양방향 같은 요금입니다. 호출 즉시 4€, 사전 예약 7€의 추가 요금이 붙어요. 장기비자(VLS-TS) 소지자는 EES에서 면제되어 일반 유인 심사대를 이용하고, 입국 후 3개월 안에 VLS-TS 온라인 유효화를 마쳐야 합니다.</p>
+            <button class="qna-more-link" type="button" onclick="openGuideArticle('visa-entry')">CDG 입국·택시 가이드 보기 →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="qna-live-title">
+      <div class="section-head">
+        <h2 id="qna-live-title">방문자 질문</h2>
+        <span class="qna-head-actions">
+          <span id="qna-issue-count">불러오는 중…</span>
+          <button class="qna-refresh-btn tappable" type="button" onclick="reloadQnaIssues()">↻ 새로고침</button>
+        </span>
+      </div>
+      <p class="qna-live-intro">GitHub Issues에 접수된 질문과 답변을 실시간으로 불러옵니다. 저장소 소유자(OWNER)가 쓴 <strong>👑 관리자 답변</strong>만 이곳에 표시돼요.</p>
+      <div id="qna-issue-list" class="qna-issue-list" aria-live="polite">
+        <div class="qna-state-box">질문을 불러오는 중…</div>
+      </div>
+    </section>
+  </div>
+
   <footer class="footer">
     <p><strong>행복한 파리생활, 봉주르 파리</strong> · 파리 이주·한달살기 실전 가이드</p>
     <p class="footer-note">이 사이트의 정보는 일반적인 경험과 공개 자료를 바탕으로 한 참고용 안내입니다. 계약·비자·입학 등 중요한 결정 전에는 공식 기관의 최신 정보를 함께 확인해 주세요.</p>
+    <p class="footer-note"><a class="footer-qna-link" href="#qna" onclick="openQnaView(); return false;">💬 묻고 답하기</a></p>
     <p class="footer-note">© 2026 행복한 파리생활, 봉주르 파리</p>
   </footer>
 </div>
@@ -2544,6 +2910,7 @@ const homeViewEl = document.getElementById('view-home');
 const guideViewEl = document.getElementById('view-guide');
 const packingViewEl = document.getElementById('view-packing');
 const schoolsViewEl = document.getElementById('view-schools');
+const qnaViewEl = document.getElementById('view-qna');
 
 function guideHashFor(cat) {
   return (cat && GUIDE_CATS[cat]) ? '#guide-' + cat : '#guide';
@@ -2576,12 +2943,15 @@ function showView(view, cat) {
   const isGuide = view === 'guide';
   const isPacking = view === 'packing';
   const isSchools = view === 'schools';
-  homeViewEl.hidden = isGuide || isPacking || isSchools;
+  const isQna = view === 'qna';
+  homeViewEl.hidden = isGuide || isPacking || isSchools || isQna;
   guideViewEl.hidden = !isGuide;
   packingViewEl.hidden = !isPacking;
   schoolsViewEl.hidden = !isSchools;
+  qnaViewEl.hidden = !isQna;
   if (isGuide) filterCategory(cat || 'all');
   if (isSchools && typeof window.initSchoolsView === 'function') window.initSchoolsView();
+  if (isQna && typeof window.initQnaView === 'function') window.initQnaView();
 }
 
 function openSchoolsView(arrN) {
@@ -2602,6 +2972,16 @@ function openPackingView() {
     catch (e) { window.location.hash = hash; }
   }
   showView('packing');
+  window.scrollTo(0, 0);
+}
+
+function openQnaView() {
+  const hash = '#qna';
+  if (window.location.hash !== hash) {
+    try { history.pushState({ view: 'qna', fromHome: !homeViewEl.hidden }, '', hash); }
+    catch (e) { window.location.hash = hash; }
+  }
+  showView('qna');
   window.scrollTo(0, 0);
 }
 
@@ -2701,6 +3081,11 @@ function applyRoute() {
   }
   if (hash === '#schools' || hash === '#schools-map-card' || hash === '#schools-list-card' || hash === '#intl-card') {
     showView('schools');
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (hash === '#qna') {
+    showView('qna');
     window.scrollTo(0, 0);
     return;
   }
@@ -3695,6 +4080,196 @@ document.addEventListener('keydown', (e) => {
     syncFilterUi();
     applyFilter(true);
   };
+})();
+
+/* 💬 묻고 답하기 (#view-qna) — GitHub Issues 공개 API 기반, 답변은 저장소 소유자(OWNER) 댓글만 표시 */
+(function () {
+  const REPO = 'happyparislife/happyparislife.github.io';
+  const API_BASE = 'https://api.github.com/repos/' + REPO;
+  const ISSUES_API = API_BASE + '/issues?state=all&per_page=30';
+  const NEW_ISSUE_URL = 'https://github.com/' + REPO + '/issues/new';
+  const ADMIN_ASSOC = ['OWNER']; // 저장소 소유자(관리자)가 쓴 댓글만 "👑 관리자 답변"으로 표시
+
+  const listEl = document.getElementById('qna-issue-list');
+  const countEl = document.getElementById('qna-issue-count');
+  const formCard = document.getElementById('qna-write-card');
+  const form = document.getElementById('qna-form');
+  const titleInput = document.getElementById('qna-title-input');
+  const bodyInput = document.getElementById('qna-body-input');
+  const errorEl = document.getElementById('qna-form-error');
+  const directWrap = document.getElementById('qna-direct-wrap');
+  const directLink = document.getElementById('qna-direct-link');
+
+  const qna = { loaded: false, loading: false, error: null, issues: [] };
+
+  function qnaEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function qnaDate(iso) {
+    const d = new Date(iso || '');
+    if (isNaN(d.getTime())) return '';
+    const p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+
+  function qnaText(text) {
+    let s = qnaEsc(text);
+    s = s.replace(/<!--[\s\S]*?-->/g, '');
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\r?\n/g, '<br>');
+    return s;
+  }
+
+  function renderIssueCard(it) {
+    const answers = it.answers || [];
+    let pill;
+    if (answers.length) pill = '<span class="qna-pill done">답변 완료</span>';
+    else if (it.state === 'closed') pill = '<span class="qna-pill closed">마감</span>';
+    else pill = '<span class="qna-pill waiting">답변 대기</span>';
+    const answersHtml = answers.length
+      ? answers.map(a => `
+          <div class="qna-answer">
+            <div class="qna-answer-head">
+              <span class="qna-admin-badge">👑 관리자 답변</span>
+              <span class="qna-answer-date">${qnaEsc(qnaDate(a.createdAt))}</span>
+            </div>
+            <div class="qna-answer-body">${qnaText(a.body)}</div>
+          </div>`).join('')
+      : '<p class="qna-no-answer">아직 관리자 답변이 없습니다. 질문을 확인한 뒤 관리자가 답변을 남깁니다.</p>';
+    return `
+      <article class="qna-item">
+        <div class="qna-item-top">
+          ${pill}
+          <span class="qna-item-date">${qnaEsc(qnaDate(it.createdAt))}</span>
+        </div>
+        <h3 class="qna-item-title">${qnaEsc(it.title)}</h3>
+        ${it.body ? `<div class="qna-item-body">${qnaText(it.body)}</div>` : ''}
+        <div class="qna-answers">${answersHtml}</div>
+        <div class="qna-item-foot">
+          <a href="${qnaEsc(it.htmlUrl)}" target="_blank" rel="noopener">GitHub에서 보기 ↗</a>
+          <span>${answers.length ? '👑 관리자 답변 ' + answers.length + '개' : '관리자 답변 대기 중'}</span>
+        </div>
+      </article>`;
+  }
+
+  function renderIssues() {
+    if (!listEl) return;
+    if (qna.loading) {
+      if (countEl) countEl.textContent = '불러오는 중…';
+      listEl.innerHTML = '<div class="qna-state-box">질문을 불러오는 중…</div>';
+      return;
+    }
+    if (qna.error) {
+      if (countEl) countEl.textContent = '불러오기 실패';
+      const msg = qna.error.kind === 'rate'
+        ? 'GitHub API 요청 한도를 초과해 실시간 질문을 잠시 불러올 수 없어요. 잠시 후 다시 시도해 주세요.<br>위의 기본 자주 묻는 질문은 그대로 볼 수 있습니다.'
+        : '질문 목록을 불러오지 못했어요. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.<br>위의 기본 자주 묻는 질문은 그대로 볼 수 있습니다.';
+      listEl.innerHTML = `<div class="qna-state-box error"><p>${msg}</p><button class="qna-retry-btn tappable" type="button" onclick="reloadQnaIssues()">다시 불러오기</button></div>`;
+      return;
+    }
+    if (!qna.issues.length) {
+      if (countEl) countEl.textContent = '질문 0건';
+      listEl.innerHTML = '<div class="qna-state-box">아직 접수된 방문자 질문이 없어요.<br>궁금한 점이 있으면 <button class="qna-more-link" type="button" onclick="openQnaForm()">✏️ 첫 질문을 남겨 보세요</button>.</div>';
+      return;
+    }
+    if (countEl) countEl.textContent = '질문 ' + qna.issues.length + '건';
+    listEl.innerHTML = qna.issues.map(renderIssueCard).join('');
+  }
+
+  async function loadIssues() {
+    if (qna.loading) return;
+    qna.loading = true;
+    qna.error = null;
+    renderIssues();
+    try {
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      const res = await fetch(ISSUES_API, { headers: headers });
+      if (!res.ok) {
+        const remaining = res.headers.get('x-ratelimit-remaining');
+        const kind = (res.status === 429 || res.status === 403 || remaining === '0') ? 'rate' : 'http';
+        const err = new Error('GitHub API ' + res.status + (remaining ? ' (remaining ' + remaining + ')' : ''));
+        err.kind = kind;
+        throw err;
+      }
+      const data = await res.json();
+      const raw = Array.isArray(data) ? data.filter(it => it && !it.pull_request) : [];
+      const issues = [];
+      for (const it of raw) {
+        let comments = [];
+        if (it.comments > 0) {
+          try {
+            const cRes = await fetch(API_BASE + '/issues/' + it.number + '/comments?per_page=100', { headers: headers });
+            if (cRes.ok) comments = await cRes.json();
+          } catch (err) { /* 댓글 조회 실패는 답변 없음으로 표시 */ }
+        }
+        const answers = (Array.isArray(comments) ? comments : [])
+          .filter(c => c && ADMIN_ASSOC.indexOf(c.author_association) !== -1)
+          .map(c => ({ body: c.body || '', createdAt: c.created_at }));
+        issues.push({
+          number: it.number,
+          title: it.title || '(제목 없음)',
+          body: it.body || '',
+          state: it.state || 'open',
+          createdAt: it.created_at,
+          htmlUrl: it.html_url,
+          answers: answers
+        });
+      }
+      qna.issues = issues;
+      qna.loaded = true;
+    } catch (err) {
+      qna.error = { kind: (err && err.kind) || 'network', message: err && err.message };
+    } finally {
+      qna.loading = false;
+      renderIssues();
+    }
+  }
+
+  function showFormError(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg || '';
+    errorEl.hidden = !msg;
+  }
+
+  window.openQnaForm = function () {
+    if (!formCard) return;
+    formCard.hidden = false;
+    showFormError('');
+    if (directWrap) directWrap.hidden = true;
+    try { formCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    window.setTimeout(() => { try { titleInput.focus({ preventScroll: true }); } catch (e) {} }, 260);
+  };
+
+  function buildIssueUrl(title, body) {
+    const fullBody = body + '\n\n---\n*「행복한 파리생활, 봉주르 파리」 묻고 답하기에서 남긴 질문입니다.*';
+    return NEW_ISSUE_URL + '?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(fullBody);
+  }
+
+  function onQnaSubmit(e) {
+    e.preventDefault();
+    const title = titleInput.value.replace(/\s+/g, ' ').trim();
+    const body = bodyInput.value.trim();
+    if (!title) { showFormError('질문 제목을 입력해 주세요.'); titleInput.focus(); return; }
+    if (!body) { showFormError('질문 내용을 입력해 주세요.'); bodyInput.focus(); return; }
+    showFormError('');
+    const url = buildIssueUrl(title, body);
+    if (directLink) directLink.href = url;
+    let win = null;
+    try { win = window.open(url, '_blank'); } catch (err) { win = null; }
+    if (win) { try { win.opener = null; } catch (err) {} }
+    if (directWrap) directWrap.hidden = !!win;
+  }
+
+  if (form) form.addEventListener('submit', onQnaSubmit);
+
+  window.initQnaView = function () {
+    if (!qna.loaded && !qna.loading) loadIssues();
+    else renderIssues();
+  };
+  window.reloadQnaIssues = function () { loadIssues(); };
 })();
 
 renderChecklist();
