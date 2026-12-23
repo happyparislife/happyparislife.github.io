@@ -1767,7 +1767,7 @@ html, body {
     <section class="card" id="custom-service-section" aria-labelledby="custom-service-title">
       <div class="section-head">
         <h2 id="custom-service-title">💼 기타 맞춤 대행 서비스</h2>
-        <span>유료 대행 2종</span>
+        <span>유료 대행 3종</span>
       </div>
       <div class="service-grid">
         <div class="service-card">
@@ -1795,6 +1795,20 @@ html, body {
           <div class="service-meta">실제 매물 현장 방문 점검, 사진·영상 촬영 및 계약 진행 확인까지 대신해 드립니다.</div>
           <div class="pdf-actions">
             <button class="btn primary tappable" type="button" onclick="openCustomService('visit')">신청·문의</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">🎒</span>
+            <div>
+              <div class="tile-title">초등학교·중학교 CASNAV 일정 예약</div>
+              <div class="service-price">20,000원</div>
+            </div>
+          </div>
+          <div class="service-meta">파리 공립 초·중학교 편입을 위한 CASNAV 평가 예약 및 필수 신청 서류 안내까지 대신 챙겨 드립니다.</div>
+          <div class="pdf-actions">
+            <button class="btn primary tappable" type="button" onclick="openCustomService('casnav')">신청·문의</button>
           </div>
         </div>
       </div>
@@ -1937,6 +1951,16 @@ html, body {
             <p><strong>UPE2A</strong>(Unité Pédagogique pour Élèves Allophones Arrivants)는 프랑스어가 서툰 새로 온 학생(allophone)이 일반 학급에 들어가기 전 프랑스어를 집중적으로 배우는 공립학교 적응반입니다. 아래는 파리 학구 공식 「Carte des UPE2A 2025-2026」(2025년 9월 지도)에서 <strong>15구·16구로 표시된 학교</strong>만 정리한 것입니다.</p>
             <p><strong>15구 UPE2A</strong></p>
             <ul>
+              <li><strong>초등학교 (École élémentaire)</strong>
+                <ul>
+                  <li>École élémentaire Rouelle — 25 rue Rouelle</li>
+                  <li>École élémentaire Fondary — 12 rue Fondary</li>
+                  <li>École élémentaire Amiral Roussin — 35 rue de l'Amiral Roussin</li>
+                  <li>École élémentaire Vigée-Lebrun — 17 rue Vigée Lebrun (A) · 11 rue Vigée Lebrun (B)</li>
+                  <li>École élémentaire La Saïda — 20 rue de la Saïda</li>
+                  <li>École élémentaire Saint-Charles — 195 rue Saint-Charles</li>
+                </ul>
+              </li>
               <li><strong>중학교 (Collège · UPE2A CLG)</strong>
                 <ul>
                   <li>Collège André Citroën — 208 rue Saint-Charles</li>
@@ -1955,6 +1979,15 @@ html, body {
             </ul>
             <p><strong>16구 UPE2A</strong></p>
             <ul>
+              <li><strong>초등학교 (École élémentaire)</strong>
+                <ul>
+                  <li>École polyvalente Saint-Didier — 15 bis rue Saint-Didier</li>
+                  <li>École élémentaire d'application Jean de La Fontaine — 41 bis rue La Fontaine</li>
+                  <li>École élémentaire d'application Boileau — 17 rue Boileau</li>
+                  <li>École élémentaire d'application Parc des Princes — 23 avenue du Parc des Princes</li>
+                  <li>École élémentaire des Bauches — 10 rue des Bauches</li>
+                </ul>
+              </li>
               <li><strong>중학교 (Collège · UPE2A CLG)</strong>
                 <ul>
                   <li>Collège Molière (Cité scolaire Molière) — 71 rue du Ranelagh</li>
@@ -1971,9 +2004,9 @@ html, body {
             <ul>
               <li><strong>배정 방식:</strong> 파리(75) 안 거주지가 정해지면 파리 CASNAV 평가(프랑스어·수학 등)를 거쳐 학생의 나이·학력·프랑스어 수준에 따라 UPE2A 학교가 배정됩니다. 집주소 기준 배정이라 원하는 학교를 직접 고르는 방식이 아닙니다.</li>
               <li><strong>표기 안내:</strong> CLG=중학교, LGT=일반·기술 고등학교, LP=직업계 고등학교, ENSA/NSA=이전에 거의 교육받지 못한 학생 과정입니다. Cité scolaire Jean de La Fontaine은 EFIV(이동 생활 가정 학생 지원) 반도 운영하지만 UPE2A와는 별개입니다.</li>
-              <li><strong>초등학교 UPE2A:</strong> 15구 Rouelle·Fondary·Amiral Roussin·Vigée Lebrun·La Saïda·Saint-Charles, 16구 La Fontaine·Boileau·Parc des Princes·Bauches에서도 운영합니다(같은 공식 지도 1쪽 기준).</li>
+              <li><strong>초등학교 UPE2A:</strong> 같은 공식 지도 1쪽(1er degré) 기준으로 15구 6곳·16구 5곳입니다. 15구 6곳은 모두 초등학교(École élémentaire)이고, 16구는 초등학교 4곳과 초등·유치원 겸임 École polyvalente Saint-Didier 1곳입니다. 이 중 16구 3곳(La Fontaine·Boileau·Parc des Princes)은 교사 양성 실습 학교인 école d'application입니다. 지도에 16구 Chernoviz는 UPE2A가 아닌 UPS(이동 생활 가정 아동용 특수 단위)로 파란색 표시되어 있어 이 목록에서 제외했습니다.</li>
             </ul>
-            <p class="article-note">※ 자료: Académie de Paris <a href="https://www.ac-paris.fr/presentation-des-dispositifs-121708" target="_blank" rel="noopener">Présentation des dispositifs — Carte des dispositifs 2025-2026</a> (2025년 11월 업데이트, 지도 2025년 9월). 학년도·학교 사정에 따라 반 편성이 바뀔 수 있으니 지원 전 학교·CASNAV에 최신 안내를 확인하세요.</p>
+            <p class="article-note">※ 자료: Académie de Paris <a href="https://www.ac-paris.fr/presentation-des-dispositifs-121708" target="_blank" rel="noopener">Présentation des dispositifs — Carte des dispositifs 2025-2026</a> (2025년 11월 업데이트, 지도 2025년 9월, 초등 1쪽·중학 2쪽·고등 3쪽)의 UPE2A 지도와 프랑스 교육부 「Annuaire de l'éducation」 학교 정식 명칭·주소(2026년 12월 23일 조회, <code>schools-data.js</code>). 학년도·학교 사정에 따라 반 편성이 바뀔 수 있으니 지원 전 학교·CASNAV에 최신 안내를 확인하세요.</p>
           </div>
         </article>
 
@@ -1996,6 +2029,7 @@ html, body {
               <li>포털 접속 지연 시 파리 업무시간에 재접속하거나 공식 이메일 문의를 병행합니다.</li>
               <li>전화는 연결이 잘 안 되거나 자동응답으로 넘어가는 경우가 많아, 학교·기관 문의는 이메일로 보내고 답장을 기다리는 것이 기본입니다.</li>
             </ul>
+            <p class="guide-pdf-cta service-cta">🎒 대행: 초등학교·중학교 CASNAV 일정 예약(20,000원) — <button class="guide-pdf-link tappable" type="button" onclick="openCustomService('casnav')">신청·문의 안내</button></p>
           </div>
         </article>
 
@@ -3184,6 +3218,11 @@ const CUSTOM_SERVICES = {
     name: '계약 및 현장점검 대행',
     price: '100,000원',
     desc: '실제 매물 현장 방문 점검, 사진·영상 촬영 및 계약 진행 확인까지 대신해 드립니다.'
+  },
+  'casnav': {
+    name: '초등학교·중학교 CASNAV 일정 예약',
+    price: '20,000원',
+    desc: '파리 공립 초·중학교 편입을 위한 CASNAV 평가 예약 및 필수 신청 서류 안내까지 대신 챙겨 드립니다.'
   }
 };
 
