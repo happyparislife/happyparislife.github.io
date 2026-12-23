@@ -665,7 +665,88 @@ html, body {
   border: 0;
 }
 
-/* 파리 이주 준비물 체크리스트 */
+/* 파리 이주 준비물 체크리스트 (기본 접힘 · 헤더 클릭 시 펼침) */
+.pack-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pack-head-text {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.pack-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.pack-head-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.pack-head-meta strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.pack-head-meta #pack-count {
+  font-weight: 700;
+  color: var(--text);
+}
+.pack-toggle-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.pack-toggle-btn:hover { background: var(--fill); }
+.pack-caret {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 200ms ease-out;
+}
+.pack-toggle-btn[aria-expanded="true"] .pack-caret { transform: rotate(180deg); }
+.pack-body {
+  margin-top: 14px;
+}
+.pack-body[hidden] { display: none; }
+.pack-body:not([hidden]) { animation: pack-reveal 200ms ease-out; }
+@keyframes pack-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 420px) {
+  .pack-head h2 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-body:not([hidden]) { animation: none; }
+  .pack-caret { transition: none; }
+}
 .pack-intro {
   margin: 0 0 14px;
   font-size: 13.5px;
@@ -1162,33 +1243,46 @@ html, body {
   </section>
 
   <section class="card" id="packing-section" aria-labelledby="packing-title">
-    <div class="section-head">
-      <h2 id="packing-title">파리 이주 준비물 체크리스트</h2>
-      <span id="pack-count">0 / 56 완료</span>
+    <div class="pack-head" id="pack-head">
+      <span class="icon-badge" aria-hidden="true">🧳</span>
+      <div class="pack-head-text">
+        <h2 id="packing-title">파리 이주 준비물 체크리스트</h2>
+        <div class="pack-head-meta">
+          <span>준비물 <strong id="pack-total">56</strong>개</span>
+          <span aria-hidden="true">·</span>
+          <span id="pack-count">0 / 56 완료</span>
+        </div>
+      </div>
+      <button class="pack-toggle-btn tappable" id="pack-toggle" type="button" aria-expanded="false" aria-controls="pack-body">
+        <span id="pack-toggle-text">펼쳐보기</span>
+        <span class="pack-caret" aria-hidden="true">▾</span>
+      </button>
     </div>
-    <p class="pack-intro">이사 짐을 싸기 전에 항목을 하나씩 눌러 체크해 보세요. 체크 상태는 이 브라우저에만 저장되고, 빠진 준비물은 직접 추가할 수 있어요.</p>
-    <div class="pack-progress-row">
-      <span>준비물 체크 진행률</span>
-      <strong id="pack-percent">0%</strong>
+    <div class="pack-body" id="pack-body" hidden>
+      <p class="pack-intro">이사 짐을 싸기 전에 항목을 하나씩 눌러 체크해 보세요. 체크 상태는 이 브라우저에만 저장되고, 빠진 준비물은 직접 추가할 수 있어요.</p>
+      <div class="pack-progress-row">
+        <span>준비물 체크 진행률</span>
+        <strong id="pack-percent">0%</strong>
+      </div>
+      <div class="pack-bar-track" id="pack-bar-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="pack-bar-fill" id="pack-bar"></div>
+      </div>
+      <div class="tabs pack-tabs" id="pack-tabs" role="group" aria-label="준비물 카테고리 필터"></div>
+      <div class="pack-tools">
+        <button class="pack-tool" type="button" id="pack-hide" aria-pressed="false">미완료만 보기</button>
+      </div>
+      <div id="pack-groups"></div>
+      <details class="pack-add" id="pack-add">
+        <summary>＋ 빠진 준비물 추가</summary>
+        <form class="pack-add-form" id="pack-add-form" autocomplete="off">
+          <label class="sr-only" for="pack-add-name">준비물 이름</label>
+          <input class="pack-input" id="pack-add-name" type="text" maxlength="60" placeholder="예: 물티슈, 접이식 빨래건조대">
+          <label class="sr-only" for="pack-add-cat">카테고리</label>
+          <select class="pack-select" id="pack-add-cat"></select>
+          <button class="pack-add-btn" type="submit">추가</button>
+        </form>
+      </details>
     </div>
-    <div class="pack-bar-track" id="pack-bar-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="pack-bar-fill" id="pack-bar"></div>
-    </div>
-    <div class="tabs pack-tabs" id="pack-tabs" role="group" aria-label="준비물 카테고리 필터"></div>
-    <div class="pack-tools">
-      <button class="pack-tool" type="button" id="pack-hide" aria-pressed="false">미완료만 보기</button>
-    </div>
-    <div id="pack-groups"></div>
-    <details class="pack-add" id="pack-add">
-      <summary>＋ 빠진 준비물 추가</summary>
-      <form class="pack-add-form" id="pack-add-form" autocomplete="off">
-        <label class="sr-only" for="pack-add-name">준비물 이름</label>
-        <input class="pack-input" id="pack-add-name" type="text" maxlength="60" placeholder="예: 물티슈, 접이식 빨래건조대">
-        <label class="sr-only" for="pack-add-cat">카테고리</label>
-        <select class="pack-select" id="pack-add-cat"></select>
-        <button class="pack-add-btn" type="submit">추가</button>
-      </form>
-    </details>
   </section>
 
   <section class="card" id="pdf-section" aria-labelledby="pdf-title">
@@ -1309,6 +1403,10 @@ function storeSet(key, value) {
 }
 
 function scrollToId(id) {
+  if (id === 'packing-section' && typeof window.openPackingSection === 'function') {
+    window.openPackingSection(true);
+    return;
+  }
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1466,11 +1564,12 @@ function toggleCheck(id) {
   const CAT_MAP = {};
   PACK_CATS.forEach(c => { CAT_MAP[c.id] = c; });
 
-  const pack = { done: {}, custom: [], cat: 'all', hideDone: false, pendingDelete: null };
+  const pack = { done: {}, custom: [], cat: 'all', hideDone: false, pendingDelete: null, open: false };
 
   const tabsEl = document.getElementById('pack-tabs');
   const groupsEl = document.getElementById('pack-groups');
   const countEl = document.getElementById('pack-count');
+  const totalEl = document.getElementById('pack-total');
   const pctEl = document.getElementById('pack-percent');
   const barEl = document.getElementById('pack-bar');
   const barTrackEl = document.getElementById('pack-bar-track');
@@ -1478,6 +1577,32 @@ function toggleCheck(id) {
   const addForm = document.getElementById('pack-add-form');
   const addName = document.getElementById('pack-add-name');
   const addCat = document.getElementById('pack-add-cat');
+  const packSection = document.getElementById('packing-section');
+  const packHead = document.getElementById('pack-head');
+  const packBody = document.getElementById('pack-body');
+  const packToggle = document.getElementById('pack-toggle');
+  const packToggleText = document.getElementById('pack-toggle-text');
+
+  function syncPackOpen() {
+    packBody.hidden = !pack.open;
+    packToggle.setAttribute('aria-expanded', pack.open ? 'true' : 'false');
+    packToggleText.textContent = pack.open ? '접기' : '펼쳐보기';
+    packSection.classList.toggle('is-open', pack.open);
+  }
+
+  function setPackOpen(open) {
+    pack.open = !!open;
+    syncPackOpen();
+  }
+
+  function togglePack() {
+    setPackOpen(!pack.open);
+  }
+
+  window.openPackingSection = function (doScroll) {
+    setPackOpen(true);
+    if (doScroll) packSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   function pLsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function pLsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -1705,6 +1830,7 @@ function toggleCheck(id) {
       if (isPackDone(it.id)) done++;
     }));
     const pct = total ? Math.round(done / total * 100) : 0;
+    totalEl.textContent = total;
     countEl.textContent = done + ' / ' + total + ' 완료';
     pctEl.textContent = pct + '%';
     barEl.style.width = pct + '%';
@@ -1785,7 +1911,13 @@ function toggleCheck(id) {
   buildPackTabs();
   syncPackTabs();
   syncHideBtn();
+  syncPackOpen();
   renderPack();
+
+  packHead.addEventListener('click', togglePack);
+  if (window.location.hash === '#packing-section') {
+    window.openPackingSection(true);
+  }
 
   hideBtn.addEventListener('click', () => {
     pack.hideDone = !pack.hideDone;
