@@ -147,7 +147,7 @@ html, body {
 /* Hero */
 .hero {
   position: relative;
-  background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 55%, #38BDF8 100%);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(2, 132, 199, 0.52)), url('hero-bg.jpg') center / cover no-repeat #1E3A8A;
   color: #FFFFFF;
   border-radius: 22px;
   padding: 26px 22px 22px;
@@ -651,6 +651,267 @@ html, body {
   display: block;
 }
 .glyph.sm { width: 14px; height: 14px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 파리 이주 준비물 체크리스트 */
+.pack-intro {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+.pack-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--quiet);
+  margin-bottom: 7px;
+}
+.pack-progress-row strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.pack-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.pack-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
+  transition: width 200ms ease-out;
+}
+.pack-tabs { margin-bottom: 10px; }
+.pack-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.pack-tool {
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(128 128 128 / .28);
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.pack-tool:active { transform: scale(.97); }
+.pack-tool[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+.pack-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(0 0 0 / .06);
+}
+.pack-group:first-child {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .pack-group { border-top-color: rgb(255 255 255 / .08); }
+}
+.pack-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+.pack-group-head .icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+.pack-group-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.pack-group-count {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.pack-group-note {
+  margin: 0 0 6px 44px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+@media (max-width: 420px) {
+  .pack-group-note { margin-left: 0; }
+}
+.pack-row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 2px;
+  border-radius: 12px;
+}
+.pack-row-wrap .check-row {
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: flex-start;
+}
+.pack-row-wrap .check-box { margin-top: 1px; }
+.pack-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pack-text .check-label {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pack-item-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.check-row.done .pack-item-note { color: var(--faint); }
+.pack-del {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pack-del:hover { background: var(--fill); }
+.pack-confirm {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 2px 4px 8px 34px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.pack-confirm span { flex: 1; }
+.pack-chip-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pack-chip-btn.danger { color: var(--red); }
+.pack-empty {
+  margin: 20px 4px 4px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--quiet);
+}
+@keyframes pack-drop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pack-row-wrap.fresh { animation: pack-drop 180ms ease-out; }
+.pack-add {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(0 0 0 / .06);
+}
+@media (prefers-color-scheme: dark) {
+  .pack-add { border-top-color: rgb(255 255 255 / .08); }
+}
+.pack-add summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+}
+.pack-add summary::-webkit-details-marker { display: none; }
+.pack-add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pack-input, .pack-select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(128 128 128 / .28);
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.pack-input { flex: 1 1 220px; min-width: 0; }
+.pack-select { flex: 0 1 150px; min-width: 0; }
+.pack-select option { background: var(--card); color: var(--text); }
+.pack-input:focus, .pack-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.pack-input::placeholder { color: var(--faint); }
+.pack-add-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.pack-add-btn:active { transform: scale(.97); }
 
 .footer {
   text-align: center;
@@ -678,6 +939,7 @@ html, body {
     <div class="hero-actions">
       <button class="btn-hero tappable" type="button" onclick="scrollToId('guides-section')">실전 가이드 보기</button>
       <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('check-section')">체크리스트</button>
+      <button class="btn-hero ghost tappable" type="button" onclick="scrollToId('packing-section')">준비물 체크리스트</button>
     </div>
   </header>
 
@@ -897,6 +1159,36 @@ html, body {
     <div class="check-list" id="check-list"></div>
   </section>
 
+  <section class="card" id="packing-section" aria-labelledby="packing-title">
+    <div class="section-head">
+      <h2 id="packing-title">파리 이주 준비물 체크리스트</h2>
+      <span id="pack-count">0 / 56 완료</span>
+    </div>
+    <p class="pack-intro">이사 짐을 싸기 전에 항목을 하나씩 눌러 체크해 보세요. 체크 상태는 이 브라우저에만 저장되고, 빠진 준비물은 직접 추가할 수 있어요.</p>
+    <div class="pack-progress-row">
+      <span>준비물 체크 진행률</span>
+      <strong id="pack-percent">0%</strong>
+    </div>
+    <div class="pack-bar-track" id="pack-bar-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="pack-bar-fill" id="pack-bar"></div>
+    </div>
+    <div class="tabs pack-tabs" id="pack-tabs" role="group" aria-label="준비물 카테고리 필터"></div>
+    <div class="pack-tools">
+      <button class="pack-tool" type="button" id="pack-hide" aria-pressed="false">미완료만 보기</button>
+    </div>
+    <div id="pack-groups"></div>
+    <details class="pack-add" id="pack-add">
+      <summary>＋ 빠진 준비물 추가</summary>
+      <form class="pack-add-form" id="pack-add-form" autocomplete="off">
+        <label class="sr-only" for="pack-add-name">준비물 이름</label>
+        <input class="pack-input" id="pack-add-name" type="text" maxlength="60" placeholder="예: 물티슈, 접이식 빨래건조대">
+        <label class="sr-only" for="pack-add-cat">카테고리</label>
+        <select class="pack-select" id="pack-add-cat"></select>
+        <button class="pack-add-btn" type="submit">추가</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card" id="pdf-section" aria-labelledby="pdf-title">
     <div class="section-head">
       <h2 id="pdf-title">요약 압축 PDF</h2>
@@ -1077,6 +1369,431 @@ function toggleCheck(id) {
   storeSet(key, next);
   renderChecklist();
 }
+
+/* 파리 이주 준비물 체크리스트 (저장 키: bp_pack_*) */
+(function () {
+  const PACK_CATS = [
+    {
+      id: 'tech', short: '가전·통신', name: '가전 · 전자기기 · 통신', icon: '🔌',
+      note: '프랑스 전압 230V · 50Hz 기준',
+      items: [
+        { id: 'tech-rice-cooker', title: '밥솥', note: '뒷면 라벨에 50/60Hz 겸용인지 확인' },
+        { id: 'tech-rice-gasket', title: '예비 내솥 고무패킹 1~2개', note: '밥솥과 함께 챙기기' },
+        { id: 'tech-laptops', title: '가족 노트북 + 충전기', note: '프리볼트(100~240V)라 그대로 사용' },
+        { id: 'tech-kid-laptop', title: '자녀 학교 지정 노트북', note: '약 700€ · 파리 현지 구매, 한국에서 사지 않기' },
+        { id: 'tech-multitap', title: '한국 멀티탭 2~3개', note: '' },
+        { id: 'tech-adapter', title: '유럽형(Type E/F) 변환 어댑터 여러 개', note: '접지 구멍 없는 얇은 플러그는 안 꽂힐 수 있어요' },
+        { id: 'tech-sim', title: '한국 휴대폰 유심', note: '알뜰폰 최저요금제 유지 + 해외 로밍 문자 수신 켜기' },
+        { id: 'tech-hairdryer', title: '헤어드라이어', note: '50/60Hz 겸용 확인' },
+        { id: 'tech-straightener', title: '고데기', note: '50/60Hz 겸용 확인' },
+        { id: 'tech-heating-pad', title: '전기장판', note: '필요시 수하물 · 50Hz 확인' }
+      ]
+    },
+    {
+      id: 'docs', short: '서류·학교', name: '필수 서류 · 금융 · 자녀 학교', icon: '📄',
+      note: '수하물 말고 기내 가방에 지참',
+      items: [
+        { id: 'docs-passport', title: '가족 여권 · 비자', note: '' },
+        { id: 'docs-passport-copy', title: '여권 사본 각 2부', note: '' },
+        { id: 'docs-photo', title: '증명사진', note: '여권용·반명함 인당 4~6장 (교통카드·학교·관공서용)' },
+        { id: 'docs-casnav-notary', title: '자녀 CASNAV 번역공증 4종', note: '가족관계·기본·재학·생활기록부 II · 원본 + 사본 1부씩' },
+        { id: 'docs-casnav-enroll', title: '영문 재학증명서', note: '원본 + 사본 1부' },
+        { id: 'docs-casnav-vaccine', title: '국·영문 예방접종증명서', note: '원본 + 사본 1부' },
+        { id: 'docs-accept', title: '자녀 학교 영문 입학허가서', note: '해당 시 · 출력본' },
+        { id: 'docs-lang-reg', title: '자녀 불어·어학 등록증명서', note: '출력본' },
+        { id: 'docs-pocket-dict', title: '한영 포켓사전', note: '' },
+        { id: 'docs-dispatch', title: '파견 인사명령서', note: '공무원 파견 시' },
+        { id: 'docs-income', title: '재직 · 소득 증빙', note: '' },
+        { id: 'docs-family-cert', title: '국·영문 가족관계증명서 여분', note: '' },
+        { id: 'docs-card', title: '해외 결제 카드 (VISA/Mastercard) 2~3장', note: '' },
+        { id: 'docs-travelwallet', title: '트래블월렛 · 트래블로그', note: '' },
+        { id: 'docs-otp', title: 'OTP · 공동인증서', note: '' },
+        { id: 'docs-cash', title: '유로 소액 현금', note: '' },
+        { id: 'docs-license', title: '영문 / 국제운전면허증', note: '' }
+      ]
+    },
+    {
+      id: 'life', short: '의류·생활', name: '의류 · 생활 · 주방용품', icon: '🧥',
+      note: '파리 겨울 입국 기준',
+      items: [
+        { id: 'life-padding', title: '두꺼운 패딩 · 코트', note: '' },
+        { id: 'life-thermals', title: '내복 (히트텍)', note: '' },
+        { id: 'life-winter-acc', title: '목도리 · 장갑 · 모자', note: '' },
+        { id: 'life-winter-shoes', title: '방수 · 방한 신발', note: '파리 겨울은 비가 잦아요' },
+        { id: 'life-umbrella', title: '튼튼한 접이식 우산', note: '' },
+        { id: 'life-glasses', title: '여분 안경 · 렌즈', note: '필수 · 프랑스는 안경값이 비싸고 처방전이 필요해요' },
+        { id: 'life-toothbrush', title: '칫솔', note: '프랑스 칫솔은 크고 빳빳해요' },
+        { id: 'life-skincare', title: '한국 스킨케어 · 선크림', note: '' },
+        { id: 'life-nail', title: '손톱깎이 · 면봉', note: '' },
+        { id: 'life-slippers', title: '가족 실내 슬리퍼', note: '' },
+        { id: 'life-linens', title: '수건 · 속옷 · 양말', note: '넉넉히' },
+        { id: 'life-kitchen-scissors', title: '주방가위', note: '' },
+        { id: 'life-rubber-gloves', title: '고무장갑', note: '프랑스 제품은 얇아 잘 찢어져요' },
+        { id: 'life-containers', title: '밀폐용기 (김치통)', note: '몇 개' },
+        { id: 'life-cutlery', title: '한국 수저 · 젓가락', note: '' },
+        { id: 'life-grater', title: '채칼', note: '' }
+      ]
+    },
+    {
+      id: 'med', short: '상비약·식재료', name: '상비약 · 초반 식재료', icon: '💊',
+      note: '첫 1~2주용 · 파리 한인마트에서도 살 수 있어요',
+      items: [
+        { id: 'med-cold', title: '종합감기약', note: '' },
+        { id: 'med-painkiller', title: '해열진통제', note: '성인용 · 어린이용' },
+        { id: 'med-digestive', title: '소화제 · 지사제', note: '' },
+        { id: 'med-allergy', title: '알레르기약', note: '' },
+        { id: 'med-ointment', title: '연고 · 밴드', note: '후시딘 · 마데카솔 등' },
+        { id: 'med-thermometer', title: '체온계', note: '' },
+        { id: 'med-prescription', title: '처방약', note: '영문 처방전 동봉' },
+        { id: 'food-chili', title: '고춧가루', note: '' },
+        { id: 'food-anchovy', title: '멸치 · 다시팩', note: '' },
+        { id: 'food-seaweed', title: '김 · 미역', note: '' },
+        { id: 'food-paste', title: '고추장 · 된장 · 간장', note: '튜브 / 소포장' },
+        { id: 'food-sesame-oil', title: '참기름', note: '밀봉' },
+        { id: 'food-noodles', title: '햇반 · 라면', note: '초반 며칠용 조금' }
+      ]
+    }
+  ];
+
+  const PACK_CHK = 'bp_pack_chk_';
+  const PACK_ITEM = 'bp_pack_item_';
+  const PACK_VIEW_CAT = 'bp_pack_view_cat';
+  const PACK_VIEW_HIDE = 'bp_pack_hide_done';
+  const PACK_CHECK_ICON = '<svg class="glyph sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  const CAT_MAP = {};
+  PACK_CATS.forEach(c => { CAT_MAP[c.id] = c; });
+
+  const pack = { done: {}, custom: [], cat: 'all', hideDone: false, pendingDelete: null };
+
+  const tabsEl = document.getElementById('pack-tabs');
+  const groupsEl = document.getElementById('pack-groups');
+  const countEl = document.getElementById('pack-count');
+  const pctEl = document.getElementById('pack-percent');
+  const barEl = document.getElementById('pack-bar');
+  const barTrackEl = document.getElementById('pack-bar-track');
+  const hideBtn = document.getElementById('pack-hide');
+  const addForm = document.getElementById('pack-add-form');
+  const addName = document.getElementById('pack-add-name');
+  const addCat = document.getElementById('pack-add-cat');
+
+  function pLsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function pLsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function pLsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function pSsGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function pSsSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function loadPack() {
+    const keys = [];
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k) keys.push(k);
+      }
+    } catch (e) {}
+    keys.forEach(k => {
+      if (k.indexOf(PACK_CHK) === 0) {
+        if (pLsGet(k) === '1') pack.done[k.slice(PACK_CHK.length)] = true;
+      } else if (k.indexOf(PACK_ITEM) === 0) {
+        const raw = pLsGet(k);
+        if (!raw) return;
+        try {
+          const d = JSON.parse(raw);
+          const id = k.slice(PACK_ITEM.length);
+          if (d && id && typeof d.title === 'string' && d.title.trim() && CAT_MAP[d.cat]) {
+            pack.custom.push({ id: id, cat: d.cat, title: d.title.trim(), note: '' });
+          }
+        } catch (e) {}
+      }
+    });
+    const savedCat = pSsGet(PACK_VIEW_CAT);
+    pack.cat = (savedCat && (savedCat === 'all' || CAT_MAP[savedCat])) ? savedCat : 'all';
+    pack.hideDone = pSsGet(PACK_VIEW_HIDE) === '1';
+  }
+
+  function isPackDone(id) { return pack.done[id] === true; }
+
+  function packGroups() {
+    return PACK_CATS.map(c => {
+      const items = c.items.map(it => ({ id: it.id, title: it.title, note: it.note, custom: false }));
+      pack.custom.forEach(cu => {
+        if (cu.cat === c.id) items.push({ id: cu.id, title: cu.title, note: '', custom: true });
+      });
+      return { cat: c, items: items };
+    });
+  }
+
+  function buildPackTabs() {
+    const defs = [{ id: 'all', label: '전체' }].concat(PACK_CATS.map(c => ({ id: c.id, label: c.short })));
+    defs.forEach(d => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip tappable';
+      b.dataset.pcat = d.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = d.label;
+      b.addEventListener('click', () => selectPackCat(d.id));
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function syncPackTabs() {
+    tabsEl.querySelectorAll('.chip').forEach(b => {
+      const on = b.dataset.pcat === pack.cat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function selectPackCat(id) {
+    if (pack.cat === id) return;
+    pack.cat = id;
+    pack.pendingDelete = null;
+    pSsSet(PACK_VIEW_CAT, id);
+    syncPackTabs();
+    if (id !== 'all') addCat.value = id;
+    renderPack();
+  }
+
+  function renderPackGroup(cat, allItems, visible) {
+    const sec = document.createElement('section');
+    sec.className = 'pack-group';
+
+    const head = document.createElement('div');
+    head.className = 'pack-group-head';
+    const badge = document.createElement('span');
+    badge.className = 'icon-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = cat.icon;
+    const name = document.createElement('h3');
+    name.className = 'pack-group-name';
+    name.textContent = cat.name;
+    const cnt = document.createElement('span');
+    cnt.className = 'pack-group-count';
+    cnt.dataset.pcount = cat.id;
+    let d = 0;
+    allItems.forEach(it => { if (isPackDone(it.id)) d++; });
+    cnt.textContent = d + ' / ' + allItems.length;
+    head.append(badge, name, cnt);
+
+    const note = document.createElement('p');
+    note.className = 'pack-group-note';
+    note.textContent = cat.note;
+
+    sec.append(head, note);
+    visible.forEach(it => sec.appendChild(renderPackItem(it)));
+    return sec;
+  }
+
+  function renderPackItem(it) {
+    const done = isPackDone(it.id);
+    const wrap = document.createElement('div');
+    wrap.className = 'pack-row-wrap';
+    wrap.dataset.id = it.id;
+
+    const row = document.createElement('div');
+    row.className = 'check-row pack-row tappable' + (done ? ' done' : '');
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-checked', done ? 'true' : 'false');
+    row.tabIndex = 0;
+
+    const box = document.createElement('div');
+    box.className = 'check-box';
+    box.innerHTML = done ? PACK_CHECK_ICON : '';
+
+    const text = document.createElement('div');
+    text.className = 'pack-text';
+    const label = document.createElement('div');
+    label.className = 'check-label';
+    label.textContent = it.title;
+    text.appendChild(label);
+    if (it.note) {
+      const n = document.createElement('span');
+      n.className = 'pack-item-note';
+      n.textContent = it.note;
+      text.appendChild(n);
+    }
+    row.append(box, text);
+    row.addEventListener('click', () => togglePackItem(it.id));
+    row.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePackItem(it.id);
+      }
+    });
+    wrap.appendChild(row);
+
+    if (it.custom) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'pack-del';
+      del.setAttribute('aria-label', it.title + ' 삭제');
+      del.textContent = '✕';
+      del.addEventListener('click', e => {
+        e.stopPropagation();
+        pack.pendingDelete = pack.pendingDelete === it.id ? null : it.id;
+        renderPack();
+      });
+      wrap.appendChild(del);
+
+      if (pack.pendingDelete === it.id) {
+        const cf = document.createElement('div');
+        cf.className = 'pack-confirm';
+        const q = document.createElement('span');
+        q.textContent = '이 항목을 지울까요?';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'pack-chip-btn';
+        cancel.textContent = '취소';
+        cancel.addEventListener('click', () => { pack.pendingDelete = null; renderPack(); });
+        const ok = document.createElement('button');
+        ok.type = 'button';
+        ok.className = 'pack-chip-btn danger';
+        ok.textContent = '지우기';
+        ok.addEventListener('click', () => deletePackItem(it.id));
+        cf.append(q, cancel, ok);
+        wrap.appendChild(cf);
+      }
+    }
+    return wrap;
+  }
+
+  function renderPack() {
+    groupsEl.textContent = '';
+    const gs = packGroups();
+    let shown = 0;
+    gs.forEach(g => {
+      if (pack.cat !== 'all' && g.cat.id !== pack.cat) return;
+      let visible = g.items;
+      if (pack.hideDone) {
+        visible = g.items.filter(it => !isPackDone(it.id));
+        if (!visible.length) return;
+      }
+      shown += visible.length;
+      groupsEl.appendChild(renderPackGroup(g.cat, g.items, visible));
+    });
+    if (!shown) {
+      const p = document.createElement('p');
+      p.className = 'pack-empty';
+      if (pack.hideDone) {
+        p.textContent = pack.cat === 'all' ? '모든 준비물을 다 챘어요!' : '이 카테고리는 모두 준비됐어요!';
+      } else {
+        p.textContent = '아직 항목이 없어요.';
+      }
+      groupsEl.appendChild(p);
+    }
+    updatePackSummary();
+  }
+
+  function updatePackGroupCounts() {
+    packGroups().forEach(g => {
+      const el = groupsEl.querySelector('.pack-group-count[data-pcount="' + g.cat.id + '"]');
+      if (!el) return;
+      let d = 0;
+      g.items.forEach(it => { if (isPackDone(it.id)) d++; });
+      el.textContent = d + ' / ' + g.items.length;
+    });
+  }
+
+  function updatePackSummary() {
+    let total = 0;
+    let done = 0;
+    packGroups().forEach(g => g.items.forEach(it => {
+      total++;
+      if (isPackDone(it.id)) done++;
+    }));
+    const pct = total ? Math.round(done / total * 100) : 0;
+    countEl.textContent = done + ' / ' + total + ' 완료';
+    pctEl.textContent = pct + '%';
+    barEl.style.width = pct + '%';
+    barTrackEl.setAttribute('aria-valuenow', String(pct));
+  }
+
+  function togglePackItem(id) {
+    const now = !isPackDone(id);
+    if (now) {
+      pack.done[id] = true;
+      pLsSet(PACK_CHK + id, '1');
+    } else {
+      delete pack.done[id];
+      pLsDel(PACK_CHK + id);
+    }
+    const wrap = groupsEl.querySelector('.pack-row-wrap[data-id="' + id + '"]');
+    if (wrap) {
+      const row = wrap.querySelector('.pack-row');
+      row.classList.toggle('done', now);
+      row.setAttribute('aria-checked', now ? 'true' : 'false');
+      row.querySelector('.check-box').innerHTML = now ? PACK_CHECK_ICON : '';
+    }
+    updatePackGroupCounts();
+    updatePackSummary();
+    if (pack.hideDone && now) {
+      window.setTimeout(renderPack, 200);
+    }
+  }
+
+  function deletePackItem(id) {
+    pack.custom = pack.custom.filter(c => c.id !== id);
+    delete pack.done[id];
+    pLsDel(PACK_ITEM + id);
+    pLsDel(PACK_CHK + id);
+    pack.pendingDelete = null;
+    renderPack();
+  }
+
+  function onPackAdd(e) {
+    e.preventDefault();
+    const title = addName.value.replace(/\s+/g, ' ').trim();
+    if (!title) { addName.focus(); return; }
+    const cat = CAT_MAP[addCat.value] ? addCat.value : PACK_CATS[0].id;
+    const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    pLsSet(PACK_ITEM + id, JSON.stringify({ cat: cat, title: title }));
+    pack.custom.push({ id: id, cat: cat, title: title, note: '' });
+    addName.value = '';
+    addName.blur();
+    pack.pendingDelete = null;
+    if (pack.cat !== 'all' && pack.cat !== cat) {
+      pack.cat = cat;
+      addCat.value = cat;
+      pSsSet(PACK_VIEW_CAT, cat);
+      syncPackTabs();
+    }
+    renderPack();
+    const el = groupsEl.querySelector('.pack-row-wrap[data-id="' + id + '"]');
+    if (el) {
+      el.classList.add('fresh');
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      window.setTimeout(() => el.classList.remove('fresh'), 900);
+    }
+  }
+
+  function syncHideBtn() {
+    hideBtn.setAttribute('aria-pressed', pack.hideDone ? 'true' : 'false');
+    hideBtn.textContent = pack.hideDone ? '미완료만 보기 · 켜짐' : '미완료만 보기';
+  }
+
+  loadPack();
+  PACK_CATS.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.short;
+    addCat.appendChild(o);
+  });
+  addCat.value = pack.cat === 'all' ? PACK_CATS[0].id : pack.cat;
+  buildPackTabs();
+  syncPackTabs();
+  syncHideBtn();
+  renderPack();
+
+  hideBtn.addEventListener('click', () => {
+    pack.hideDone = !pack.hideDone;
+    syncHideBtn();
+    pSsSet(PACK_VIEW_HIDE, pack.hideDone ? '1' : '0');
+    pack.pendingDelete = null;
+    renderPack();
+  });
+  addForm.addEventListener('submit', onPackAdd);
+})();
 
 function renderRecent() {
   const box = document.getElementById('recent-list');
