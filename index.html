@@ -1323,7 +1323,7 @@ html, body {
   border-radius: 50%;
   background: #2563EB;
   color: #FFFFFF;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1;
   border: 2px solid #FFFFFF;
   box-shadow: 0 1px 5px rgb(0 0 0 / .35);
@@ -2089,8 +2089,8 @@ html, body {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="paris-arrondissements.js?v=20261223"></script>
-<script src="schools-data.js?v=20261223"></script>
+<script src="paris-arrondissements.js?v=20261223-2"></script>
+<script src="schools-data.js?v=20261223-2"></script>
 <script>
 // 체크 저장 키(pg_check_*)는 항목별 id에 묶여 있으므로, 기존 항목의 id는 그대로 이어 씁니다.
 const CHECKLIST = [
@@ -3012,9 +3012,9 @@ document.addEventListener('keydown', (e) => {
   function arrStyle(n) {
     const on = state.arr !== 'all' && Number(state.arr) === n;
     return {
-      color: on ? '#0284C7' : '#94A3B8',
-      weight: on ? 2.5 : 1,
-      opacity: on ? 0.95 : 0.7,
+      color: on ? '#0284C7' : '#64748B',
+      weight: on ? 2.5 : 1.2,
+      opacity: on ? 0.95 : 0.8,
       dashArray: on ? null : '4 3',
       fillColor: '#0284C7',
       fillOpacity: on ? 0.06 : 0,
@@ -3076,7 +3076,7 @@ document.addEventListener('keydown', (e) => {
     });
     D.intl.forEach(e => {
       const m = L.marker([e.lat, e.lng], {
-        icon: L.divIcon({ className: 'map-star', html: '<span>★</span>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14] }),
+        icon: L.divIcon({ className: 'map-star', html: '<span>★</span>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] }),
         title: e.school + ' — ' + e.campus,
         riseOnHover: true
       });
