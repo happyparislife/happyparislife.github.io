@@ -694,6 +694,41 @@ html, body {
   gap: 8px;
   margin-top: 2px;
 }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .service-grid { grid-template-columns: 1fr; }
+}
+.service-card {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.service-price {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.service-meta {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.5;
+  flex: 1;
+}
+.service-cta {
+  margin-top: 8px;
+}
 .btn {
   flex: 1;
   min-height: 44px;
@@ -1703,6 +1738,42 @@ html, body {
       </div>
     </section>
 
+    <section class="card" id="custom-service-section" aria-labelledby="custom-service-title">
+      <div class="section-head">
+        <h2 id="custom-service-title">💼 기타 맞춤 대행 서비스</h2>
+        <span>유료 대행 2종</span>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">🔎</span>
+            <div>
+              <div class="tile-title">조건에 맞는 집 검색 및 메일 발송</div>
+              <div class="service-price">건당 5,000원</div>
+            </div>
+          </div>
+          <div class="service-meta">예산·구(1~20구)·옵션에 맞는 매물을 찾아 프랑스어/영어 문의 메일 발송까지 대신해 드립니다.</div>
+          <div class="pdf-actions">
+            <button class="btn primary tappable" type="button" onclick="openCustomService('search')">신청·문의</button>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="pdf-top">
+            <span class="icon-badge" aria-hidden="true">📷</span>
+            <div>
+              <div class="tile-title">계약 및 현장점검을 통한 사진 촬영</div>
+              <div class="service-price">100,000원</div>
+            </div>
+          </div>
+          <div class="service-meta">실제 매물 현장 방문 점검, 사진·영상 촬영 및 계약 진행 확인까지 대신해 드립니다.</div>
+          <div class="pdf-actions">
+            <button class="btn primary tappable" type="button" onclick="openCustomService('visit')">신청·문의</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <div class="view" id="view-guide" hidden>
@@ -1762,6 +1833,7 @@ html, body {
               <li><strong>행복한 프랑스 파리 생활</strong> — 입주 후 전기 개통(EDF)·현지 정착 시작</li>
             </ol>
             <p class="guide-pdf-cta">※ 사이트별 세부 공략법, 서류 13종 상세 작성·검증 팁, 해외송금·전자서명 실전 노하우는 아래 <button class="guide-pdf-link tappable" type="button" onclick="openToc('pdf-housing')">[요약 압축 PDF]</button>에서 확인하세요.</p>
+            <p class="guide-pdf-cta service-cta">💼 기타: 조건에 맞는 집 검색 및 메일 발송(건당 5,000원) · 계약 및 현장점검을 통한 사진 촬영(100,000원) — <button class="guide-pdf-link tappable" type="button" onclick="openCustomService()">신청·문의 안내</button></p>
           </div>
         </article>
 
@@ -2979,6 +3051,36 @@ function openInquiry(id) {
     <p class="sheet-note">※ 본 사이트는 정보 제공을 위한 가이드이며, 실제 계약·송금·입학 전에는 공식 기관의 최신 안내를 함께 확인해 주세요.</p>
   `;
   openSheet('준비 중인 상품입니다 · 문의/신청 안내', html);
+}
+
+const CUSTOM_SERVICES = {
+  'search': {
+    name: '조건에 맞는 집 검색 및 메일 발송',
+    price: '건당 5,000원',
+    desc: '예산·구(1~20구)·옵션에 맞는 매물을 찾아 프랑스어/영어 문의 메일 발송까지 대신해 드립니다.'
+  },
+  'visit': {
+    name: '계약 및 현장점검을 통한 사진 촬영',
+    price: '100,000원',
+    desc: '실제 매물 현장 방문 점검, 사진·영상 촬영 및 계약 진행 확인까지 대신해 드립니다.'
+  }
+};
+
+function openCustomService(id) {
+  const items = (id && CUSTOM_SERVICES[id]) ? [CUSTOM_SERVICES[id]] : Object.values(CUSTOM_SERVICES);
+  const html = `
+    <span class="sheet-badge">⏳ 신청 채널 준비 중입니다</span>
+    ${items.map(it => `
+      <p><strong>${it.name}</strong><span class="sheet-price">${it.price}</span></p>
+      <p>${it.desc}</p>
+    `).join('')}
+    <ul>
+      <li>현재 신청·문의 연결처(네이버 카페·연락처)를 준비 중입니다.</li>
+      <li>개설되면 이 사이트에서 바로 신청·문의하실 수 있도록 연결해 드립니다.</li>
+    </ul>
+    <p class="sheet-note">※ 실제 진행 전에 조건·일정·비용을 먼저 확인해 주세요.</p>
+  `;
+  openSheet('기타 맞춤 대행 서비스 · 문의/신청 안내', html);
 }
 
 document.addEventListener('keydown', (e) => {
