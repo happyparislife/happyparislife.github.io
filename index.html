@@ -4264,6 +4264,8 @@ document.addEventListener('keydown', (e) => {
   }
 
   if (form) form.addEventListener('submit', onQnaSubmit);
+  if (titleInput) titleInput.addEventListener('input', () => { if (errorEl && !errorEl.hidden) showFormError(''); });
+  if (bodyInput) bodyInput.addEventListener('input', () => { if (errorEl && !errorEl.hidden) showFormError(''); });
 
   window.initQnaView = function () {
     if (!qna.loaded && !qna.loading) loadIssues();
