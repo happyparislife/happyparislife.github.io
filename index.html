@@ -34,6 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
 <script type="application/ld+json">
 {
@@ -1187,6 +1188,263 @@ html, body {
 .footer strong { color: var(--text); font-weight: 700; }
 .footer p { margin: 4px 0; }
 .footer .footer-note { color: var(--faint); font-size: 12px; }
+
+/* 파리 전구(1~20구) 학교 지도 (#view-schools) */
+.schools-intro {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+.schools-intro code, .schools-source-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--fill);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 620px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stat-card {
+  --stat-color: var(--accent);
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px 12px 11px;
+  border-top: 4px solid var(--stat-color);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.stat-card.stat-e { --stat-color: #EAB308; }
+.stat-card.stat-c { --stat-color: #EA580C; }
+.stat-card.stat-l { --stat-color: #DC2626; }
+.stat-card.stat-i { --stat-color: #2563EB; }
+.stat-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.stat-value { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.stat-value small { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 3px; letter-spacing: 0; }
+.stat-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+
+.schools-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.schools-filter-row { display: flex; align-items: center; gap: 8px; }
+.schools-filter-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.schools-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 40px 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgb(128 128 128 / .28);
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.schools-search-row { display: flex; gap: 8px; }
+.schools-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgb(128 128 128 / .28);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  -webkit-appearance: none;
+}
+.schools-input::placeholder { color: var(--faint); }
+.schools-input:focus, .schools-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.schools-reset-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.schools-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--quiet);
+  cursor: pointer;
+  user-select: none;
+}
+.schools-toggle input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+
+.schools-map {
+  height: 430px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--fill);
+  position: relative;
+  z-index: 0;
+  border: 1px solid rgb(0 0 0 / .07);
+}
+@media (max-width: 560px) { .schools-map { height: 360px; } }
+.schools-map-fallback { padding: 24px 16px; text-align: center; color: var(--quiet); font-size: 13px; line-height: 1.6; }
+.schools-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 10px; font-size: 12px; color: var(--quiet); }
+.schools-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.legend-star { color: #2563EB; font-style: normal; font-size: 13px; line-height: 1; }
+.legend-line { width: 14px; height: 0; border-top: 2px dashed #94A3B8; display: inline-block; }
+.schools-map-note { margin: 8px 0 0; font-size: 12px; color: var(--faint); line-height: 1.5; }
+@media (prefers-color-scheme: dark) { .legend-star { color: #60A5FA; } }
+
+/* Leaflet 팝업·마커를 사이트 색감에 맞춤 */
+.map-star { background: transparent; border: 0; }
+.map-star span {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 1;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 5px rgb(0 0 0 / .35);
+  box-sizing: border-box;
+}
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--text); }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 4px 18px rgb(0 0 0 / .22); }
+.leaflet-popup-content { margin: 12px 14px; line-height: 1.4; }
+.leaflet-container { font-family: inherit; }
+.leaflet-control-attribution { font-size: 10px; }
+.map-pop-type { font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-bottom: 2px; }
+.map-pop-type.t-e { color: #A16207; }
+.map-pop-type.t-c { color: #C2410C; }
+.map-pop-type.t-l { color: #B91C1C; }
+.map-pop-type.t-i { color: #1D4ED8; }
+@media (prefers-color-scheme: dark) {
+  .map-pop-type.t-e { color: #FACC15; }
+  .map-pop-type.t-c { color: #FB923C; }
+  .map-pop-type.t-l { color: #F87171; }
+  .map-pop-type.t-i { color: #60A5FA; }
+}
+.map-pop-name { font-size: 14.5px; font-weight: 800; line-height: 1.3; margin-bottom: 3px; word-break: keep-all; overflow-wrap: anywhere; }
+.map-pop-addr { font-size: 12.5px; color: var(--quiet); }
+.map-pop-meta { margin-top: 5px; font-size: 12px; font-weight: 700; }
+
+.arr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .arr-grid { grid-template-columns: 1fr; } }
+.arr-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: stretch;
+  text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.arr-tile:hover { background: var(--accent-soft); }
+.arr-tile.active { box-shadow: inset 0 0 0 2px var(--accent); }
+.arr-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.arr-tile-name { font-size: 14px; font-weight: 800; flex-shrink: 0; }
+.arr-tile-fr { font-size: 11.5px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arr-tile-counts { font-size: 12px; color: var(--quiet); }
+.arr-tile-counts b { color: var(--text); font-weight: 700; }
+
+.school-group-title { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; font-size: 14px; font-weight: 800; }
+.school-group-title:first-child { margin-top: 0; }
+.school-group-title .legend-dot { width: 9px; height: 9px; }
+.school-group-title .group-count { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 2px; }
+.school-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.school-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+.school-item-main { flex: 1; min-width: 0; }
+.school-item-name { font-size: 14px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.school-item-addr { margin-top: 2px; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+.school-item-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 5px; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; background: var(--accent-soft); color: var(--accent-text); }
+.badge.pub { background: rgb(22 163 74 / .14); color: #15803D; }
+.badge.priv { background: rgb(217 119 6 / .16); color: #B45309; }
+.badge.sub { background: rgb(120 113 108 / .18); color: var(--quiet); }
+@media (prefers-color-scheme: dark) {
+  .badge.pub { background: rgb(74 222 128 / .16); color: #86EFAC; }
+  .badge.priv { background: rgb(251 191 36 / .16); color: #FCD34D; }
+}
+.school-item-go {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .07);
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.school-item-go:hover { background: var(--accent-soft); }
+.schools-more {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.schools-more:hover { background: var(--accent-soft); }
+.schools-empty { padding: 20px 8px; text-align: center; color: var(--quiet); font-size: 13.5px; line-height: 1.6; }
+#schools-map-card, #schools-list-card, #intl-card { scroll-margin-top: 64px; }
+
+.intl-card { background: var(--fill); border-radius: 14px; padding: 14px; margin-top: 10px; }
+.intl-card:first-child { margin-top: 0; }
+.intl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.intl-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.intl-site { font-size: 12px; font-weight: 600; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
+.intl-site:hover { text-decoration: underline; }
+.intl-campus { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0 0; margin-top: 9px; border-top: 1px solid rgb(0 0 0 / .07); }
+@media (prefers-color-scheme: dark) { .intl-campus { border-top-color: rgb(255 255 255 / .09); } }
+.intl-campus-main { flex: 1; min-width: 0; }
+.intl-campus-name { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.intl-campus-levels { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+.intl-campus-addr { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+.intl-campus-note { font-size: 12px; color: var(--faint); margin-top: 2px; }
+
+.schools-source-list { margin: 0; padding: 0 0 0 18px; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+.schools-source-list li { margin-bottom: 4px; }
+.schools-source-list a { color: var(--accent-text); }
+.schools-source-note { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--faint); }
 </style>
 </head>
 <body>
@@ -1236,6 +1494,21 @@ html, body {
           </div>
         </button>
       </div>
+    </section>
+
+    <section class="card" id="schools-entry-section" aria-labelledby="schools-entry-title">
+      <button class="pack-entry tappable" type="button" onclick="openSchoolsView()">
+        <span class="icon-badge" aria-hidden="true">🗺️</span>
+        <span class="pack-head-text">
+          <span class="pack-entry-title" id="schools-entry-title">파리 전구(1~20구) 학교 지도</span>
+          <span class="pack-head-meta">
+            <span>초·중·고·국제학교 <strong id="schools-entry-count">1,305</strong>곳</span>
+            <span aria-hidden="true">·</span>
+            <span>구별 검색 · 지도</span>
+          </span>
+        </span>
+        <span class="pack-entry-open">열어보기 <span aria-hidden="true">→</span></span>
+      </button>
     </section>
 
     <section class="card" id="categories-section" aria-labelledby="categories-title">
@@ -1687,6 +1960,115 @@ html, body {
     </section>
   </div>
 
+  <div class="view" id="view-schools" hidden>
+    <div class="guide-topbar">
+      <button class="guide-back-btn tappable" type="button" onclick="goHome()">
+        <span aria-hidden="true">←</span> 첫 화면으로
+      </button>
+      <span class="guide-view-label">파리 전구 학교 지도</span>
+    </div>
+
+    <section class="card" aria-labelledby="schools-title">
+      <div class="section-head">
+        <h2 id="schools-title">파리 전구(1~20구) 학교 지도</h2>
+        <span>프랑스 교육부 공식 데이터</span>
+      </div>
+      <p class="schools-intro">파리 1~20구에서 운영 중인 초등학교(École)·중학교(Collège)·고등학교(Lycée)와 주요 국제학교를 정리했습니다. 숫자는 프랑스 교육부 공개 데이터(2026-12-23 조회, <code>etat=OUVERT</code>) 기준입니다.</p>
+      <div class="stat-grid">
+        <div class="stat-card stat-e">
+          <span class="stat-label">초등학교 · École</span>
+          <strong class="stat-value"><span id="stat-e">—</span><small>개교</small></strong>
+          <span class="stat-sub" id="stat-e-sub">불러오는 중…</span>
+        </div>
+        <div class="stat-card stat-c">
+          <span class="stat-label">중학교 · Collège</span>
+          <strong class="stat-value"><span id="stat-c">—</span><small>개교</small></strong>
+          <span class="stat-sub" id="stat-c-sub">불러오는 중…</span>
+        </div>
+        <div class="stat-card stat-l">
+          <span class="stat-label">고등학교 · Lycée</span>
+          <strong class="stat-value"><span id="stat-l">—</span><small>개교</small></strong>
+          <span class="stat-sub" id="stat-l-sub">불러오는 중…</span>
+        </div>
+        <div class="stat-card stat-i">
+          <span class="stat-label">국제학교 · International</span>
+          <strong class="stat-value"><span id="stat-i">—</span><small>곳</small></strong>
+          <span class="stat-sub" id="stat-i-sub">불러오는 중…</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="schools-map-card" aria-labelledby="schools-map-title">
+      <div class="section-head">
+        <h2 id="schools-map-title">전구 학교 지도</h2>
+        <span id="schools-result-count">불러오는 중…</span>
+      </div>
+      <div class="schools-filters">
+        <div class="schools-filter-row">
+          <label class="schools-filter-label" for="schools-arr-select">구 선택</label>
+          <select class="schools-select" id="schools-arr-select"></select>
+        </div>
+        <div class="tabs" id="schools-type-tabs" role="group" aria-label="학교 유형 필터">
+          <button class="chip active tappable" type="button" data-type="all" aria-pressed="true">전체</button>
+          <button class="chip tappable" type="button" data-type="e" aria-pressed="false">초등학교</button>
+          <button class="chip tappable" type="button" data-type="c" aria-pressed="false">중학교</button>
+          <button class="chip tappable" type="button" data-type="l" aria-pressed="false">고등학교</button>
+          <button class="chip tappable" type="button" data-type="i" aria-pressed="false">국제학교</button>
+        </div>
+        <div class="schools-search-row">
+          <label class="sr-only" for="schools-search">학교명 검색</label>
+          <input class="schools-input" id="schools-search" type="search" placeholder="학교명 검색 (예: Molière, Lycée, ICS)" autocomplete="off">
+          <button class="schools-reset-btn tappable" type="button" id="schools-reset">초기화</button>
+        </div>
+        <label class="schools-toggle">
+          <input type="checkbox" id="schools-suburb-toggle">
+          <span>근교 국제학교(92·78)도 지도에 표시</span>
+        </label>
+      </div>
+      <div id="schools-map" class="schools-map" role="region" aria-label="파리 1~20구 학교 지도"></div>
+      <div class="schools-legend" aria-hidden="true">
+        <span><i class="legend-dot" style="background:#EAB308"></i>초등학교</span>
+        <span><i class="legend-dot" style="background:#EA580C"></i>중학교</span>
+        <span><i class="legend-dot" style="background:#DC2626"></i>고등학교</span>
+        <span><i class="legend-star">★</i>국제학교</span>
+        <span><i class="legend-line"></i>구 경계</span>
+      </div>
+      <p class="schools-map-note">지도에서 점을 누르면 학교명·유형·구·주소·공/사립 구분이 표시됩니다. 지도는 손가락으로 확대·이동할 수 있어요.</p>
+    </section>
+
+    <section class="card" id="schools-list-card" aria-labelledby="schools-list-title">
+      <div class="section-head">
+        <h2 id="schools-list-title">구별 학교 목록</h2>
+        <span id="schools-list-count">불러오는 중…</span>
+      </div>
+      <div class="arr-grid" id="schools-arr-grid" hidden></div>
+      <div id="schools-list"></div>
+      <button class="schools-more tappable" type="button" id="schools-more" hidden>더 보기</button>
+    </section>
+
+    <section class="card" id="intl-card" aria-labelledby="intl-title">
+      <div class="section-head">
+        <h2 id="intl-title">주요 국제학교 안내</h2>
+        <span id="intl-count-label">파리 9곳</span>
+      </div>
+      <p class="schools-intro">각 학교 공식 홈페이지에서 확인한 주소·캠퍼스입니다. 파리 20구 밖 근교 학교는 ‘근교’ 배지로 구분했습니다.</p>
+      <div id="intl-list"></div>
+    </section>
+
+    <section class="card" aria-labelledby="schools-source-title">
+      <div class="section-head">
+        <h2 id="schools-source-title">자료 출처</h2>
+      </div>
+      <ul class="schools-source-list">
+        <li><strong>학교 목록</strong> — 프랑스 교육부 <a href="https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/" target="_blank" rel="noopener">Annuaire de l’éducation</a> (data.education.gouv.fr), <code>code_departement="075"</code>·<code>etat="OUVERT"</code>, 2026-12-23 조회</li>
+        <li><strong>국제학교 주소·좌표</strong> — 각 학교 공식 홈페이지 주소 + 프랑스 국가주소데이터 <a href="https://api-adresse.data.gouv.fr/" target="_blank" rel="noopener">BAN</a> 기준</li>
+        <li><strong>구 경계</strong> — 파리시 공개 데이터 <a href="https://opendata.paris.fr/explore/dataset/arrondissements/" target="_blank" rel="noopener">arrondissements</a> (화면용으로 단순화)</li>
+        <li><strong>지도</strong> — Leaflet + © OpenStreetMap contributors</li>
+      </ul>
+      <p class="schools-source-note">국제학교로 따로 정리한 학교는 중복 표시되지 않도록 공립·사립 학교 목록에서 빼고 국제학교로 분류했습니다. 학사 일정·학비·입학 절차는 각 학교와 교육청의 공식 안내를 확인해 주세요.</p>
+    </section>
+  </div>
+
   <footer class="footer">
     <p><strong>행복한 파리생활, 봉주르 파리</strong> · 파리 이주·한달살기 실전 가이드</p>
     <p class="footer-note">이 사이트의 정보는 일반적인 경험과 공개 자료를 바탕으로 한 참고용 안내입니다. 계약·비자·입학 등 중요한 결정 전에는 공식 기관의 최신 정보를 함께 확인해 주세요.</p>
@@ -1706,6 +2088,9 @@ html, body {
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="paris-arrondissements.js"></script>
+<script src="schools-data.js"></script>
 <script>
 // 체크 저장 키(pg_check_*)는 항목별 id에 묶여 있으므로, 기존 항목의 id는 그대로 이어 씁니다.
 const CHECKLIST = [
@@ -1832,6 +2217,7 @@ const GUIDE_CATS = { housing: '집·계약', school: '학교·CASNAV', visa: '�
 const homeViewEl = document.getElementById('view-home');
 const guideViewEl = document.getElementById('view-guide');
 const packingViewEl = document.getElementById('view-packing');
+const schoolsViewEl = document.getElementById('view-schools');
 
 function guideHashFor(cat) {
   return (cat && GUIDE_CATS[cat]) ? '#guide-' + cat : '#guide';
@@ -1863,10 +2249,23 @@ function filterCategory(cat) {
 function showView(view, cat) {
   const isGuide = view === 'guide';
   const isPacking = view === 'packing';
-  homeViewEl.hidden = isGuide || isPacking;
+  const isSchools = view === 'schools';
+  homeViewEl.hidden = isGuide || isPacking || isSchools;
   guideViewEl.hidden = !isGuide;
   packingViewEl.hidden = !isPacking;
+  schoolsViewEl.hidden = !isSchools;
   if (isGuide) filterCategory(cat || 'all');
+  if (isSchools && typeof window.initSchoolsView === 'function') window.initSchoolsView();
+}
+
+function openSchoolsView() {
+  const hash = '#schools';
+  if (window.location.hash !== hash) {
+    try { history.pushState({ view: 'schools', fromHome: !homeViewEl.hidden }, '', hash); }
+    catch (e) { window.location.hash = hash; }
+  }
+  showView('schools');
+  window.scrollTo(0, 0);
 }
 
 function openPackingView() {
@@ -1970,6 +2369,11 @@ function applyRoute() {
   }
   if (hash === '#packing' || hash === '#packing-section') {
     showView('packing');
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (hash === '#schools' || hash === '#schools-map-card' || hash === '#schools-list-card' || hash === '#intl-card') {
+    showView('schools');
     window.scrollTo(0, 0);
     return;
   }
@@ -2508,6 +2912,419 @@ function openInquiry(id) {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeSheet();
 });
+
+/* 파리 전구(1~20구) 학교 지도 (#view-schools) */
+(function () {
+  const D = window.PARIS_SCHOOLS;
+  if (!D) { window.initSchoolsView = function () {}; return; }
+  const TYPE = {
+    e: { label: '초등학교', fr: 'École', color: '#EAB308' },
+    c: { label: '중학교', fr: 'Collège', color: '#EA580C' },
+    l: { label: '고등학교', fr: 'Lycée', color: '#DC2626' },
+    i: { label: '국제학교', fr: 'International', color: '#2563EB' }
+  };
+  const LIST_STEP = 60;
+  const state = { arr: 'all', type: 'all', q: '', suburb: false, limit: LIST_STEP, inited: false };
+  let map = null, arrLayer = null, schoolLayer = null, intlLayer = null;
+  let arrLayers = {};
+  let schoolMarkers = [];
+  let intlMarkers = {};
+  let currentSchools = [], currentIntl = [];
+  let searchTimer = null;
+
+  function el(id) { return document.getElementById(id); }
+  function norm(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function deptName(d) { return d === '75' ? '파리' : d === '92' ? '오드센' : d === '78' ? '이블린' : d; }
+
+  /* ---------- 요약 카드 / 구 선택 / 국제학교 목록 ---------- */
+  function renderStats() {
+    const tot = { e: 0, c: 0, l: 0 }, pub = { e: 0, c: 0, l: 0 };
+    D.schools.forEach(s => { tot[s.t]++; if (s.s === 'pub') pub[s.t]++; });
+    ['e', 'c', 'l'].forEach(t => {
+      el('stat-' + t).textContent = tot[t].toLocaleString('ko-KR');
+      el('stat-' + t + '-sub').textContent = '공립 ' + (tot[t] - pub[t]).toLocaleString('ko-KR') + ' · 사립 ' + pub[t].toLocaleString('ko-KR');
+    });
+    const m = D.meta.counts;
+    el('stat-i').textContent = String(m.intl);
+    el('stat-i-sub').textContent = '파리 ' + m.intlCampuses + '개 캠퍼스 · 근교 ' + m.intlSuburbCampuses + '개';
+    const entry = el('schools-entry-count');
+    if (entry) entry.textContent = (D.schools.length + m.intlCampuses).toLocaleString('ko-KR');
+    const lbl = el('intl-count-label');
+    if (lbl) lbl.textContent = '파리 ' + m.intl + '곳 · 캠퍼스 ' + D.intl.length + '곳';
+  }
+
+  function buildArrSelect() {
+    const sel = el('schools-arr-select');
+    let opts = '<option value="all">전체 · 파리 20개 구</option>';
+    D.arr.forEach(a => {
+      const c = a.counts;
+      opts += `<option value="${a.n}">${a.n}구 ${esc(a.name)} (${c.e + c.c + c.l + c.i})</option>`;
+    });
+    sel.innerHTML = opts;
+    sel.value = 'all';
+  }
+
+  function renderArrGrid() {
+    el('schools-arr-grid').innerHTML = D.arr.map(a => {
+      const c = a.counts;
+      return `<button class="arr-tile tappable${String(state.arr) === String(a.n) ? ' active' : ''}" type="button" data-arr="${a.n}">
+        <span class="arr-tile-head"><span class="arr-tile-name">${a.n}구</span><span class="arr-tile-fr">${esc(a.name)}</span></span>
+        <span class="arr-tile-counts">초 <b>${c.e}</b> · 중 <b>${c.c}</b> · 고 <b>${c.l}</b>${c.i ? ` · ★ <b>${c.i}</b>` : ''}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderIntlList() {
+    const groups = [], idx = {};
+    D.intl.forEach(e => {
+      if (!(e.school in idx)) { idx[e.school] = groups.length; groups.push({ school: e.school, site: e.site, items: [] }); }
+      groups[idx[e.school]].items.push(e);
+    });
+    el('intl-list').innerHTML = groups.map(g => `
+      <div class="intl-card">
+        <div class="intl-head">
+          <h3>${esc(g.school)}</h3>
+          <a class="intl-site" href="${esc(g.site)}" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+        </div>
+        ${g.items.map(e => `
+          <div class="intl-campus">
+            <div class="intl-campus-main">
+              <div class="intl-campus-name">${esc(e.campus)}</div>
+              <div class="intl-campus-levels">${esc(e.levels)}</div>
+              <div class="intl-campus-addr">${esc(e.addr)}, ${esc(e.postcode)} ${esc(e.city)}</div>
+              ${e.note ? `<div class="intl-campus-note">${esc(e.note)}</div>` : ''}
+              <div class="school-item-tags">
+                ${e.suburb ? `<span class="badge sub">근교 · ${esc(e.dept)} ${deptName(e.dept)}</span>` : `<span class="badge">${e.arr}구</span>`}
+                <span class="badge priv">사립</span>
+              </div>
+            </div>
+            <button class="school-item-go tappable" type="button" data-intl="${esc(e.id)}">지도에서 보기</button>
+          </div>`).join('')}
+      </div>`).join('');
+  }
+
+  /* ---------- 지도 ---------- */
+  function arrStyle(n) {
+    const on = state.arr !== 'all' && Number(state.arr) === n;
+    return {
+      color: on ? '#0284C7' : '#94A3B8',
+      weight: on ? 2.5 : 1,
+      opacity: on ? 0.95 : 0.7,
+      dashArray: on ? null : '4 3',
+      fillColor: '#0284C7',
+      fillOpacity: on ? 0.06 : 0,
+      interactive: false
+    };
+  }
+
+  function popupSchoolHtml(s) {
+    const t = TYPE[s.t];
+    return `<div class="map-pop">
+      <div class="map-pop-type t-${s.t}">${t.label} · ${t.fr} · ${s.a}구</div>
+      <div class="map-pop-name">${esc(s.n)}</div>
+      <div class="map-pop-addr">${esc(s.ad)}</div>
+      <div class="map-pop-meta">${s.s === 'pub' ? '공립 (Public)' : '사립 (Privé)'}</div>
+    </div>`;
+  }
+
+  function popupIntlHtml(e) {
+    const loc = e.suburb ? `근교 · ${e.dept} ${deptName(e.dept)}` : `${e.arr}구`;
+    return `<div class="map-pop">
+      <div class="map-pop-type t-i">★ 국제학교 · ${esc(loc)}</div>
+      <div class="map-pop-name">${esc(e.school)}<br>${esc(e.campus)}</div>
+      <div class="map-pop-addr">${esc(e.addr)}, ${esc(e.postcode)} ${esc(e.city)}</div>
+      <div class="map-pop-meta">${esc(e.levels)} · 사립</div>
+    </div>`;
+  }
+
+  function initMap() {
+    const mapEl = el('schools-map');
+    if (typeof L === 'undefined') {
+      mapEl.innerHTML = '<div class="schools-map-fallback">지도 라이브러리(Leaflet)를 불러오지 못해 지도를 표시할 수 없어요.<br>아래 구별 학교 목록과 국제학교 안내는 그대로 이용할 수 있습니다.</div>';
+      return;
+    }
+    map = L.map(mapEl, { preferCanvas: true, scrollWheelZoom: false, minZoom: 10, maxZoom: 18 });
+    map.setView([48.8566, 2.3522], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    if (window.PARIS_ARRONDISSEMENTS) {
+      arrLayer = L.geoJSON(window.PARIS_ARRONDISSEMENTS, {
+        interactive: false,
+        style: f => arrStyle(f.properties.c_ar)
+      }).addTo(map);
+      arrLayer.eachLayer(l => { arrLayers[l.feature.properties.c_ar] = l; });
+    }
+    schoolLayer = L.layerGroup().addTo(map);
+    intlLayer = L.layerGroup().addTo(map);
+
+    D.schools.forEach((s, i) => {
+      s._i = i;
+      const m = L.circleMarker([s.lat, s.lng], {
+        radius: 4.5, weight: 1, color: '#FFFFFF', opacity: 0.95,
+        fillColor: TYPE[s.t].color, fillOpacity: 0.9
+      });
+      m.bindPopup(popupSchoolHtml(s), { maxWidth: 270, autoPanPadding: [24, 24] });
+      schoolMarkers[i] = m;
+    });
+    D.intl.forEach(e => {
+      const m = L.marker([e.lat, e.lng], {
+        icon: L.divIcon({ className: 'map-star', html: '<span>★</span>', iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -14] }),
+        title: e.school + ' — ' + e.campus,
+        riseOnHover: true
+      });
+      m.bindPopup(popupIntlHtml(e), { maxWidth: 280, autoPanPadding: [24, 24] });
+      intlMarkers[e.id] = m;
+    });
+  }
+
+  function fitMap() {
+    if (!map) return;
+    let b = null;
+    const sl = schoolLayer.getLayers(), il = intlLayer.getLayers();
+    if (sl.length) b = L.latLngBounds(sl.map(m => m.getLatLng()));
+    if (il.length) {
+      const ib = L.latLngBounds(il.map(m => m.getLatLng()));
+      b = b ? b.extend(ib) : ib;
+    }
+    if (state.arr !== 'all') {
+      const al = arrLayers[Number(state.arr)];
+      if (al && (!b || b.getNorth() - b.getSouth() < 0.006 || b.getEast() - b.getWest() < 0.006)) b = al.getBounds();
+    }
+    if (!b && arrLayer) b = arrLayer.getBounds();
+    if (b && b.isValid()) map.fitBounds(b, { padding: [20, 20], maxZoom: 15 });
+  }
+
+  /* ---------- 필터·결과 ---------- */
+  function applyFilter(fit) {
+    const q = norm(state.q.trim());
+    const arr = state.arr === 'all' ? 'all' : Number(state.arr);
+    const type = state.type;
+    const sRes = [], iRes = [];
+
+    if (type !== 'i') {
+      for (let i = 0; i < D.schools.length; i++) {
+        const s = D.schools[i];
+        if (arr !== 'all' && s.a !== arr) continue;
+        if (type !== 'all' && s.t !== type) continue;
+        if (q && norm(s.n).indexOf(q) === -1) continue;
+        sRes.push(s);
+      }
+    }
+    if (type === 'all' || type === 'i') {
+      for (let j = 0; j < D.intl.length; j++) {
+        const e = D.intl[j];
+        if (q && norm(e.school + ' ' + e.campus).indexOf(q) === -1) continue;
+        if (arr !== 'all') { if (e.suburb || e.arr !== arr) continue; }
+        else if (e.suburb && !state.suburb) continue;
+        iRes.push(e);
+      }
+    }
+    currentSchools = sRes;
+    currentIntl = iRes;
+
+    if (map) {
+      schoolLayer.clearLayers();
+      intlLayer.clearLayers();
+      sRes.forEach(s => schoolLayer.addLayer(schoolMarkers[s._i]));
+      iRes.forEach(e => intlLayer.addLayer(intlMarkers[e.id]));
+      if (arrLayer) arrLayer.eachLayer(l => l.setStyle(arrStyle(l.feature.properties.c_ar)));
+      if (fit) fitMap();
+    }
+
+    const total = sRes.length + iRes.length;
+    el('schools-result-count').textContent = total.toLocaleString('ko-KR') + '곳 표시';
+    renderList(sRes, iRes, total);
+  }
+
+  function schoolRowHtml(s) {
+    return `<li class="school-item">
+      <div class="school-item-main">
+        <div class="school-item-name">${esc(s.n)}</div>
+        <div class="school-item-addr">${esc(s.ad)}</div>
+        <div class="school-item-tags">
+          <span class="badge">${s.a}구</span>
+          <span class="badge ${s.s}">${s.s === 'pub' ? '공립' : '사립'}</span>
+        </div>
+      </div>
+      <button class="school-item-go tappable" type="button" data-school="${s._i}">지도</button>
+    </li>`;
+  }
+
+  function intlRowHtml(e) {
+    const loc = e.suburb ? `근교 · ${e.dept} ${deptName(e.dept)}` : `${e.arr}구`;
+    return `<li class="school-item">
+      <div class="school-item-main">
+        <div class="school-item-name">${esc(e.school)} — ${esc(e.campus)}</div>
+        <div class="school-item-addr">${esc(e.addr)}, ${esc(e.postcode)} ${esc(e.city)} · ${esc(e.levels)}</div>
+        <div class="school-item-tags">
+          <span class="badge">${esc(loc)}</span>
+          <span class="badge priv">사립</span>
+        </div>
+      </div>
+      <button class="school-item-go tappable" type="button" data-intl="${esc(e.id)}">지도</button>
+    </li>`;
+  }
+
+  function renderList(sRes, iRes, total) {
+    const grid = el('schools-arr-grid');
+    const list = el('schools-list');
+    const more = el('schools-more');
+    const countEl = el('schools-list-count');
+    const q = state.q.trim();
+
+    if (state.arr === 'all' && !q && state.type !== 'i') {
+      grid.hidden = false;
+      renderArrGrid();
+      list.innerHTML = '';
+      more.hidden = true;
+      countEl.textContent = '구를 누르면 목록이 열려요';
+      return;
+    }
+    grid.hidden = true;
+
+    if (state.arr !== 'all') countEl.textContent = `${state.arr}구 · ${total.toLocaleString('ko-KR')}곳`;
+    else if (q) countEl.textContent = `‘${q}’ 검색 ${total.toLocaleString('ko-KR')}곳`;
+    else countEl.textContent = `${total.toLocaleString('ko-KR')}곳`;
+
+    if (!total) {
+      list.innerHTML = '<p class="schools-empty">조건에 맞는 학교가 없습니다.<br>구·유형 필터를 바꾸거나 검색어를 지워 보세요.</p>';
+      more.hidden = true;
+      return;
+    }
+
+    const groups = [];
+    if (state.type !== 'i') {
+      ['e', 'c', 'l'].forEach(t => {
+        const items = sRes.filter(s => s.t === t);
+        if (items.length) groups.push({ key: t, items: items });
+      });
+    }
+    if (iRes.length) groups.push({ key: 'i', items: iRes });
+
+    let left = state.limit, shown = 0, html = '';
+    groups.forEach(g => {
+      if (left <= 0) return;
+      const t = TYPE[g.key];
+      const take = g.items.slice(0, left);
+      left -= take.length;
+      shown += take.length;
+      const dot = g.key === 'i' ? '<span class="legend-star">★</span>' : `<span class="legend-dot" style="background:${t.color}"></span>`;
+      html += `<h3 class="school-group-title">${dot}${t.label}<span class="group-count">${g.items.length.toLocaleString('ko-KR')}곳</span></h3>`;
+      html += '<ul class="school-list">' + take.map(it => g.key === 'i' ? intlRowHtml(it) : schoolRowHtml(it)).join('') + '</ul>';
+    });
+    list.innerHTML = html;
+    const remain = total - shown;
+    more.hidden = remain <= 0;
+    if (remain > 0) more.textContent = `더 보기 (남은 ${remain.toLocaleString('ko-KR')}곳)`;
+  }
+
+  function syncFilterUi() {
+    el('schools-arr-select').value = state.arr;
+    el('schools-search').value = state.q;
+    el('schools-suburb-toggle').checked = !!state.suburb;
+    el('schools-type-tabs').querySelectorAll('.chip').forEach(c => {
+      const on = c.dataset.type === state.type;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- 목록에서 지도로 이동 ---------- */
+  function openMarker(m, zoom) {
+    if (!map || !m) return;
+    el('schools-map-card').scrollIntoView({ behavior: 'auto', block: 'start' });
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), zoom || 15), { animate: false });
+    m.openPopup();
+  }
+
+  function focusSchool(i) {
+    openMarker(schoolMarkers[i], 15);
+  }
+
+  function focusIntl(id) {
+    const e = D.intl.find(x => x.id === id);
+    if (!e) return;
+    let changed = false;
+    if (state.type !== 'all' && state.type !== 'i') { state.type = 'i'; changed = true; }
+    if (state.arr !== 'all' && (e.suburb || e.arr !== Number(state.arr))) { state.arr = 'all'; changed = true; }
+    if (e.suburb && !state.suburb) { state.suburb = true; changed = true; }
+    if (state.q) { state.q = ''; changed = true; }
+    if (changed) { state.limit = LIST_STEP; syncFilterUi(); applyFilter(false); }
+    openMarker(intlMarkers[id], 15);
+  }
+
+  function wireEvents() {
+    el('schools-arr-select').addEventListener('change', e => {
+      state.arr = e.target.value; state.limit = LIST_STEP; applyFilter(true);
+    });
+    el('schools-type-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.type = btn.dataset.type; state.limit = LIST_STEP;
+      syncFilterUi();
+      applyFilter(true);
+    });
+    const input = el('schools-search');
+    input.addEventListener('input', () => {
+      state.q = input.value; state.limit = LIST_STEP;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => applyFilter(false), 160);
+    });
+    el('schools-reset').addEventListener('click', () => {
+      state.arr = 'all'; state.type = 'all'; state.q = ''; state.suburb = false; state.limit = LIST_STEP;
+      syncFilterUi();
+      applyFilter(true);
+    });
+    el('schools-suburb-toggle').addEventListener('change', e => {
+      state.suburb = e.target.checked; state.limit = LIST_STEP; applyFilter(true);
+    });
+    el('schools-arr-grid').addEventListener('click', e => {
+      const btn = e.target.closest('.arr-tile');
+      if (!btn) return;
+      state.arr = btn.dataset.arr; state.limit = LIST_STEP;
+      syncFilterUi();
+      applyFilter(true);
+      el('schools-list-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    el('schools-more').addEventListener('click', () => {
+      state.limit += LIST_STEP;
+      renderList(currentSchools, currentIntl, currentSchools.length + currentIntl.length);
+    });
+    const onGo = e => {
+      const sb = e.target.closest('[data-school]');
+      if (sb) { focusSchool(Number(sb.dataset.school)); return; }
+      const ib = e.target.closest('[data-intl]');
+      if (ib) focusIntl(ib.dataset.intl);
+    };
+    el('schools-list-card').addEventListener('click', onGo);
+    el('intl-list').addEventListener('click', onGo);
+  }
+
+  function init() {
+    if (state.inited) {
+      if (map) setTimeout(() => map.invalidateSize(), 80);
+      return;
+    }
+    state.inited = true;
+    renderStats();
+    buildArrSelect();
+    renderIntlList();
+    initMap();
+    wireEvents();
+    syncFilterUi();
+    applyFilter(true);
+  }
+
+  window.initSchoolsView = init;
+})();
 
 renderChecklist();
 renderRecent();
