@@ -641,6 +641,33 @@ html, body {
 }
 .article-note { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
 .article-note a { color: var(--accent-text); }
+.guide-table a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.guide-table a:hover { text-decoration: underline; }
+.guide-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.guide-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #0369A1;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgb(3 105 161 / .3);
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.guide-cta-btn:hover { background: #075985; }
+.guide-cta-btn:active { transform: scale(.98); }
+@media (prefers-color-scheme: dark) {
+  .guide-cta-btn { background: #38BDF8; color: #0B1220; box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
+  .guide-cta-btn:hover { background: #7DD3FC; }
+}
 /* 국제·공립·사립학교 비교 (#article-school-compare) */
 #article-school-compare { grid-column: 1 / -1; }
 .cmp-table { min-width: 0; }
@@ -2328,7 +2355,7 @@ html, body {
           <span class="icon-badge" aria-hidden="true">📱</span>
           <span class="cat-tile-body">
             <span class="cat-tile-title">프랑스 eSIM·휴대폰 개통 &amp; 요금제</span>
-            <span class="cat-tile-sub">송금·교통·생활 · 여행용 eSIM vs +33 번호 · Free·Sosh·RED·B&amp;YOU 요금 · 현지 개통 5단계</span>
+            <span class="cat-tile-sub">송금·교통·생활 · 여행용 eSIM vs +33 번호 · 레바라·Free·Sosh·RED·B&amp;YOU 요금 · 현지 개통 5단계</span>
           </span>
           <span class="cat-arrow" aria-hidden="true">→</span>
         </button>
@@ -3033,18 +3060,21 @@ html, body {
             <span class="icon-badge" aria-hidden="true">📱</span>
             <div class="guide-head-text">
               <h3>프랑스 eSIM·휴대폰 개통 &amp; 요금제</h3>
-              <p class="guide-sub">한국에서 eSIM 사전 개통 → 파리 현지 개통까지 · Free·Sosh·RED·B&amp;YOU·Orange 2026 요금 비교</p>
+              <p class="guide-sub">한국에서 eSIM 사전 개통 → 파리 현지 개통까지 · 레바라(Lebara)·Free·Sosh·RED·B&amp;YOU·Orange 2026 요금 비교</p>
             </div>
             <span class="guide-tag">송금·교통·생활</span>
           </div>
           <div class="guide-body">
-            <p>파리의 <strong>+33 프랑스 번호</strong>는 지도·메신저용 인터넷이 아니라 <strong>프랑스 은행 OTP, 아멜리(건강보험)·CAF·EDF·인터넷·학교 인증 문자</strong>를 받는 생활 필수품입니다. 여행용 데이터 eSIM과 프랑스 통신사 eSIM은 쓰임이 완전히 다르므로 <strong>① eSIM 종류 선택 → ② 요금제 비교 → ③ 한국에서 사전 개통 → ④ 파리 현지 개통 → ⑤ 한국 번호와 듀얼심</strong> 순서로 정리했습니다.</p>
+            <p>파리의 <strong>+33 프랑스 번호</strong>는 지도·메신저용 인터넷이 아니라 <strong>프랑스 은행 OTP, 아멜리(건강보험)·CAF·EDF·인터넷·학교 인증 문자</strong>를 받는 생활 필수품입니다. 여행용 데이터 eSIM과 프랑스 통신사 eSIM은 쓰임이 완전히 다르므로 <strong>① eSIM 종류 선택 → ② 요금제 비교 → ③ 한국에서 사전 개통 → ④ 파리 현지 개통 → ⑤ 한국 번호와 듀얼심</strong> 순서로 정리했습니다. 프랑스 계좌(RIB)가 없어도 바로 온라인 개통이 되는 <strong>레바라(Lebara) eSIM</strong>은 ③-C에 단계별로 안내합니다.</p>
+            <div class="guide-cta-row">
+              <a class="guide-cta-btn tappable" href="https://www.lebara.fr/en/forfait-mensuel.html" target="_blank" rel="noopener">📶 레바라(Lebara) 공식 페이지에서 바로 개통하기 ↗</a>
+            </div>
 
             <h4>① 1단계 — 먼저 고르기: 여행용 데이터 eSIM vs +33 번호</h4>
             <div class="guide-table-wrap">
               <table class="guide-table">
                 <thead>
-                  <tr><th>구분</th><th>여행용 데이터 eSIM<br><span class="tbl-sub">Airalo·Holafly·유심사 등</span></th><th>프랑스 통신사 선불 eSIM<br><span class="tbl-sub">Orange Holiday·My European SIM</span></th><th>프랑스 통신사 무약정 요금제<br><span class="tbl-sub">Free·Sosh·RED·B&amp;YOU</span></th></tr>
+                  <tr><th>구분</th><th>여행용 데이터 eSIM<br><span class="tbl-sub">Airalo·Holafly·유심사 등</span></th><th>프랑스 통신사 선불 eSIM<br><span class="tbl-sub">Orange Holiday·My European SIM</span></th><th>프랑스 통신사 무약정 요금제<br><span class="tbl-sub">Lebara·Free·Sosh·RED·B&amp;YOU</span></th></tr>
                 </thead>
                 <tbody>
                   <tr>
@@ -3063,7 +3093,7 @@ html, body {
                     <td><strong>결제·서류</strong></td>
                     <td>카드 결제만. 서류 없음</td>
                     <td>카드 결제(외국 카드 가능). 여권 본인확인</td>
-                    <td>매월 SEPA IBAN 자동이체. 여권·프랑스 주소·IBAN</td>
+                    <td><strong>Lebara</strong>는 RIB 없이 카드·PayPal 결제, 여권 본인확인<br>Free·Sosh·RED·B&amp;YOU는 매월 SEPA IBAN 자동이체·프랑스 주소·IBAN</td>
                   </tr>
                   <tr>
                     <td><strong>사용 기간</strong></td>
@@ -3075,7 +3105,7 @@ html, body {
                     <td><strong>이럴 때</strong></td>
                     <td>파리 도착 첫날 지도·택시·메신저</td>
                     <td>집 계약·계좌 개설 전 첫 2~4주</td>
-                    <td>집 주소·계좌가 생긴 뒤 장기 거주</td>
+                    <td>집 주소·계좌가 생긴 뒤 장기 거주<span class="tbl-sub">Lebara는 계좌 없이도 개통 가능</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -3089,6 +3119,12 @@ html, body {
                   <tr><th>통신사(망)</th><th>대표 무약정 요금제 (프랑스 데이터 · EU 데이터)</th><th>eSIM 비용·가입 채널</th><th>가입 조건·결제</th></tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td><strong>Lebara</strong><span class="tbl-sub">SFR 망 · lebara.fr<br><a href="https://www.lebara.fr/en/forfait-mensuel.html" target="_blank" rel="noopener">공식 요금제·개통 페이지 ↗</a></span></td>
+                    <td>30Go <strong>7,99€</strong>(4G · EU 10Go)<br><strong>200Go 5G 9,99€</strong>(EU 15Go)<br>350Go 5G 13,99€(EU 20Go)<br>프랑스 내 통화·SMS 무제한 · 약정 없음(30일 갱신)</td>
+                    <td>전 요금제 eSIM <strong>무료(0€)</strong><br><strong>100% 온라인</strong>(매장 방문 없음)<br>QR 메일 · 프랑스 본토에서만 활성화</td>
+                    <td><strong>RIB·IBAN 불필요</strong><span class="tbl-sub">카드 또는 PayPal 결제</span>여권 본인확인(개통 후 5일 내) · 주소 입력</td>
+                  </tr>
                   <tr>
                     <td><strong>Free Mobile</strong><span class="tbl-sub">Free 자체 망 · mobile.free.fr</span></td>
                     <td>Forfait 2€ (2h·50Mo, <strong>Booster 1Go 무료</strong> → 통화 무제한·1Go)<br>Série Free <strong>12,99€</strong>(12개월)→19,99€·120Go·EU 30Go<br><strong>Forfait Free 5G+ 19,99€</strong>·350Go·EU 35Go·117개국 35Go(<strong>한국 포함</strong>)<br>Free Max 29,99€·무제한·140개국</td>
@@ -3122,9 +3158,13 @@ html, body {
                 </tbody>
               </table>
             </div>
+            <div class="guide-cta-row">
+              <a class="guide-cta-btn tappable" href="https://www.lebara.fr/en/forfait-mensuel.html" target="_blank" rel="noopener">📶 레바라(Lebara) 공식 페이지에서 eSIM 개통하기 ↗</a>
+            </div>
             <ul>
-              <li><strong>가성비 1순위:</strong> 데이터를 많이 쓰면 <strong>Free 5G+ 350Go 19,99€</strong>(한국 35Go 로밍 포함)가 압도적이고, 중간 용량은 <strong>Sosh 20Go 9,99€</strong>·<strong>RED 120Go 5G 12,99€</strong>·<strong>B&amp;YOU 100Go 5G 13,99€</strong>가 비슷합니다. 아이 보조 회선·예비 번호는 Free 2€나 1,99€ 요금제면 충분합니다.</li>
-              <li><strong>eSIM 발급비:</strong> Free·Sosh·RED는 10€, B&amp;YOU는 1~2€입니다. SIM과 eSIM 가격은 같습니다.</li>
+              <li><strong>계좌 없이 바로 개통 1순위 — Lebara:</strong> 프랑스 은행 계좌(RIB) 없이 카드·PayPal로 결제하고, 매장 방문 없이 온라인으로 eSIM(무료)을 받아 +33 번호를 만듭니다. 200Go 5G 9,99€·350Go 5G 13,99€는 용량 대비 가장 저렴하지만, EU 로밍은 10~20Go로 Free보다 적고 한국 로밍은 포함되지 않습니다.</li>
+              <li><strong>가성비 1순위:</strong> 한국 로밍까지 필요하면 <strong>Free 5G+ 350Go 19,99€</strong>(한국 35Go 로밍 포함)가 유리하고, 중간 용량은 <strong>Sosh 20Go 9,99€</strong>·<strong>RED 120Go 5G 12,99€</strong>·<strong>B&amp;YOU 100Go 5G 13,99€</strong>가 비슷합니다. 아이 보조 회선·예비 번호는 Free 2€나 1,99€ 요금제면 충분합니다.</li>
+              <li><strong>eSIM 발급비:</strong> Lebara는 무료(0€), B&amp;YOU는 1~2€, Free·Sosh·RED는 10€입니다. SIM과 eSIM 가격은 같습니다.</li>
               <li><strong>유의:</strong> 위 금액은 2026-12-24 공식 페이지·약관 기준입니다. Série Free(12개월 후 인상), Sosh Voyage, B&amp;YOU Voyage는 프로모션이 자주 바뀌므로 가입 직전 최신 금액을 확인하세요.</li>
             </ul>
 
@@ -3175,6 +3215,24 @@ html, body {
             </ul>
             <p class="guide-alert danger">⚠️ Free·Sosh·Orange 등은 요금제 조건에서 <strong>프랑스 거주 또는 안정적 유대(lien stable)</strong>를 요구하고 서류 제출을 요청할 수 있습니다. 단기 여행 목적이라면 후불 가입이 거절될 수 있으니, 여권·장기비자(VLS-TS)·임대차계약서를 보관하세요.</p>
 
+            <p><strong>C. 레바라(Lebara) eSIM — 은행 계좌(RIB) 없이 온라인 개통</strong></p>
+            <p>프랑스 은행 계좌(RIB·IBAN)가 아직 없어도 <strong>한국 발급 해외결제 카드나 PayPal</strong>로 결제하고, 매장에 가지 않고 온라인으로 <strong>+33 번호 eSIM</strong>을 받을 수 있습니다. 약정 없는 30일 갱신 요금제(30Go 7,99€ · 200Go 5G 9,99€ · 350Go 5G 13,99€)이고 eSIM은 무료입니다. 단, <strong>eSIM 활성화는 프랑스 본토에서만</strong> 되므로 한국에서 QR을 설치하지 말고 파리 도착 후에 진행합니다.</p>
+            <div class="guide-cta-row">
+              <a class="guide-cta-btn tappable" href="https://www.lebara.fr/en/forfait-mensuel.html" target="_blank" rel="noopener">📶 레바라(Lebara) 공식 사이트에서 개통하기 ↗</a>
+            </div>
+            <ol>
+              <li><strong>요금제 고르기</strong> — 공식 페이지에서 30Go 7,99€(4G) · 200Go 5G 9,99€ · 350Go 5G 13,99€ 중 하나를 고르고 'Subscribe'를 누릅니다.</li>
+              <li><strong>eSIM 선택</strong> — SIM 형식에서 <strong>eSIM</strong>을 고릅니다(무료). 새 번호로 개통하며, 기존 번호를 옮기는 경우에만 RIO 코드(3179)가 필요합니다.</li>
+              <li><strong>정보 입력·결제</strong> — 이름·이메일·주소를 입력하고 <strong>카드 또는 PayPal</strong>로 결제합니다. RIB·IBAN은 묻지 않습니다. 한국 카드(Visa/Mastercard·트래블로그 등)를 쓰면 카드사의 <strong>해외결제 승인</strong>을 미리 열어 두고, 승인 문자가 한국 번호로 오므로 한국 유심을 빼지 않습니다. 결제가 막히면 PayPal을 대안으로 씁니다.</li>
+              <li><strong>QR 메일 확인</strong> — 주문 확정 메일의 PDF 첨부에 개인 QR 코드가 옵니다(안 보이면 스팸함 확인). QR은 <strong>1회·1대</strong>만 설치할 수 있고 <strong>90일</strong> 안에 써야 하므로 다른 화면에 띄워 스캔하거나, 안 되면 메일의 <code>LPA:</code> 코드를 복사해 수동 설치합니다.</li>
+              <li><strong>eSIM 설치(파리 도착 후)</strong> — Wi-Fi나 데이터가 연결된 상태에서 아이폰 <strong>설정 &gt; 셀룰러 &gt; eSIM 추가</strong> → QR 스캔 → 안내에 따라 설치합니다. 프랑스 밖(한국)에서는 활성화되지 않습니다.</li>
+              <li><strong>본인확인·MyLebara 가입</strong> — 활성화 후 <strong>5일 안에</strong> 성명·주소·여권(신분증) 번호로 본인확인(등록)을 마치고 <strong>MyLebara</strong> 계정을 만듭니다. 기한을 넘기면 회선이 정지되거나 해지됩니다. 이 단계까지 마쳐야 +33 번호로 은행·아멜리·학교 인증 문자를 받을 수 있습니다.</li>
+            </ol>
+            <ul>
+              <li><strong>자동갱신 관리</strong> — 30일마다 등록한 카드·PayPal로 자동 결제됩니다. 자동갱신을 끄거나 해지는 MyLebara에서 언제든 할 수 있고 위약금이 없습니다. 선불이라 잔액 초과 과금이 없습니다.</li>
+              <li><strong>재발급 비용</strong> — QR을 지웠거나 기기를 바꾸면 MyLebara에서 <strong>5€</strong>를 내고 재발급받아야 하며, 같은 기기에 레바라 eSIM은 30일 안에 한 번만 설치할 수 있습니다.</li>
+            </ul>
+
             <h4>④ 4단계 — 파리 도착 후 현지 개통</h4>
             <p><strong>A. Free 무인 키오스크(Borne Free) — 3분 즉시 개통</strong></p>
             <ol>
@@ -3214,13 +3272,14 @@ html, body {
                 </tbody>
               </table>
             </div>
-            <p class="guide-alert">※ 두 상품 모두 <strong>IBAN·프랑스 주소 없이</strong> 여권과 카드만으로 +33 번호를 받을 수 있어 집 계약 전 첫 2~4주에 유용합니다. 다만 유효기간이 짧고 번호가 자동 소멸하므로, 장기 번호는 계약 후 후불 요금제로 따로 개통하는 것이 안전합니다. 번호 이동(portage)은 RIO 코드(3179)로 하지만 선불 관광 상품은 조건이 다를 수 있어 가입 시 확인하세요.</p>
+            <p class="guide-alert">※ 두 상품 모두 <strong>IBAN·프랑스 주소 없이</strong> 여권과 카드만으로 +33 번호를 받을 수 있어 집 계약 전 첫 2~4주에 유용합니다. 다만 유효기간이 짧고 번호가 자동 소멸하므로, 장기 번호는 계약 후 후불 요금제로 따로 개통하는 것이 안전합니다. 번호 이동(portage)은 RIO 코드(3179)로 하지만 선불 관광 상품은 조건이 다를 수 있어 가입 시 확인하세요. 계좌 없이 더 오래 쓸 번호가 필요하면 ③-C의 <strong>레바라 eSIM</strong>을 이용합니다.</p>
 
             <h4>⑤ 5단계 — 듀얼심: 한국 번호 유지 + 프랑스 번호 함께 쓰기</h4>
             <ul>
               <li><strong>지원 기기</strong> — iPhone XS·XS Max·XR 이후 모델은 나노 SIM과 eSIM을 동시에 쓸 수 있고, iPhone 13 이후는 eSIM 두 개도 활성화됩니다. 설정 &gt; 셀룰러에 'eSIM 추가'가 보이면 지원 기기입니다. 기기 잠금(SIM 제한)이 풀려 있는지도 확인합니다.</li>
-              <li><strong>iPhone 설정 순서</strong> — ① 설정 &gt; 셀룰러 &gt; 셀룰러 데이터에서 <strong>프랑스 eSIM</strong>을 선택 ② 한국 유심 회선 &gt; 셀룰러 데이터 옵션 &gt; <strong>데이터 로밍 끔</strong>, '셀룰러 데이터 전환 허용' 끔 ③ 프랑스 eSIM 회선 &gt; 데이터 로밍 <strong>켬</strong> ④ 기본 음성 회선은 한국 번호로 두고, 전화할 때 원하는 번호를 선택합니다.</li>
-              <li><strong>한국 번호</strong> — 한국 은행·카드·카카오·본인인증 SMS를 계속 받습니다. SKT·LG유플러스는 해외에서 문자 수신은 무료라고 안내합니다(요금은 통신사 확인, KT는 114 문의). LG유플러스는 장문 문자가 데이터 로밍을 켜야 보일 수 있으므로 은행 앱 인증을 함께 준비합니다.</li>
+              <li><strong>iPhone 설정 순서</strong> — ① 설정 &gt; 셀룰러 &gt; 셀룰러 데이터에서 <strong>프랑스 eSIM</strong>을 선택 ② 한국 유심 회선 &gt; 셀룰러 데이터 옵션 &gt; <strong>데이터 로밍 끔</strong>, '셀룰러 데이터 전환 허용' 끔 ③ 프랑스 eSIM 회선 &gt; 데이터 로밍 <strong>켬</strong> ④ 기본 음성 회선은 <strong>프랑스 eSIM</strong>으로 두면 현지 전화(크로노포스트 배달 기사 등)를 걸기 편하고, 수신은 켜 둔 두 회선 모두 받을 수 있습니다. 한국 번호로 걸 때는 통화 화면에서 회선을 바꿉니다.</li>
+              <li><strong>한국 번호 유지</strong> — 한국 유심은 약정·위약금을 확인한 뒤 가장 저렴한 요금제로 낮춰 두고, 한국 은행·카드·카카오·본인인증 문자 수신용으로 유지합니다. SKT·LG유플러스는 해외에서 문자 수신은 무료라고 안내합니다(요금은 통신사 확인, KT는 114 문의). LG유플러스는 장문 문자가 데이터 로밍을 켜야 보일 수 있으므로 은행 앱 인증을 함께 준비합니다.</li>
+              <li><strong>한국으로 거는 전화는 보이스톡으로</strong> — 프랑스 eSIM에서 한국으로 직접 국제전화를 걸면 별도 요금이 붙으니 카카오톡 보이스톡·페이스톡을 사용합니다. 프랑스 현지 번호와 모르는 +33 번호 전화는 받을 수 있게 두고, 문자도 확인합니다.</li>
               <li><strong>요금 폭탄 방지</strong> — 출국 전 한국 통신사에 해외 로밍 차단·문자만 수신 설정이 가능한지 확인하고, 한국 회선의 데이터 로밍과 '셀룰러 데이터 전환 허용'은 꺼 둡니다.</li>
             </ul>
 
@@ -3232,8 +3291,9 @@ html, body {
               <li><strong>eSIM 재발급</strong> — 기기를 바꾸거나 eSIM 프로필을 지우면 재발급에 10€가 들고, QR은 한 번만 쓰므로 계정에서 다시 받아야 합니다.</li>
               <li><strong>신분 확인</strong> — 2025년 법으로 선불 SIM·eSIM의 신분 확인이 강화되어 여권 본인확인이 필요합니다. 매장·키오스크 모두 여권을 챙깁니다.</li>
               <li><strong>프로모션 변동</strong> — Série Free, Sosh Voyage, B&amp;YOU Voyage처럼 12개월 뒤 인상되는 요금제가 있으니 가입 전에 기간·이후 요금을 확인합니다.</li>
+              <li><strong>레바라 eSIM이 활성화되지 않음</strong> — 레바라 eSIM은 프랑스 본토에서만 활성화됩니다. 한국에서 QR을 스캔하지 말고 파리 도착 후 설치하며, 활성화 후 5일 안에 본인확인(신분 등록)을 마칩니다. QR은 한 번만 쓸 수 있으니 삭제하지 않게 보관합니다.</li>
             </ul>
-            <p class="article-note">※ 기준일 2026-12-24. 출처: mobile.free.fr(요금제 페이지·Brochure tarifaire 2026-12-01·CGA), sosh.fr·assistance.sosh.fr, red-by-sfr.fr·assistance RED, bouyguestelecom.fr(Guide des tarifs 2026-06-22·My European SIM), boutique.orange.fr·travel.orange.com, Apple 지원(iPhone eSIM). 요금·조건은 바뀔 수 있으니 가입 직전 공식 페이지를 다시 확인하세요.</p>
+            <p class="article-note">※ 기준일 2026-12-24. 출처: mobile.free.fr(요금제 페이지·Brochure tarifaire 2026-12-01·CGA), sosh.fr·assistance.sosh.fr, red-by-sfr.fr·assistance RED, bouyguestelecom.fr(Guide des tarifs 2026-06-22·My European SIM), boutique.orange.fr·travel.orange.com, lebara.fr(en/forfait-mensuel.html·eSIM FAQ·Conditions générales 2025-10-28), Apple 지원(iPhone eSIM). 요금·조건은 바뀔 수 있으니 가입 직전 공식 페이지를 다시 확인하세요.</p>
           </div>
         </article>
         <article class="guide-card" id="article-visa-entry" data-cat="visa" data-date="2026-12-23">
