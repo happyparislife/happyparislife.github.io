@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>행복한 파리생활, 봉주르 파리 | 파리 이주·한달살기 실전 가이드</title>
 <meta name="description" content="봉주르 파리와 함께하는 파리 이주·한달살기 준비. 파리 1~20구 구별 특징과 15·16구 국제학교·UPE2A, 파리 집 구하기·전자서명, 프랑스 통장 개설·해외송금, 국제·공립·사립학교 비교·CASNAV 입학 및 편입, 프랑스 eSIM·휴대폰 개통·요금제와 CDG 입국·택시, 파리 시청 어학 강좌까지 실전 가이드 8편과 준비 체크리스트를 무료로 확인하세요.">
-<meta name="keywords" content="파리 한달살기, 파리 이주, 파리 집구하기, 파리 15구, 파리 16구, 파리 구별 특징, UPE2A, 파리 15구 국제학교, 파리 16구 국제학교, CASNAV, 파리 공립학교, 파리 국제학교, 파리 어학강좌, 프랑스 통장 개설, 해외송금, 프랑스 eSIM, 프랑스 휴대폰 개통, 프랑스 요금제, Free Mobile, Sosh, RED by SFR, B&amp;YOU, Orange Holiday, 파리 택시 요금, 행복한 파리생활, 봉주르 파리">
+<meta name="keywords" content="파리 한달살기, 파리 이주, 파리 집구하기, 파리 15구, 파리 16구, 파리 구별 특징, UPE2A, 파리 15구 국제학교, 파리 16구 국제학교, CASNAV, 파리 공립학교, 파리 국제학교, 파리 어학강좌, 프랑스 통장 개설, 해외송금, 프랑스 eSIM, 프랑스 휴대폰 개통, 프랑스 요금제, Free Mobile, Sosh, RED by SFR, B&amp;YOU, Orange Holiday, 파리 택시 요금, 일일 프랑스어 생활강좌, 생활 프랑스어, 기초 프랑스어 회화, 파리 프랑스어, 행복한 파리생활, 봉주르 파리">
 <meta name="author" content="행복한 파리생활, 봉주르 파리">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="naver-site-verification" content="c2eac630ba40a7b10b3e25d025cf11ca01240234" />
@@ -1819,6 +1819,367 @@ html, body {
 }
 .footer-qna-link { color: var(--accent-text); font-weight: 700; text-decoration: none; }
 .footer-qna-link:hover { text-decoration: underline; }
+
+/* 일일 프랑스어 생활강좌 (#view-french) */
+.french-intro {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+.french-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.french-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
+  transition: width 200ms ease-out;
+}
+.french-speech-note {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgb(217 119 6 / .12);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.french-lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.french-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.french-day-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.french-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.french-today-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.french-today-back {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px dashed rgb(128 128 128 / .45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.french-today-back:hover { color: var(--accent-text); border-color: var(--accent); }
+.french-nav { display: flex; gap: 6px; }
+.french-nav-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.french-nav-btn:hover { background: var(--accent-soft); }
+.french-situation {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.french-phrase-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.french-phrase-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin-bottom: 2px;
+}
+.french-phrase-fr {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.french-phrase-pron {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--accent-text);
+  line-height: 1.45;
+}
+.french-phrase-ko {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.french-say-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.french-say-btn:hover { opacity: .92; }
+.french-dialog { margin-top: 16px; }
+.french-subhead {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.french-turn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  margin-bottom: 8px;
+}
+.french-who {
+  flex-shrink: 0;
+  min-width: 42px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+.french-turn-body { flex: 1; min-width: 0; }
+.french-turn-fr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.french-say-sm {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+}
+.french-say-sm:hover { background: var(--accent-soft); }
+.french-turn-pron {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.french-turn-ko {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.5;
+  margin-top: 1px;
+}
+.french-tip {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(217 119 6 / .10);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.french-tip strong { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.french-tip p { margin: 0; }
+.french-done-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 14px;
+}
+.french-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid rgb(128 128 128 / .35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+}
+.french-done-btn:hover { background: var(--fill); }
+.french-done-btn.is-done {
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--on-key);
+}
+.french-done-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.french-done-btn.is-done .french-done-check {
+  background: var(--on-key);
+  color: var(--key);
+  border-color: var(--on-key);
+}
+.french-done-hint { font-size: 12px; color: var(--quiet); }
+.french-search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.french-search { flex: 1 1 auto; min-width: 0; }
+.french-list { display: flex; flex-direction: column; gap: 8px; }
+.french-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.french-row:hover { background: var(--accent-soft); }
+.french-row.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.french-row-day {
+  flex-shrink: 0;
+  min-width: 52px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.french-row.active .french-row-day { background: var(--accent); color: #FFFFFF; }
+.french-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.french-row-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+.french-row-phrase {
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.french-row-pron { color: var(--accent-text); font-weight: 600; }
+.french-row-check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(128 128 128 / .4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.french-row.done .french-row-check { background: var(--green); border-color: var(--green); }
+@media (prefers-color-scheme: dark) {
+  .french-row.done .french-row-check { color: #0B1F12; }
+}
+.french-empty { margin: 18px 4px 4px; text-align: center; font-size: 13.5px; color: var(--quiet); }
+@media (max-width: 520px) {
+  .french-situation { font-size: 18px; }
+  .french-phrase-fr { font-size: 20px; }
+  .french-row-phrase { white-space: normal; }
+}
 </style>
 </head>
 <body>
@@ -1888,6 +2249,21 @@ html, body {
             <span>파리 1~20구 초·중·고·국제학교 <strong id="schools-entry-count">1,305</strong>곳</span>
             <span aria-hidden="true">·</span>
             <span>눌러서 보기</span>
+          </span>
+        </span>
+        <span class="pack-entry-open">열어보기 <span aria-hidden="true">→</span></span>
+      </button>
+    </section>
+
+    <section class="card" id="french-entry-section" aria-labelledby="french-entry-title">
+      <button class="pack-entry tappable" type="button" onclick="openFrenchView()">
+        <span class="icon-badge" aria-hidden="true">🇫🇷</span>
+        <span class="pack-head-text">
+          <span class="pack-entry-title" id="french-entry-title">일일 프랑스어 생활강좌</span>
+          <span class="pack-head-meta">
+            <span>매일 1표현 · <strong>30강</strong></span>
+            <span aria-hidden="true">·</span>
+            <span id="french-count-home">0 / 30 완료</span>
           </span>
         </span>
         <span class="pack-entry-open">열어보기 <span aria-hidden="true">→</span></span>
@@ -2514,6 +2890,7 @@ html, body {
               <li><strong>대학부설·어학원:</strong> 프랑스어 집중 속도가 필요하면 ILCF(학기 15~21h/주)나 Alliance Française(월 72h), 소르본 CCFS(S20·S40)를, 예산을 아끼려면 SCAP를 고르면 됩니다.</li>
             </ul>
             <p style="margin:6px 0 0;font-size:12px;color:var(--quiet)">※ 요금·일정은 2026-27학년도 각 기관 공식 홈페이지 공개 기준이며, 등록 전 최신 안내를 다시 확인하세요.</p>
+            <p style="margin:8px 0 0;font-size:13px">학원 수업 전에 매일 한 표현씩 미리 익혀 두고 싶다면 → <a href="#french" onclick="openFrenchView(); return false;" style="color:var(--accent-text);font-weight:700">🇫🇷 일일 프랑스어 생활강좌 보기</a></p>
           </div>
         </article>
         <article class="guide-card" id="article-life-remit" data-cat="life" data-date="2026-12-23">
@@ -3135,6 +3512,42 @@ html, body {
     </section>
   </div>
 
+  <div class="view" id="view-french" hidden>
+    <div class="guide-topbar">
+      <button class="guide-back-btn tappable" type="button" onclick="goHome()">
+        <span aria-hidden="true">←</span> 첫 화면으로
+      </button>
+      <span class="guide-view-label">일일 프랑스어 생활강좌</span>
+    </div>
+
+    <section class="card" id="french-today-card" aria-labelledby="french-today-title">
+      <div class="section-head">
+        <h2 id="french-today-title">🇫🇷 일일 프랑스어 생활강좌</h2>
+        <span id="french-progress-text">0 / 30강 완료</span>
+      </div>
+      <p class="french-intro">파리 생활에서 바로 쓰는 표현을 매일 한 강씩 배워요. 오늘의 강좌는 날짜에 맞춰 자동으로 바뀌고, 🔊 버튼을 누르면 프랑스어 발음(브라우저 음성 합성)을 들을 수 있어요.</p>
+      <div class="french-progress-track" id="french-progress-track" role="progressbar" aria-label="프랑스어 강좌 학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="french-progress-fill" id="french-progress-fill"></div>
+      </div>
+      <p class="french-speech-note" id="french-speech-note" role="status" hidden></p>
+      <div id="french-lesson-mount"></div>
+    </section>
+
+    <section class="card" id="french-list-card" aria-labelledby="french-list-title">
+      <div class="section-head">
+        <h2 id="french-list-title">전체 30강</h2>
+        <span id="french-list-count">30강</span>
+      </div>
+      <div class="tabs" id="french-cat-tabs" role="group" aria-label="프랑스어 강좌 카테고리"></div>
+      <div class="french-search-row">
+        <label class="sr-only" for="french-search">강좌 검색</label>
+        <input class="pack-input french-search" id="french-search" type="search" placeholder="상황·표현 검색 (예: 바게트, 병원, 길)" autocomplete="off">
+        <button class="schools-reset-btn tappable" type="button" id="french-reset">초기화</button>
+      </div>
+      <div id="french-list" class="french-list"></div>
+    </section>
+  </div>
+
   <footer class="footer">
     <p><strong>행복한 파리생활, 봉주르 파리</strong> · 파리 이주·한달살기 실전 가이드</p>
     <p class="footer-note">이 사이트의 정보는 일반적인 경험과 공개 자료를 바탕으로 한 참고용 안내입니다. 계약·비자·입학 등 중요한 결정 전에는 공식 기관의 최신 정보를 함께 확인해 주세요.</p>
@@ -3158,6 +3571,7 @@ html, body {
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="paris-arrondissements.js?v=20261223-2"></script>
 <script src="schools-data.js?v=20261223-2"></script>
+<script src="french-lessons.js?v=20261224-1"></script>
 <script>
 // 체크 저장 키(pg_check_*)는 항목별 id에 묶여 있으므로, 기존 항목의 id는 그대로 이어 씁니다.
 const CHECKLIST = [
@@ -3327,6 +3741,7 @@ const guideViewEl = document.getElementById('view-guide');
 const packingViewEl = document.getElementById('view-packing');
 const schoolsViewEl = document.getElementById('view-schools');
 const qnaViewEl = document.getElementById('view-qna');
+const frenchViewEl = document.getElementById('view-french');
 
 function guideHashFor(cat) {
   return (cat && GUIDE_CATS[cat]) ? '#guide-' + cat : '#guide';
@@ -3360,14 +3775,17 @@ function showView(view, cat) {
   const isPacking = view === 'packing';
   const isSchools = view === 'schools';
   const isQna = view === 'qna';
-  homeViewEl.hidden = isGuide || isPacking || isSchools || isQna;
+  const isFrench = view === 'french';
+  homeViewEl.hidden = isGuide || isPacking || isSchools || isQna || isFrench;
   guideViewEl.hidden = !isGuide;
   packingViewEl.hidden = !isPacking;
   schoolsViewEl.hidden = !isSchools;
   qnaViewEl.hidden = !isQna;
+  frenchViewEl.hidden = !isFrench;
   if (isGuide) filterCategory(cat || 'all');
   if (isSchools && typeof window.initSchoolsView === 'function') window.initSchoolsView();
   if (isQna && typeof window.initQnaView === 'function') window.initQnaView();
+  if (isFrench && typeof window.initFrenchView === 'function') window.initFrenchView();
 }
 
 function openSchoolsView(arrN) {
@@ -3388,6 +3806,16 @@ function openPackingView() {
     catch (e) { window.location.hash = hash; }
   }
   showView('packing');
+  window.scrollTo(0, 0);
+}
+
+function openFrenchView() {
+  const hash = '#french';
+  if (window.location.hash !== hash) {
+    try { history.pushState({ view: 'french', fromHome: !homeViewEl.hidden }, '', hash); }
+    catch (e) { window.location.hash = hash; }
+  }
+  showView('french');
   window.scrollTo(0, 0);
 }
 
@@ -3518,6 +3946,11 @@ function applyRoute() {
   }
   if (hash === '#qna') {
     showView('qna');
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (hash === '#french' || hash === '#french-lessons' || hash === '#french-today-card') {
+    showView('french');
     window.scrollTo(0, 0);
     return;
   }
@@ -4704,6 +5137,268 @@ document.addEventListener('keydown', (e) => {
     else renderIssues();
   };
   window.reloadQnaIssues = function () { loadIssues(); };
+})();
+
+/* 일일 프랑스어 생활강좌 (#view-french) */
+(function () {
+  const LESSONS = Array.isArray(window.FRENCH_LESSONS) ? window.FRENCH_LESSONS : [];
+  const CATS = Array.isArray(window.FRENCH_CATS) ? window.FRENCH_CATS : [];
+  if (!LESSONS.length) { window.initFrenchView = function () {}; return; }
+
+  const DONE_KEY = 'pg_french_done_v1';
+  const CAT_MAP = {};
+  CATS.forEach(c => { CAT_MAP[c.id] = c; });
+
+  const mount = document.getElementById('french-lesson-mount');
+  const listEl = document.getElementById('french-list');
+  const tabsEl = document.getElementById('french-cat-tabs');
+  const searchEl = document.getElementById('french-search');
+  const resetEl = document.getElementById('french-reset');
+  const countEl = document.getElementById('french-list-count');
+  const progTextEl = document.getElementById('french-progress-text');
+  const progFillEl = document.getElementById('french-progress-fill');
+  const progTrackEl = document.getElementById('french-progress-track');
+  const homeCountEl = document.getElementById('french-count-home');
+  const speechNoteEl = document.getElementById('french-speech-note');
+
+  let currentDay = 1;
+  let filterCat = 'all';
+  let query = '';
+  let done = loadDone();
+  let speechTimer = null;
+  let ready = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function todayDay() {
+    const now = new Date();
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    /* Day 1 = 2026-12-24 (사이트에 강좌가 공개된 날) */
+    const base = new Date(2026, 11, 24);
+    const diff = Math.round((t - base) / 86400000);
+    const n = LESSONS.length;
+    return ((diff % n) + n) % n + 1;
+  }
+
+  function lessonByDay(d) {
+    return LESSONS.find(l => l.day === d) || LESSONS[0];
+  }
+
+  function loadDone() {
+    try {
+      const raw = window.localStorage.getItem(DONE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.filter(n => Number.isInteger(n)) : []);
+    } catch (e) { return new Set(); }
+  }
+
+  function saveDone() {
+    try { window.localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(done).sort((a, b) => a - b))); } catch (e) {}
+  }
+
+  function updateProgress() {
+    const total = LESSONS.length;
+    const n = Math.min(done.size, total);
+    const pct = Math.round((n / total) * 100);
+    if (progTextEl) progTextEl.textContent = `${n} / ${total}강 완료`;
+    if (progFillEl) progFillEl.style.width = pct + '%';
+    if (progTrackEl) progTrackEl.setAttribute('aria-valuenow', String(pct));
+    if (homeCountEl) homeCountEl.textContent = `${n} / ${total} 완료`;
+  }
+
+  function showSpeechNote(msg) {
+    if (!speechNoteEl) return;
+    speechNoteEl.textContent = msg;
+    speechNoteEl.hidden = false;
+    clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => { speechNoteEl.hidden = true; }, 3600);
+  }
+
+  function speak(text) {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') {
+      showSpeechNote('이 브라우저에서는 발음 듣기(음성 합성)를 지원하지 않아요.');
+      return;
+    }
+    try {
+      synth.cancel();
+      const u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR';
+      u.rate = 0.88;
+      let voices = [];
+      try { voices = synth.getVoices ? synth.getVoices() : []; } catch (e) { voices = []; }
+      const frVoice = voices.find(v => /^fr/i.test(v.lang) && /FR/i.test(v.lang)) || voices.find(v => /^fr/i.test(v.lang));
+      if (frVoice) u.voice = frVoice;
+      synth.speak(u);
+    } catch (e) {
+      showSpeechNote('발음 재생에 실패했어요. 잠시 후 다시 눌러 주세요.');
+    }
+  }
+
+  function renderLesson() {
+    if (!mount) return;
+    const L = lessonByDay(currentDay);
+    const cat = CAT_MAP[L.cat] || { name: L.cat, icon: '🇫🇷' };
+    const isToday = L.day === todayDay();
+    const isDone = done.has(L.day);
+    const dialogHtml = L.dialog.map(t => `
+      <div class="french-turn">
+        <span class="french-who">${esc(t.who)}</span>
+        <div class="french-turn-body">
+          <div class="french-turn-fr">
+            <span lang="fr">${esc(t.fr)}</span>
+            <button class="french-say-sm tappable" type="button" data-fr="${esc(t.fr)}" aria-label="${esc(t.fr)} 발음 듣기">🔊</button>
+          </div>
+          <div class="french-turn-pron">[${esc(t.pron)}]</div>
+          <div class="french-turn-ko">${esc(t.ko)}</div>
+        </div>
+      </div>`).join('');
+    mount.innerHTML = `
+      <div class="french-lesson-head">
+        <div class="french-tags">
+          <span class="french-day-badge">Day ${L.day}</span>
+          <span class="french-cat-chip">${esc(cat.icon)} ${esc(cat.name)}</span>
+          ${isToday ? '<span class="french-today-tag">오늘의 강좌</span>' : '<button class="french-today-back tappable" type="button" data-action="today">오늘의 강좌 보기</button>'}
+        </div>
+        <div class="french-nav">
+          <button class="french-nav-btn tappable" type="button" data-action="prev" aria-label="이전 강좌">◀ 이전</button>
+          <button class="french-nav-btn tappable" type="button" data-action="next" aria-label="다음 강좌">다음 ▶</button>
+        </div>
+      </div>
+      <h3 class="french-situation">${esc(L.title)}</h3>
+      <div class="french-phrase-box">
+        <div class="french-phrase-label">오늘의 핵심 표현</div>
+        <div class="french-phrase-fr" lang="fr">${esc(L.phrase)}</div>
+        <div class="french-phrase-pron">[${esc(L.pron)}]</div>
+        <div class="french-phrase-ko">${esc(L.ko)}</div>
+        <button class="french-say-btn tappable" type="button" data-fr="${esc(L.phrase)}">🔊 원어민 발음 듣기</button>
+      </div>
+      <div class="french-dialog">
+        <div class="french-subhead">💬 실전 대화</div>
+        ${dialogHtml}
+      </div>
+      <div class="french-tip">
+        <strong>💡 파리 생활 팁</strong>
+        <p>${esc(L.tip)}</p>
+      </div>
+      <div class="french-done-row">
+        <button class="french-done-btn tappable ${isDone ? 'is-done' : ''}" type="button" data-action="done" aria-pressed="${isDone ? 'true' : 'false'}">
+          <span class="french-done-check" aria-hidden="true">${isDone ? '✓' : ''}</span>
+          <span>${isDone ? '학습 완료됨' : '학습 완료 체크'}</span>
+        </button>
+        <span class="french-done-hint">${isDone ? '체크가 저장됐어요. 다음 강좌로 넘어가 볼까요?' : '체크하면 이 브라우저에 저장돼요.'}</span>
+      </div>`;
+  }
+
+  function buildTabs() {
+    if (!tabsEl) return;
+    const tabs = [{ id: 'all', name: '전체', icon: '📚' }].concat(CATS);
+    tabsEl.innerHTML = tabs.map(c => {
+      const on = filterCat === c.id;
+      return `<button class="chip tappable ${on ? 'active' : ''}" type="button" aria-pressed="${on ? 'true' : 'false'}" data-cat="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</button>`;
+    }).join('');
+  }
+
+  function renderList() {
+    if (!listEl) return;
+    const q = query.trim().toLowerCase();
+    const items = LESSONS.filter(L => {
+      if (filterCat !== 'all' && L.cat !== filterCat) return false;
+      if (!q) return true;
+      const hay = [L.title, L.phrase, L.pron, L.ko, L.tip, (CAT_MAP[L.cat] || {}).name || '']
+        .concat(L.dialog.reduce((acc, t) => acc.concat([t.fr, t.pron, t.ko]), []))
+        .join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (countEl) countEl.textContent = `${items.length}강`;
+    if (!items.length) {
+      listEl.innerHTML = '<p class="french-empty">검색 결과가 없어요. 다른 단어로 찾아보세요.</p>';
+      return;
+    }
+    listEl.innerHTML = items.map(L => {
+      const cat = CAT_MAP[L.cat] || { name: L.cat, icon: '🇫🇷' };
+      const isDone = done.has(L.day);
+      const active = L.day === currentDay;
+      return `
+        <button class="french-row tappable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" type="button" data-day="${L.day}" aria-current="${active ? 'true' : 'false'}">
+          <span class="french-row-day">Day ${L.day}</span>
+          <span class="french-row-body">
+            <span class="french-row-title">${esc(cat.icon)} ${esc(L.title)}</span>
+            <span class="french-row-phrase"><span lang="fr">${esc(L.phrase)}</span> <span class="french-row-pron">[${esc(L.pron)}]</span></span>
+          </span>
+          <span class="french-row-check" aria-hidden="true">${isDone ? '✓' : ''}</span>
+        </button>`;
+    }).join('');
+  }
+
+  function selectDay(day) {
+    const n = LESSONS.length;
+    currentDay = ((day - 1) % n + n) % n + 1;
+    renderLesson();
+    renderList();
+  }
+
+  if (mount) mount.addEventListener('click', (e) => {
+    const sayBtn = e.target.closest('[data-fr]');
+    if (sayBtn) { speak(sayBtn.dataset.fr); return; }
+    const actBtn = e.target.closest('[data-action]');
+    if (!actBtn) return;
+    const act = actBtn.dataset.action;
+    if (act === 'prev') selectDay(currentDay - 1);
+    else if (act === 'next') selectDay(currentDay + 1);
+    else if (act === 'today') selectDay(todayDay());
+    else if (act === 'done') {
+      if (done.has(currentDay)) done.delete(currentDay); else done.add(currentDay);
+      saveDone();
+      renderLesson();
+      renderList();
+      updateProgress();
+    }
+  });
+
+  if (listEl) listEl.addEventListener('click', (e) => {
+    const row = e.target.closest('.french-row');
+    if (!row) return;
+    selectDay(Number(row.dataset.day));
+    const card = document.getElementById('french-today-card');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  if (tabsEl) tabsEl.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    filterCat = chip.dataset.cat || 'all';
+    buildTabs();
+    renderList();
+  });
+
+  if (searchEl) searchEl.addEventListener('input', () => {
+    query = searchEl.value || '';
+    renderList();
+  });
+
+  if (resetEl) resetEl.addEventListener('click', () => {
+    filterCat = 'all';
+    query = '';
+    if (searchEl) searchEl.value = '';
+    buildTabs();
+    renderList();
+  });
+
+  window.initFrenchView = function () {
+    if (!ready) {
+      ready = true;
+      currentDay = todayDay();
+      buildTabs();
+    }
+    renderLesson();
+    renderList();
+    updateProgress();
+  };
+
+  updateProgress();
 })();
 
 renderChecklist();
