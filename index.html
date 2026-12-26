@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>행복한 파리생활, 봉주르 파리 | 파리 이주·한달살기 실전 가이드</title>
-<meta name="description" content="봉주르 파리와 함께하는 파리 이주·한달살기 준비. 파리 1~20구 구별 특징과 15·16구 국제학교·UPE2A, 파리 집 구하기·전자서명, 프랑스 통장 개설·해외송금, 국제·공립·사립학교 비교·CASNAV 입학 및 편입, 프랑스 eSIM·휴대폰 개통·요금제와 CDG 입국·택시, 파리 시청 어학 강좌까지 실전 가이드 8편과 준비 체크리스트를 무료로 확인하세요.">
-<meta name="keywords" content="파리 한달살기, 파리 이주, 파리 집구하기, 파리 15구, 파리 16구, 파리 구별 특징, UPE2A, 파리 15구 국제학교, 파리 16구 국제학교, CASNAV, 파리 공립학교, 파리 국제학교, 파리 어학강좌, 프랑스 통장 개설, 해외송금, 프랑스 eSIM, 프랑스 휴대폰 개통, 프랑스 요금제, Free Mobile, Sosh, RED by SFR, B&amp;YOU, Orange Holiday, 파리 택시 요금, 일일 프랑스어 생활강좌, 생활 프랑스어, 기초 프랑스어 회화, 파리 프랑스어, 행복한 파리생활, 봉주르 파리">
+<title>행복한 파리생활, 봉주르 파리 | 파리 이주·한달살기 실전 가이드|파리집구하기·파리국제학교·파리어학원</title>
+<meta name="description" content="봉주르 파리와 함께하는 파리 이주·한달살기 준비. 파리 1~20구 구별 특징과 15·16구 국제학교·UPE2A, 파리 집 구하기·전자서명, 프랑스 통장 개설·해외송금, 국제·공립·사립학교 비교·CASNAV 입학 및 편입, 프랑스 eSIM·휴대폰 개통·요금제와 CDG 입국·택시, 파리 시청 어학 강좌까지 실전 가이드 8편과 준비 체크리스트를 무료로 확인하세요.,프랑스파리집구하기,파리국제학교,파리초등학교,파리중학교,파리어학원,파리유학원안내">
+<meta name="keywords" content="파리 한달살기, 파리 이주, 파리 집구하기, 파리 15구, 파리 16구, 파리 구별 특징, UPE2A, 파리 15구 국제학교, 파리 16구 국제학교, CASNAV, 파리 공립학교, 파리 국제학교, 파리 어학강좌, 프랑스 통장 개설, 해외송금, 프랑스 eSIM, 프랑스 휴대폰 개통, 프랑스 요금제, Free Mobile, Sosh, RED by SFR, B&amp;YOU, Orange Holiday, 파리 택시 요금, 일일 프랑스어 생활강좌, 생활 프랑스어, 기초 프랑스어 회화, 파리 프랑스어, 행복한 파리생활, 봉주르 파리,파리집구하기,프랑스파리,파리국제학교,파리초등학교,파리중학교,파리어학원,파리유학원">
 <meta name="author" content="행복한 파리생활, 봉주르 파리">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="naver-site-verification" content="c2eac630ba40a7b10b3e25d025cf11ca01240234" />
@@ -5466,31 +5466,27 @@ renderChecklist();
 renderRecent();
 applyRoute();
 </script>
-<!-- 파리 샹젤리제 음악 버튼 (YouTube 임베드) -->
+<!-- 파리 파리 샹젤리제 오리지널 음악 버튼 -->
 <div id="champs-elysees-music" style="position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(94vw,460px);font-family:inherit;">
   <button id="champs-elysees-btn" type="button" aria-pressed="false" style="border:3px solid #f2c14e;cursor:pointer;border-radius:999px;padding:18px 26px;width:100%;background:linear-gradient(135deg,#c8102e,#1b2a4a);color:#fff;font-size:20px;line-height:1.3;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.45);">🎵 파리 샹젤리제 음악 재생 ▶</button>
-  <div id="champs-elysees-player" style="display:none;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#000;"></div>
+  <audio id="champs-elysees-audio" src="paris-paris-original-v19-303.mp3" preload="auto" controls style="display:none;width:100%;"></audio>
 </div>
 <script>
 (function () {
   var btn = document.getElementById('champs-elysees-btn');
-  var box = document.getElementById('champs-elysees-player');
-  var playing = false;
+  var audio = document.getElementById('champs-elysees-audio');
+  function setLabel() {
+    var playing = !audio.paused && !audio.ended;
+    btn.textContent = playing ? '⏸ 파리 샹젤리제 음악 정지' : '🎵 파리 샹젤리제 음악 재생 ▶';
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
   btn.addEventListener('click', function () {
-    if (!playing) {
-      box.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/VJsdtj7BRww?autoplay=1&rel=0" title="파리 샹젤리제 음악" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-      box.style.display = 'block';
-      btn.textContent = '⏸ 파리 샹젤리제 음악 정지';
-      btn.setAttribute('aria-pressed', 'true');
-      playing = true;
-    } else {
-      box.innerHTML = '';
-      box.style.display = 'none';
-      btn.textContent = '🎵 파리 샹젤리제 음악 재생 ▶';
-      btn.setAttribute('aria-pressed', 'false');
-      playing = false;
-    }
+    audio.style.display = 'block';
+    if (audio.paused || audio.ended) { audio.play(); } else { audio.pause(); }
   });
+  audio.addEventListener('play', setLabel);
+  audio.addEventListener('pause', setLabel);
+  audio.addEventListener('ended', setLabel);
 })();
 </script>
 </body>
