@@ -5466,5 +5466,32 @@ renderChecklist();
 renderRecent();
 applyRoute();
 </script>
+<!-- 파리 샹젤리제 음악 버튼 (YouTube 임베드) -->
+<div id="champs-elysees-music" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-family:inherit;">
+  <div id="champs-elysees-player" style="display:none;width:min(320px,calc(100vw - 32px));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#000;"></div>
+  <button id="champs-elysees-btn" type="button" aria-pressed="false" style="border:0;cursor:pointer;border-radius:999px;padding:12px 18px;background:#1b2a4a;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);">🎵 파리 샹젤리제 음악 재생</button>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('champs-elysees-btn');
+  var box = document.getElementById('champs-elysees-player');
+  var playing = false;
+  btn.addEventListener('click', function () {
+    if (!playing) {
+      box.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/VJsdtj7BRww?autoplay=1&rel=0" title="파리 샹젤리제 음악" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+      box.style.display = 'block';
+      btn.textContent = '⏸ 파리 샹젤리제 음악 정지';
+      btn.setAttribute('aria-pressed', 'true');
+      playing = true;
+    } else {
+      box.innerHTML = '';
+      box.style.display = 'none';
+      btn.textContent = '🎵 파리 샹젤리제 음악 재생';
+      btn.setAttribute('aria-pressed', 'false');
+      playing = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
