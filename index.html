@@ -5467,9 +5467,9 @@ renderRecent();
 applyRoute();
 </script>
 <!-- 파리 샹젤리제 음악 버튼 (YouTube 임베드) -->
-<div id="champs-elysees-music" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-family:inherit;">
-  <div id="champs-elysees-player" style="display:none;width:min(320px,calc(100vw - 32px));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#000;"></div>
-  <button id="champs-elysees-btn" type="button" aria-pressed="false" style="border:0;cursor:pointer;border-radius:999px;padding:12px 18px;background:#1b2a4a;color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);">🎵 파리 샹젤리제 음악 재생</button>
+<div id="champs-elysees-music" style="position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(94vw,460px);font-family:inherit;">
+  <button id="champs-elysees-btn" type="button" aria-pressed="false" style="border:3px solid #f2c14e;cursor:pointer;border-radius:999px;padding:18px 26px;width:100%;background:linear-gradient(135deg,#c8102e,#1b2a4a);color:#fff;font-size:20px;line-height:1.3;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.45);">🎵 파리 샹젤리제 음악 재생 ▶</button>
+  <div id="champs-elysees-player" style="display:none;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#000;"></div>
 </div>
 <script>
 (function () {
@@ -5486,7 +5486,7 @@ applyRoute();
     } else {
       box.innerHTML = '';
       box.style.display = 'none';
-      btn.textContent = '🎵 파리 샹젤리제 음악 재생';
+      btn.textContent = '🎵 파리 샹젤리제 음악 재생 ▶';
       btn.setAttribute('aria-pressed', 'false');
       playing = false;
     }
